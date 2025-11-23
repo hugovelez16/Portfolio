@@ -100,8 +100,8 @@ export default function Home() {
               }
               Icon={TerminalIcon}
               description="Aplicación Web multiusuario para la gestión de jornadas laborales. Conexión en tiempo real con base de datos Firebase."
-              href="https://github.com/hugovelez16/Vesotel-Gestor-Jornada"
-              cta="Ver Código"
+              href="/proyectos/vesotel"
+              cta="Ver Detalles"
             />
             {/* Placeholder for future projects */}
             <BentoCard
@@ -119,8 +119,8 @@ export default function Home() {
               background={<div className="absolute inset-0 bg-gradient-to-br from-green-100 to-emerald-100 opacity-50 dark:from-green-900/20 dark:to-emerald-900/20" />}
               Icon={GraduationCapIcon}
               description="Este portfolio, construido con Next.js, Tailwind CSS y Magic UI."
-              href="https://github.com/hugovelez16"
-              cta="Ver Repositorio"
+              href="/proyectos/portfolio"
+              cta="Ver Detalles"
             />
           </BentoGrid>
         </BlurFade>
