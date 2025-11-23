@@ -33,4 +33,4 @@ jobs:
           local-dir: ./out/
           server-dir: /httpdocs/
           protocol: ftps
-          security: strict # Adjust this if your Plesk root is different
+          security: loose # Adjust this if your Plesk root is different
