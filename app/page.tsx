@@ -1,47 +1,3 @@
-import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
-import BlurFade from "@/components/magicui/blur-fade";
-import WordFadeIn from "@/components/magicui/word-fade-in";
-import { Button } from "@/components/ui/button";
-import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon } from "lucide-react";
-import Link from "next/link";
-
-export default function Home() {
-    return (
-        <main className="min-h-screen bg-background font-sans antialiased selection:bg-blue-500/30">
-
-            {/* Hero Section */}
-            <section className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-background md:shadow-xl">
-                <div className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-black dark:text-white">
-                    <WordFadeIn words="Hugo Vélez Gutiérrez" />
-                    <BlurFade delay={0.5} inView>
-                        <p className="mt-4 text-xl font-light text-muted-foreground md:text-2xl">
-                            Ingeniería Informática @ UGR
-                        </p>
-                    </BlurFade>
-                    <BlurFade delay={0.7} inView>
-                        <div className="mt-8 flex justify-center gap-4">
-                            <Button asChild variant="outline">
-                                <Link href="https://github.com/hugovelez16" target="_blank">
-                                    <GithubIcon className="mr-2 h-4 w-4" /> GitHub
-                                </Link>
-                            </Button>
-                            <Button asChild variant="outline">
-                                <Link href="https://www.linkedin.com/in/hugovelezgutierrez" target="_blank">
-                                    <LinkedinIcon className="mr-2 h-4 w-4" /> LinkedIn
-                                </Link>
-                            </Button>
-                            <Button asChild>
-                                <Link href="mailto:velezgutierrezhugo@gmail.com">
-                                    <MailIcon className="mr-2 h-4 w-4" /> Contactar
-                                </Link>
-                            </Button>
-                        </div>
-                    </BlurFade>
-                </div>
-            </section>
-
-            {/* About / Bio Section */}
-            <section className="container mx-auto py-24 px-4 md:px-6">
                 <BlurFade inView>
                     <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center">
                         Sobre mí
@@ -72,7 +28,7 @@ export default function Home() {
                         </div>
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-muted pl-6 py-2">
                             <div>
-                                <h3 className="text-xl font-bold">Bachillerato</h3>
+                                <h3 className="text-xl font-bold">Bachillerato Científico</h3>
                                 <p className="text-muted-foreground">IES Generalife (Granada)</p>
                             </div>
                             <span className="text-sm font-mono text-muted-foreground mt-2 md:mt-0">Sept 2019 - Junio 2021</span>
