@@ -28,6 +28,34 @@ export default function VesotelPage() {
               Vesotel Jornada es una aplicación web moderna diseñada para facilitar el seguimiento y la gestión de las jornadas laborales de los empleados.
             </p>
 
+            <h2 className="text-2xl font-bold mt-8 mb-4 text-vesotel-dark dark:text-vesotel-light">🖼️ Galería de Capturas</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+              <div className="space-y-2">
+                <img 
+                  src="https://github.com/user-attachments/assets/225e41b5-adb5-4008-b1f0-38a5a359aece" 
+                  alt="Lista de Registros" 
+                  className="rounded-lg border shadow-sm w-full h-auto"
+                />
+                <p className="text-sm text-center text-muted-foreground">Lista de Registros</p>
+              </div>
+              <div className="space-y-2">
+                <img 
+                  src="https://github.com/user-attachments/assets/8abc3b01-def4-49a0-9464-e7e785f93faa" 
+                  alt="Resumenes Mensuales" 
+                  className="rounded-lg border shadow-sm w-full h-auto"
+                />
+                <p className="text-sm text-center text-muted-foreground">Resumenes Mensuales</p>
+              </div>
+              <div className="md:col-span-2 space-y-2">
+                <img 
+                  src="https://github.com/user-attachments/assets/e0393db7-2766-4c9d-87d5-494b9cdc2f12" 
+                  alt="Panel de Administración (Timeline)" 
+                  className="rounded-lg border shadow-sm w-full h-auto"
+                />
+                <p className="text-sm text-center text-muted-foreground">Panel de Administración (Timeline)</p>
+              </div>
+            </div>
+
             <h2 className="text-2xl font-bold mt-8 mb-4 text-vesotel-dark dark:text-vesotel-light">✨ Características Principales</h2>
             
             <h3 className="text-xl font-bold mt-6 mb-3 text-vesotel-dark dark:text-vesotel-light">Para Usuarios</h3>
