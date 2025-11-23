@@ -25,32 +25,57 @@ export default function VesotelPage() {
 
           <div className="prose prose-gray dark:prose-invert max-w-none">
             <p className="text-lg text-muted-foreground mb-8">
-              Aplicación Web multiusuario para la gestión de jornadas laborales. Conexión en tiempo real con base de datos Firebase.
+              Vesotel Jornada es una aplicación web moderna diseñada para facilitar el seguimiento y la gestión de las jornadas laborales de los empleados.
             </p>
 
-            {/* Placeholder content based on description */}
-            <h2 className="text-2xl font-bold mt-8 mb-4">Descripción del Proyecto</h2>
-            <p>
-              Vesotel es una solución integral diseñada para optimizar el registro y control de jornadas laborales en entornos empresariales. 
-              Desarrollada con tecnologías web modernas, permite a los empleados fichar sus entradas y salidas de forma sencilla, 
-              mientras que los administradores pueden supervisar los registros en tiempo real.
-            </p>
-
-            <h3 className="text-xl font-bold mt-6 mb-3">Características Principales</h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Gestión de Usuarios:</strong> Roles diferenciados para administradores y empleados.</li>
-              <li><strong>Registro en Tiempo Real:</strong> Fichaje de jornadas con geolocalización y marca de tiempo.</li>
-              <li><strong>Base de Datos Firebase:</strong> Sincronización instantánea y almacenamiento seguro en la nube.</li>
-              <li><strong>Interfaz Intuitiva:</strong> Diseño limpio y fácil de usar para cualquier nivel técnico.</li>
+            <h2 className="text-2xl font-bold mt-8 mb-4 text-vesotel-dark dark:text-vesotel-light">✨ Características Principales</h2>
+            
+            <h3 className="text-xl font-bold mt-6 mb-3 text-vesotel-dark dark:text-vesotel-light">Para Usuarios</h3>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              <li><strong>Dashboard Personalizado:</strong> Visualiza un resumen mensual de ingresos, horas trabajadas y días de tutorial.</li>
+              <li><strong>Registro de Jornadas:</strong> Añade nuevos registros de trabajo de tipo "Particular" (por horas) o "Tutorial" (por días).</li>
+              <li><strong>Cálculo Automático de Ingresos:</strong> El sistema calcula los importes basándose en las tarifas personales del usuario, aplicando pluses de nocturnidad, coordinación y cálculo de IRPF si corresponde.</li>
+              <li><strong>Lista Detallada de Registros:</strong> Un historial completo de todas las jornadas laborales, con opciones para editar y eliminar.</li>
+              <li><strong>Calendario Interactivo:</strong> Una vista de calendario que muestra todos los eventos de trabajo, permitiendo seleccionar un día para ver los detalles.</li>
+              <li><strong>Resumen de Actividad:</strong> Estadísticas totales y desglosadas por mes de toda la actividad laboral.</li>
+              <li><strong>Exportación a WhatsApp:</strong> Genera un resumen mensual formateado y listo para ser enviado por WhatsApp.</li>
+              <li><strong>Perfil y Ajustes:</strong> Gestiona la información personal y las tarifas por hora, día, coordinación y nocturnidad.</li>
             </ul>
 
-            <h3 className="text-xl font-bold mt-6 mb-3">Tecnologías Utilizadas</h3>
-            <div className="flex flex-wrap gap-2 mt-2">
-              <span className="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-sm">React</span>
-              <span className="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-sm">Firebase</span>
-              <span className="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-sm">Tailwind CSS</span>
-              <span className="px-3 py-1 bg-gray-200 dark:bg-gray-800 rounded-full text-sm">JavaScript</span>
-            </div>
+            <h3 className="text-xl font-bold mt-6 mb-3 text-vesotel-dark dark:text-vesotel-light">Para Administradores</h3>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              <li><strong>Panel de Administración:</strong> Un centro de control completo para supervisar la aplicación.</li>
+              <li><strong>Gestión de Solicitudes de Acceso:</strong> Aprueba o rechaza las solicitudes de nuevos usuarios que quieren unirse a la aplicación.</li>
+              <li><strong>Gestión de Usuarios:</strong> Visualiza y gestiona la lista de usuarios activos, edita sus perfiles, configura sus tarifas y revoca su acceso.</li>
+              <li><strong>Timeline Diario:</strong> Un cronograma visual que muestra la actividad de todos los usuarios para un día seleccionado, perfecto para la planificación y supervisión.</li>
+              <li><strong>Estadísticas por Usuario:</strong> Accede a un desglose detallado de las estadísticas históricas y mensuales de cada usuario.</li>
+              <li><strong>Doble Vista:</strong> El administrador puede cambiar entre la "vista de administrador" y la "vista de usuario" para experimentar la aplicación como un empleado normal.</li>
+            </ul>
+
+            <h2 className="text-2xl font-bold mt-8 mb-4 text-vesotel-dark dark:text-vesotel-light">🚀 Stack Tecnológico</h2>
+            <p className="text-muted-foreground mb-4">Este proyecto está construido con un conjunto de tecnologías modernas y eficientes:</p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              <li><strong>Framework:</strong> Next.js (App Router)</li>
+              <li><strong>Lenguaje:</strong> TypeScript</li>
+              <li><strong>Estilo y UI:</strong> Tailwind CSS, ShadCN UI, Lucide React</li>
+              <li><strong>Backend y Base de Datos:</strong> Firebase (Auth & Firestore)</li>
+              <li><strong>Despliegue:</strong> GitHub Actions, Static Export, FTP</li>
+            </ul>
+
+            <h2 className="text-2xl font-bold mt-8 mb-4 text-vesotel-dark dark:text-vesotel-light">📂 Estructura del Proyecto</h2>
+            <pre className="bg-muted p-4 rounded-lg overflow-x-auto text-sm">
+{`src/
+├── app/                  # Rutas de la aplicación (App Router)
+│   ├── (app)/            # Rutas protegidas para usuarios logueados
+│   ├── admin/            # Rutas del panel de administración
+│   ├── login/            # Página de inicio de sesión
+│   └── ...
+├── components/           # Componentes React reutilizables (UI, etc.)
+├── firebase/             # Configuración y hooks de Firebase
+├── hooks/                # Hooks de React personalizados
+├── lib/                  # Utilidades, tipos, y lógica de negocio
+└── ...`}
+            </pre>
             
             <div className="mt-12 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
