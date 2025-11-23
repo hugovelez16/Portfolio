@@ -35,9 +35,9 @@ export default function Home() {
                 </Link>
               </Button>
               <Button asChild className="bg-vesotel text-white hover:bg-vesotel/90">
-                <Link href="mailto:velezgutierrezhugo@gmail.com">
+                <a href="mailto:velezgutierrezhugo@gmail.com">
                   <MailIcon className="mr-2 h-4 w-4" /> Contactar
-                </Link>
+                </a>
               </Button>
             </div>
           </BlurFade>
@@ -137,9 +137,9 @@ export default function Home() {
             No dudes en contactarme.
           </p>
           <Button size="lg" asChild className="bg-vesotel text-white hover:bg-vesotel/90">
-            <Link href="mailto:velezgutierrezhugo@gmail.com">
+            <a href="mailto:velezgutierrezhugo@gmail.com">
               Enviar Email
-            </Link>
+            </a>
           </Button>
         </BlurFade>
       </section>
