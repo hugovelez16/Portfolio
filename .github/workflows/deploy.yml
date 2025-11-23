@@ -31,6 +31,6 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./out/
-          server-dir: /hugovelez.vesotel.com/
+          server-dir: /httpdocs/
           protocol: ftps
           security: strict # Adjust this if your Plesk root is different
