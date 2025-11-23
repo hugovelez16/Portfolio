@@ -32,7 +32,7 @@ export default function VesotelPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
               <div className="space-y-2">
                 <img 
-                  src="https://github.com/user-attachments/assets/225e41b5-adb5-4008-b1f0-38a5a359aece" 
+                  src="/images/vesotel/lista.png" 
                   alt="Lista de Registros" 
                   className="rounded-lg border shadow-sm w-full h-auto"
                 />
@@ -40,7 +40,7 @@ export default function VesotelPage() {
               </div>
               <div className="space-y-2">
                 <img 
-                  src="https://github.com/user-attachments/assets/8abc3b01-def4-49a0-9464-e7e785f93faa" 
+                  src="/images/vesotel/resumenes.png" 
                   alt="Resumenes Mensuales" 
                   className="rounded-lg border shadow-sm w-full h-auto"
                 />
@@ -48,7 +48,7 @@ export default function VesotelPage() {
               </div>
               <div className="md:col-span-2 space-y-2">
                 <img 
-                  src="https://github.com/user-attachments/assets/e0393db7-2766-4c9d-87d5-494b9cdc2f12" 
+                  src="/images/vesotel/timeline.png" 
                   alt="Panel de Administración (Timeline)" 
                   className="rounded-lg border shadow-sm w-full h-auto"
                 />
