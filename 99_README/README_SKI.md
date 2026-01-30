@@ -8,7 +8,7 @@ El sistema sigue una arquitectura de microservicios contenerizada:
 
 ### 1. Frontend (`vesotel_frontend_container`)
 
-* **Framework**: Next.js 14 (App Router).
+* **Framework**: Next.js 16 (App Router).
 * **Puerto**: 3000 (Expuesto vía Caddy en `classeski.vesotel.com`).
 * **Build**: Producción (Optiminzado).
 
