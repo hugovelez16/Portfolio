@@ -18,10 +18,10 @@ export default function Home() {
         <div className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-vesotel-dark dark:text-vesotel-light">
           <WordFadeIn words="Hugo Vélez Gutiérrez" />
           <BlurFade delay={0.5} inView>
-            <p className="mt-4 text-xl font-light text-vesotel-gray md:text-2xl">
+            <p className="mt-4 text-xl font-medium tracking-normal text-vesotel-gray md:text-2xl">
               Junior Network & Automation Engineer
             </p>
-            <p className="mt-2 text-base text-muted-foreground max-w-lg mx-auto">
+            <p className="mt-4 text-lg tracking-normal text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Diseño infraestructuras de red seguras y escalables, optimizadas mediante desarrollo de software e Inteligencia Artificial.
             </p>
           </BlurFade>
