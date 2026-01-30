@@ -1,6 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon, ServerIcon, NetworkIcon, BoxIcon } from "lucide-react";
+import { ArrowLeftIcon, ServerIcon, Share2Icon, BoxIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function ServerVesotelPage() {
@@ -30,7 +30,7 @@ export default function ServerVesotelPage() {
 
             {/* Networks Section */}
             <h2 className="text-2xl font-bold mt-12 mb-6 text-vesotel-dark dark:text-vesotel-light flex items-center gap-2">
-              <NetworkIcon className="h-6 w-6" /> Redes y Conectividad
+              <Share2Icon className="h-6 w-6" /> Redes y Conectividad
             </h2>
             <div className="overflow-x-auto rounded-lg border shadow-sm">
               <table className="w-full text-sm text-left">
@@ -50,7 +50,7 @@ export default function ServerVesotelPage() {
                   <tr>
                     <td className="px-6 py-4 font-mono font-medium">vesotel_network</td>
                     <td className="px-6 py-4">bridge</td>
-                    <td className="px-6 py-4">Privada para Ski Vesotel (Front <-> Back <-> DB).</td>
+                    <td className="px-6 py-4">Privada para Ski Vesotel (Front &lt;-&gt; Back &lt;-&gt; DB).</td>
                   </tr>
                   <tr>
                     <td className="px-6 py-4 font-mono font-medium">authentik_network</td>
@@ -106,7 +106,7 @@ export default function ServerVesotelPage() {
                          <li><strong>Portainer:</strong> GUI para gestión de Docker.</li>
                          <li><strong>Uptime Kuma:</strong> Monitorización de estado de servicios.</li>
                          <li><strong>Vaultwarden:</strong> Gestor de contraseñas self-hosted.</li>
-                     </ul>
+                      </ul>
                  </div>
 
                  {/* Desarrollo */}
