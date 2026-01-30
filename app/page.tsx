@@ -27,22 +27,22 @@ export default function Home() {
           </BlurFade>
           <BlurFade delay={0.7} inView>
             <div className="mt-8 flex justify-center gap-4">
-              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors">
+              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
                 <a href="/assets/cv.pdf" target="_blank" download>
                   <GraduationCapIcon className="mr-2 h-4 w-4" /> Curriculum PDF
                 </a>
               </Button>
-              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors">
+              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
                 <Link href="https://github.com/hugovelez16" target="_blank">
                   <GithubIcon className="mr-2 h-4 w-4" /> GitHub
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors">
+              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
                 <Link href="https://www.linkedin.com/in/hugovelezgutierrez" target="_blank">
                   <LinkedinIcon className="mr-2 h-4 w-4" /> LinkedIn
                 </Link>
               </Button>
-              <Button asChild className="bg-vesotel text-white hover:bg-vesotel/90">
+              <Button asChild className="bg-vesotel text-white hover:bg-vesotel/90 tracking-normal">
                 <a href="mailto:velezgutierrezhugo@gmail.com">
                   <MailIcon className="mr-2 h-4 w-4" /> Contactar
                 </a>
