@@ -2,6 +2,9 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon, SnowflakeIcon, ServerIcon, ShieldCheckIcon, DatabaseIcon } from "lucide-react";
 import Link from "next/link";
+// Images
+import architectureImg from "@/app/assets/architecture.png";
+import dbSchemaImg from "@/app/assets/db_schema.svg";
 
 export default function SkiVesotelPage() {
   return (
@@ -57,7 +60,7 @@ export default function SkiVesotelPage() {
 
              <figure className="my-8">
               <img 
-                src="/images/ski/architecture.png" 
+                src={architectureImg.src} 
                 alt="Arquitectura del Sistema Ski Vesotel" 
                 className="rounded-xl border shadow-lg w-full h-auto"
               />
@@ -74,7 +77,7 @@ export default function SkiVesotelPage() {
             
              <figure className="my-8">
               <img 
-                src="/images/ski/db_schema.svg" 
+                src={dbSchemaImg.src} 
                 alt="Esquema de Base de Datos" 
                 className="rounded-xl border shadow-lg w-full h-auto bg-white p-2"
               />
