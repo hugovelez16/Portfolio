@@ -19,14 +19,19 @@ export default function Home() {
           <WordFadeIn words="Hugo Vélez Gutiérrez" />
           <BlurFade delay={0.5} inView>
             <p className="mt-4 text-xl font-medium tracking-normal text-vesotel-gray md:text-2xl">
-              Junior Network & Automation Engineer
+              Junior Network & Software Engineer
             </p>
             <p className="mt-4 text-lg tracking-normal text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Diseño infraestructuras de red seguras y escalables, optimizadas mediante desarrollo de software e Inteligencia Artificial.
+              Especializado en Infraestructura de Red, Seguridad y Desarrollo Automatizado. Potencio flujos de trabajo técnicos mediante Inteligencia Artificial.
             </p>
           </BlurFade>
           <BlurFade delay={0.7} inView>
             <div className="mt-8 flex justify-center gap-4">
+              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors">
+                <a href="/assets/cv.pdf" target="_blank" download>
+                  <GraduationCapIcon className="mr-2 h-4 w-4" /> Curriculum PDF
+                </a>
+              </Button>
               <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors">
                 <Link href="https://github.com/hugovelez16" target="_blank">
                   <GithubIcon className="mr-2 h-4 w-4" /> GitHub
@@ -55,17 +60,11 @@ export default function Home() {
           </h2>
           <div className="mx-auto max-w-3xl text-lg text-muted-foreground text-center space-y-6">
             <p>
-              Soy un ingeniero que construye puentes entre el desarrollo de software y la infraestructura de redes, acelerado por IA.
+              Desarrollador con mentalidad de Ingeniero de Redes. Me apasiona construir puentes entre el software y la infraestructura física.
             </p>
-            
-            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg text-left">
-              <h3 className="font-bold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
-                <TerminalIcon className="h-5 w-5" /> AI-Driven Workflow
-              </h3>
-              <p className="text-base text-blue-700 dark:text-blue-200 italic">
-                "Integro herramientas de IA (LLMs) en mi flujo de desarrollo para acelerar el refactoring de código y automatizar scripts de despliegue, reduciendo tiempos de debug en un 30%."
-              </p>
-            </div>
+            <p>
+                Mi enfoque combina la <strong>administración de sistemas</strong> (Linux, Docker, Redes) con el <strong>desarrollo ágil</strong>, utilizando herramientas de <strong>IA Generativa</strong> para acelerar la refactorización de código, automatizar scripts de despliegue y optimizar la resolución de incidencias (Troubleshooting). Busco un entorno donde la seguridad y la escalabilidad sean prioridad.
+            </p>
           </div>
         </BlurFade>
       </section>
@@ -155,8 +154,8 @@ export default function Home() {
             Proyectos Destacados
           </h2>
           <BentoGrid className="mx-auto max-w-4xl">
-             <BentoCard
-              name="Infraestructura de Red Híbrida & Home Lab"
+            <BentoCard
+              name="Vesotel Home Lab: Infraestructura de Red Híbrida"
               className="col-span-3 lg:col-span-2"
               background={
                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-100 to-white dark:from-indigo-950/20 dark:to-neutral-900">
@@ -164,12 +163,12 @@ export default function Home() {
                 </div>
               }
               Icon={TerminalIcon}
-              description="Home Lab Enterprise-Grade. Segmentación de redes, Seguridad Perimetral y Alta Disponibilidad."
+              description="Diseño e implementación de una infraestructura de red doméstica segmentada. Orquestación de contenedores Docker tras Proxy Inverso (Nginx) y alta disponibilidad."
               href="/proyectos/server"
               cta="Ver Infraestructura"
             />
             <BentoCard
-              name="Ski Vesotel - SaaS Platform"
+              name="Ski Vesotel SaaS: Gestión Integral Deportiva"
               className="col-span-3 lg:col-span-1"
               background={
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
@@ -177,7 +176,7 @@ export default function Home() {
                 </div>
               }
               Icon={CodeIcon}
-              description="Plataforma SaaS para gestión deportiva. Arquitectura de microservicios escalable para facturación y auth."
+              description="Plataforma de gestión para escuelas de esquí con arquitectura modular. Microservicios escalables, Auth OIDC y Facturación."
               href="/proyectos/vesotel"
               cta="Ver Detalles"
             />
@@ -185,11 +184,11 @@ export default function Home() {
         </BlurFade>
       </section>
 
-      {/* Experience Section (Transferable Skills) */}
+      {/* Experience Section (Professional Journey) */}
       <section className="container mx-auto py-24 px-4 md:px-6 bg-muted/30">
         <BlurFade inView>
           <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
-            Experiencia Profesional y Liderazgo
+            Trayectoria Profesional & Habilidades Transversales
           </h2>
           <div className="mx-auto max-w-4xl grid gap-6 md:grid-cols-3">
              {/* Card 1 */}
@@ -201,10 +200,9 @@ export default function Home() {
                    <h3 className="font-bold text-lg leading-tight">Técnico de Soporte</h3>
                 </div>
                 <p className="text-sm font-medium text-muted-foreground mb-2">Ayudante Servicio Técnico</p>
-                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
-                   <li>Diagnóstico y resolución de incidencias técnicas bajo presión.</li>
-                   <li>Mantenimiento correctivo y trato directo con cliente final.</li>
-                </ul>
+                <p className="text-sm text-muted-foreground">
+                   Diagnóstico de averías eléctricas y mecánicas en campo. Gestión de inventario de repuestos y atención directa al cliente final para resolución de incidencias in-situ.
+                </p>
              </div>
 
              {/* Card 2 */}
@@ -215,11 +213,10 @@ export default function Home() {
                    </div>
                    <h3 className="font-bold text-lg leading-tight">Instructor de Esquí</h3>
                 </div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Gestión de Grupos</p>
-                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
-                   <li>Comunicación efectiva de conceptos complejos a usuarios no expertos.</li>
-                   <li>Gestión de riesgos y toma de decisiones en entornos dinámicos.</li>
-                </ul>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Instructor Deportivo</p>
+                <p className="text-sm text-muted-foreground">
+                   Liderazgo de grupos en entornos de alta montaña. Comunicación efectiva de instrucciones técnicas a usuarios de distintos niveles y toma de decisiones rápida bajo condiciones cambiantes.
+                </p>
              </div>
 
              {/* Card 3 */}
@@ -230,11 +227,10 @@ export default function Home() {
                    </div>
                    <h3 className="font-bold text-lg leading-tight">Liderazgo de Equipos</h3>
                 </div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Monitor de Ocio</p>
-                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
-                   <li>Organización logística y trabajo colaborativo para cumplimiento de objetivos.</li>
-                   <li>Coordinación de equipos multidisciplinares.</li>
-                </ul>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Coordinador de Actividades</p>
+                <p className="text-sm text-muted-foreground">
+                   Planificación logística y coordinación de equipos multidisciplinares para la ejecución de eventos. Fomento del trabajo colaborativo y resolución de conflictos.
+                </p>
              </div>
           </div>
         </BlurFade>
@@ -259,7 +255,7 @@ export default function Home() {
       </section>
 
       <footer className="py-6 text-center text-sm text-muted-foreground border-t">
-        <p>© {new Date().getFullYear()} Hugo Vélez Gutiérrez. Network & Automation Engineer.</p>
+        <p>© {new Date().getFullYear()} Hugo Vélez. Diseñado y Desarrollado por mí.</p>
       </footer>
     </main>
   );
