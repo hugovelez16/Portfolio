@@ -69,8 +69,6 @@ export default function Home() {
         </BlurFade>
       </section>
 
-      </section>
-
       {/* Technical Skills Section */}
       <section className="container mx-auto py-12 px-4 md:px-6">
         <BlurFade inView>
