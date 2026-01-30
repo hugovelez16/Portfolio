@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon, SnowflakeIcon, ServerIcon, ShieldCheckIcon, DatabaseIcon } from "lucide-react";
 import Link from "next/link";
 // Images
-import architectureImg from "@/app/assets/architecture.png";
-import dbSchemaImg from "@/app/assets/db_schema.svg";
+import architectureImg from "../../assets/architecture.png";
+import dbSchemaImg from "../../assets/db_schema.svg";
 
 export default function SkiVesotelPage() {
   return (
