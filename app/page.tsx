@@ -28,7 +28,7 @@ export default function Home() {
           <BlurFade delay={0.7} inView>
             <div className="mt-8 flex justify-center gap-4">
               <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
-                <a href="/assets/cv.pdf" target="_blank" download>
+                <a href="/assets/CV_Hugo_Velez_Network_Engineer.pdf" target="_blank" download>
                   <GraduationCapIcon className="mr-2 h-4 w-4" /> Curriculum PDF
                 </a>
               </Button>
