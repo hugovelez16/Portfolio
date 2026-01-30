@@ -93,34 +93,30 @@ export default function Home() {
           </h2>
           <BentoGrid className="mx-auto max-w-4xl">
             <BentoCard
-              name="Vesotel - Gestor de Jornadas"
-              className="col-span-3 lg:col-span-3"
+              name="Ski Vesotel - Gestor Integral"
+              className="col-span-3 lg:col-span-2"
               background={
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-indigo-100 opacity-50 dark:from-blue-900/20 dark:to-indigo-900/20" />
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
+                    <span className="text-9xl font-bold opacity-5 select-none">SKI</span>
+                </div>
               }
               Icon={TerminalIcon}
-              description="Aplicación Web multiusuario para la gestión de jornadas laborales. Conexión en tiempo real con base de datos Firebase."
+              description="Plataforma completa para gestión de escuelas de esquí. Microservicios, Auth OIDC y Facturación."
               href="/proyectos/vesotel"
               cta="Ver Detalles"
             />
-            {/* Placeholder for future projects */}
             <BentoCard
-              name="Próximamente"
+              name="Servidor Vesotel - Infraestructura"
               className="col-span-3 lg:col-span-1"
-              background={<div className="absolute inset-0 bg-gray-100 dark:bg-gray-800/50" />}
-              Icon={CodeIcon}
-              description="Más proyectos en desarrollo..."
-              href="https://github.com/hugovelez16"
-              cta="Ver GitHub"
-            />
-             <BentoCard
-              name="Portfolio Personal"
-              className="col-span-3 lg:col-span-2"
-              background={<div className="absolute inset-0 bg-gradient-to-br from-green-100 to-emerald-100 opacity-50 dark:from-green-900/20 dark:to-emerald-900/20" />}
-              Icon={GraduationCapIcon}
-              description="Este portfolio, construido con Next.js, Tailwind CSS y Magic UI."
-              href="/proyectos/portfolio"
-              cta="Ver Detalles"
+              background={
+                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-100 to-white dark:from-indigo-950/20 dark:to-neutral-900">
+                    <span className="text-9xl font-bold opacity-5 select-none">SRV</span>
+                </div>
+              }
+              Icon={TerminalIcon}
+              description="Home Lab con orquestación Docker, redes aisladas, Proxy, SSO y Media Stack."
+              href="/proyectos/server"
+              cta="Ver Infraestructura"
             />
           </BentoGrid>
         </BlurFade>
