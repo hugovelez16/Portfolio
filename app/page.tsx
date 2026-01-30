@@ -3,7 +3,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import WordFadeIn from "@/components/magicui/word-fade-in";
 import DotPattern from "@/components/magicui/dot-pattern";
 import { Button } from "@/components/ui/button";
-import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon } from "lucide-react";
+import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon, ServerIcon, DatabaseIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +70,59 @@ export default function Home() {
         </BlurFade>
       </section>
 
+      </section>
+
+      {/* Technical Skills Section */}
+      <section className="container mx-auto py-12 px-4 md:px-6">
+        <BlurFade inView>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto border rounded-xl p-8 bg-background/50 backdrop-blur-sm shadow-sm">
+            
+            {/* Languages */}
+            <div className="space-y-3">
+              <h3 className="text-lg font-semibold flex items-center gap-2">
+                <CodeIcon className="w-5 h-5 text-blue-500" /> Lenguajes
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                  {["Python", "TypeScript", "JavaScript", "Java", "C++", "SQL"].map((tag) => (
+                    <span key={tag} className="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-xs font-medium border border-blue-200 dark:border-blue-800">
+                      {tag}
+                    </span>
+                  ))}
+              </div>
+            </div>
+
+            {/* Infrastructure */}
+            <div className="space-y-3">
+              <h3 className="text-lg font-semibold flex items-center gap-2">
+                <ServerIcon className="w-5 h-5 text-indigo-500" /> Infraestructura
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                  {["Docker", "Nginx", "Caddy", "Linux Admin", "Git / GitHub Actions", "Networks (VLANs)"].map((tag) => (
+                    <span key={tag} className="px-2.5 py-0.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-800">
+                      {tag}
+                    </span>
+                  ))}
+              </div>
+            </div>
+
+            {/* Backend/Data */}
+            <div className="space-y-3">
+               <h3 className="text-lg font-semibold flex items-center gap-2">
+                <DatabaseIcon className="w-5 h-5 text-emerald-500" /> Backend & Data
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                  {["FastAPI", "Next.js", "PostgreSQL", "Redis", "Rest APIs", "Auth (OIDC/JWT)"].map((tag) => (
+                    <span key={tag} className="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-md text-xs font-medium border border-emerald-200 dark:border-emerald-800">
+                      {tag}
+                    </span>
+                  ))}
+              </div>
+            </div>
+
+          </div>
+        </BlurFade>
+      </section>
+
       {/* Education Section */}
       <section className="container mx-auto py-24 px-4 md:px-6 bg-muted/50">
         <BlurFade inView>
@@ -111,12 +164,12 @@ export default function Home() {
                 </div>
               }
               Icon={TerminalIcon}
-              description="Diseño de red segmentada con Docker, Proxy Inverso y Monitorización. Seguridad perimetral y alta disponibilidad."
+              description="Home Lab Enterprise-Grade. Segmentación de redes, Seguridad Perimetral y Alta Disponibilidad."
               href="/proyectos/server"
               cta="Ver Infraestructura"
             />
             <BentoCard
-              name="Ski Vesotel - Full Stack App"
+              name="Ski Vesotel - SaaS Platform"
               className="col-span-3 lg:col-span-1"
               background={
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
@@ -124,7 +177,7 @@ export default function Home() {
                 </div>
               }
               Icon={CodeIcon}
-              description="Desarrollo de software integral puenteando infraestructura y código. Python FastAPI, Next.js y PostgreSQL."
+              description="Plataforma SaaS para gestión deportiva. Arquitectura de microservicios escalable para facturación y auth."
               href="/proyectos/vesotel"
               cta="Ver Detalles"
             />
@@ -206,7 +259,7 @@ export default function Home() {
       </section>
 
       <footer className="py-6 text-center text-sm text-muted-foreground border-t">
-        <p>© {new Date().getFullYear()} Hugo Vélez Gutiérrez. Casi Ingeniero.</p>
+        <p>© {new Date().getFullYear()} Hugo Vélez Gutiérrez. Network & Automation Engineer.</p>
       </footer>
     </main>
   );
