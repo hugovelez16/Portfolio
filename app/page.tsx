@@ -19,7 +19,10 @@ export default function Home() {
           <WordFadeIn words="Hugo Vélez Gutiérrez" />
           <BlurFade delay={0.5} inView>
             <p className="mt-4 text-xl font-light text-vesotel-gray md:text-2xl">
-              Ingeniería Informática @ UGR
+              Junior Network & Automation Engineer
+            </p>
+            <p className="mt-2 text-base text-muted-foreground max-w-lg mx-auto">
+              Diseño infraestructuras de red seguras y escalables, optimizadas mediante desarrollo de software e Inteligencia Artificial.
             </p>
           </BlurFade>
           <BlurFade delay={0.7} inView>
@@ -50,12 +53,19 @@ export default function Home() {
           <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
             Sobre mí
           </h2>
-          <div className="mx-auto max-w-3xl text-lg text-muted-foreground text-center">
+          <div className="mx-auto max-w-3xl text-lg text-muted-foreground text-center space-y-6">
             <p>
-              Estudiante apasionado de Ingeniería Informática en la Universidad de Granada (ETSIIT). 
-              Enfocado en el desarrollo de software y tecnologías web. 
-              Siempre buscando aprender y resolver problemas complejos.
+              Soy un ingeniero que construye puentes entre el desarrollo de software y la infraestructura de redes, acelerado por IA.
             </p>
+            
+            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg text-left">
+              <h3 className="font-bold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
+                <TerminalIcon className="h-5 w-5" /> AI-Driven Workflow
+              </h3>
+              <p className="text-base text-blue-700 dark:text-blue-200 italic">
+                "Integro herramientas de IA (LLMs) en mi flujo de desarrollo para acelerar el refactoring de código y automatizar scripts de despliegue, reduciendo tiempos de debug en un 30%."
+              </p>
+            </div>
           </div>
         </BlurFade>
       </section>
@@ -92,33 +102,88 @@ export default function Home() {
             Proyectos Destacados
           </h2>
           <BentoGrid className="mx-auto max-w-4xl">
-            <BentoCard
-              name="Ski Vesotel - Gestor Integral"
+             <BentoCard
+              name="Infraestructura de Red Híbrida & Home Lab"
               className="col-span-3 lg:col-span-2"
               background={
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
-                    <span className="text-9xl font-bold opacity-5 select-none">SKI</span>
-                </div>
-              }
-              Icon={TerminalIcon}
-              description="Plataforma completa para gestión de escuelas de esquí. Microservicios, Auth OIDC y Facturación."
-              href="/proyectos/vesotel"
-              cta="Ver Detalles"
-            />
-            <BentoCard
-              name="Servidor Vesotel - Infraestructura"
-              className="col-span-3 lg:col-span-1"
-              background={
                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-100 to-white dark:from-indigo-950/20 dark:to-neutral-900">
-                    <span className="text-9xl font-bold opacity-5 select-none">SRV</span>
+                    <span className="text-9xl font-bold opacity-5 select-none">NET</span>
                 </div>
               }
               Icon={TerminalIcon}
-              description="Home Lab con orquestación Docker, redes aisladas, Proxy, SSO y Media Stack."
+              description="Diseño de red segmentada con Docker, Proxy Inverso y Monitorización. Seguridad perimetral y alta disponibilidad."
               href="/proyectos/server"
               cta="Ver Infraestructura"
             />
+            <BentoCard
+              name="Ski Vesotel - Full Stack App"
+              className="col-span-3 lg:col-span-1"
+              background={
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
+                    <span className="text-9xl font-bold opacity-5 select-none">DEV</span>
+                </div>
+              }
+              Icon={CodeIcon}
+              description="Desarrollo de software integral puenteando infraestructura y código. Python FastAPI, Next.js y PostgreSQL."
+              href="/proyectos/vesotel"
+              cta="Ver Detalles"
+            />
           </BentoGrid>
+        </BlurFade>
+      </section>
+
+      {/* Experience Section (Transferable Skills) */}
+      <section className="container mx-auto py-24 px-4 md:px-6 bg-muted/30">
+        <BlurFade inView>
+          <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
+            Experiencia Profesional y Liderazgo
+          </h2>
+          <div className="mx-auto max-w-4xl grid gap-6 md:grid-cols-3">
+             {/* Card 1 */}
+             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-4">
+                   <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                      <TerminalIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
+                   </div>
+                   <h3 className="font-bold text-lg leading-tight">Técnico de Soporte</h3>
+                </div>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Ayudante Servicio Técnico</p>
+                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
+                   <li>Diagnóstico y resolución de incidencias técnicas bajo presión.</li>
+                   <li>Mantenimiento correctivo y trato directo con cliente final.</li>
+                </ul>
+             </div>
+
+             {/* Card 2 */}
+             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-4">
+                   <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                      <GraduationCapIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                   </div>
+                   <h3 className="font-bold text-lg leading-tight">Instructor de Esquí</h3>
+                </div>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Gestión de Grupos</p>
+                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
+                   <li>Comunicación efectiva de conceptos complejos a usuarios no expertos.</li>
+                   <li>Gestión de riesgos y toma de decisiones en entornos dinámicos.</li>
+                </ul>
+             </div>
+
+             {/* Card 3 */}
+             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-4">
+                   <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                      <CodeIcon className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+                   </div>
+                   <h3 className="font-bold text-lg leading-tight">Liderazgo de Equipos</h3>
+                </div>
+                <p className="text-sm font-medium text-muted-foreground mb-2">Monitor de Ocio</p>
+                <ul className="text-sm space-y-2 text-muted-foreground list-disc pl-4">
+                   <li>Organización logística y trabajo colaborativo para cumplimiento de objetivos.</li>
+                   <li>Coordinación de equipos multidisciplinares.</li>
+                </ul>
+             </div>
+          </div>
         </BlurFade>
       </section>
 
