@@ -15,7 +15,7 @@ export default function Home() {
       <section className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-vesotel-light dark:bg-vesotel-dark md:shadow-xl">
         <DotPattern className={cn("[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]")} />
         
-        <div className="z-10 whitespace-pre-wrap text-center text-5xl font-medium tracking-tighter text-vesotel-dark dark:text-vesotel-light">
+        <div className="z-10 whitespace-normal text-center text-5xl font-medium tracking-tighter text-vesotel-dark dark:text-vesotel-light px-4">
           <WordFadeIn words="Hugo Vélez Gutiérrez" />
           <BlurFade delay={0.5} inView>
             <p className="mt-4 text-xl font-medium tracking-normal text-vesotel-gray md:text-2xl">
@@ -26,7 +26,7 @@ export default function Home() {
             </p>
           </BlurFade>
           <BlurFade delay={0.7} inView>
-            <div className="mt-8 flex justify-center gap-4">
+            <div className="mt-8 flex flex-wrap justify-center gap-4 w-full">
               <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
                 <a href="/assets/CV_Hugo_Velez_Network_Engineer.pdf" target="_blank" download>
                   <GraduationCapIcon className="mr-2 h-4 w-4" /> Curriculum PDF
