@@ -202,7 +202,7 @@ export default function Home() {
                     </div>
                 </div>
                 <p className="text-sm font-medium text-muted-foreground mb-2">Ayudante Diagnóstico</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
                    Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión.
                 </p>
              </div>
@@ -219,7 +219,7 @@ export default function Home() {
                     </div>
                 </div>
                 <p className="text-sm font-medium text-muted-foreground mb-2">Gestión de Grupos</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
                    Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles.
                 </p>
              </div>
@@ -236,7 +236,7 @@ export default function Home() {
                     </div>
                 </div>
                 <p className="text-sm font-medium text-muted-foreground mb-2">Ocio y Tiempo Libre</p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
                    Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes.
                 </p>
              </div>
