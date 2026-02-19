@@ -10,19 +10,21 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   return (
     <main className="min-h-screen bg-vesotel-light dark:bg-vesotel-dark font-sans antialiased selection:bg-vesotel/30">
-      
+
       {/* Hero Section */}
       <section className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-vesotel-light dark:bg-vesotel-dark md:shadow-xl">
         <DotPattern className={cn("[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]")} />
-        
+
         <div className="z-10 whitespace-normal text-center text-5xl font-medium tracking-tighter text-vesotel-dark dark:text-vesotel-light px-4">
           <WordFadeIn words="Hugo Vélez Gutiérrez" />
           <BlurFade delay={0.5} inView>
             <p className="mt-4 text-xl font-medium tracking-normal text-vesotel-gray md:text-2xl">
-              Junior Network & Software Engineer | Automatización & IA
+              Junior Network Engineer | Network Automation & IA | SysAdmin & NetDevOps
             </p>
             <p className="mt-4 text-lg tracking-normal text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Ingeniero de Software Junior con enfoque especializado en Infraestructura de Redes, Seguridad y DevOps.
+              Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad.
+              <br className="hidden md:block" />
+              Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux.
             </p>
           </BlurFade>
           <BlurFade delay={0.7} inView>
@@ -60,10 +62,10 @@ export default function Home() {
           </h2>
           <div className="mx-auto max-w-3xl text-lg text-muted-foreground text-center space-y-6">
             <p>
-              Ingeniero de Software Junior con enfoque especializado en <strong>Infraestructura de Redes, Seguridad y DevOps</strong>. Experiencia práctica en el diseño de arquitecturas híbridas, despliegue de microservicios y administración de servidores Linux.
+              Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad. Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux.
             </p>
             <p>
-              Destaco por integrar <strong>Inteligencia Artificial</strong> en flujos de trabajo técnicos para acelerar el desarrollo de scripts y optimizar la resolución de incidencias (troubleshooting). Busco aportar soluciones escalables en equipos de Redes o Ciberseguridad.
+              Integro <strong>Inteligencia Artificial</strong> en mi flujo de trabajo para acelerar el scripting y optimizar la resolución de incidencias. Mi objetivo es aportar eficiencia en equipos de Ingeniería de Redes, NOC o Ciberseguridad.
             </p>
           </div>
         </BlurFade>
@@ -73,46 +75,46 @@ export default function Home() {
       <section className="container mx-auto py-12 px-4 md:px-6">
         <BlurFade inView>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto border rounded-xl p-8 bg-background/50 backdrop-blur-sm shadow-sm">
-            
+
             {/* Infrastructure */}
             <div className="space-y-3">
               <h3 className="text-lg font-semibold flex items-center gap-2">
                 <ServerIcon className="w-5 h-5 text-indigo-500" /> Redes & Infraestructura
               </h3>
               <div className="flex flex-wrap gap-2">
-                  {["Docker", "Docker Compose", "Nginx (Proxy)", "VLANs", "VPNs", "SSH", "DNS", "Linux Admin (Ubuntu/Debian)"].map((tag) => (
-                    <span key={tag} className="px-2.5 py-0.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-800">
-                      {tag}
-                    </span>
-                  ))}
+                {["Docker", "Docker Compose", "Nginx (Proxy)", "VLANs", "VPNs", "SSH", "DNS", "Linux Admin (Ubuntu/Debian)"].map((tag) => (
+                  <span key={tag} className="px-2.5 py-0.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-800">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
             {/* Development */}
             <div className="space-y-3">
-               <h3 className="text-lg font-semibold flex items-center gap-2">
+              <h3 className="text-lg font-semibold flex items-center gap-2">
                 <CodeIcon className="w-5 h-5 text-blue-500" /> Desarrollo & Backend
               </h3>
               <div className="flex flex-wrap gap-2">
-                  {["Java", "Python", "Node.js", "Microservicios", "REST APIs", "Auth (OIDC/OAuth2)", "SQL"].map((tag) => (
-                    <span key={tag} className="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-xs font-medium border border-blue-200 dark:border-blue-800">
-                      {tag}
-                    </span>
-                  ))}
+                {["Java", "Python", "Node.js", "Microservicios", "REST APIs", "Auth (OIDC/OAuth2)", "SQL"].map((tag) => (
+                  <span key={tag} className="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-xs font-medium border border-blue-200 dark:border-blue-800">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
             {/* Tools & AI */}
-             <div className="space-y-3">
+            <div className="space-y-3">
               <h3 className="text-lg font-semibold flex items-center gap-2">
                 <DatabaseIcon className="w-5 h-5 text-emerald-500" /> Herramientas & IA
               </h3>
               <div className="flex flex-wrap gap-2">
-                  {["Git / GitHub", "VS Code", "Prompt Engineering", "Scripting", "Refactoring con LLMs", "Inglés (B2)"].map((tag) => (
-                    <span key={tag} className="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-md text-xs font-medium border border-emerald-200 dark:border-emerald-800">
-                      {tag}
-                    </span>
-                  ))}
+                {["Git / GitHub", "VS Code", "Prompt Engineering", "Scripting", "Refactoring con LLMs", "Inglés (B2)"].map((tag) => (
+                  <span key={tag} className="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-md text-xs font-medium border border-emerald-200 dark:border-emerald-800">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -157,8 +159,8 @@ export default function Home() {
               name="Vesotel Home Lab | Infraestructura de Red & Self-Hosting"
               className="col-span-3 lg:col-span-2"
               background={
-                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-100 to-white dark:from-indigo-950/20 dark:to-neutral-900">
-                    <span className="text-9xl font-bold opacity-5 select-none">NET</span>
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-100 to-white dark:from-indigo-950/20 dark:to-neutral-900">
+                  <span className="text-9xl font-bold opacity-5 select-none">NET</span>
                 </div>
               }
               Icon={TerminalIcon}
@@ -171,7 +173,7 @@ export default function Home() {
               className="col-span-3 lg:col-span-1"
               background={
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-100 to-white dark:from-blue-950/20 dark:to-neutral-900">
-                    <span className="text-9xl font-bold opacity-5 select-none">DEV</span>
+                  <span className="text-9xl font-bold opacity-5 select-none">DEV</span>
                 </div>
               }
               Icon={CodeIcon}
@@ -190,56 +192,56 @@ export default function Home() {
             Trayectoria Profesional (Transferable Skills)
           </h2>
           <div className="mx-auto max-w-4xl grid gap-6 md:grid-cols-3">
-             {/* Card 1 */}
-             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-4">
-                   <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
-                      <TerminalIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
-                   </div>
-                    <div>
-                        <h3 className="font-bold text-lg leading-tight">Técnico de Soporte</h3>
-                        <p className="text-xs text-muted-foreground">Ramilux | 2022 & 2023</p>
-                    </div>
+            {/* Card 1 */}
+            <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                  <TerminalIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
                 </div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Ayudante Diagnóstico</p>
-                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
-                   Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión.
-                </p>
-             </div>
+                <div>
+                  <h3 className="font-bold text-lg leading-tight">Técnico de Soporte</h3>
+                  <p className="text-xs text-muted-foreground">Ramilux | 2022 & 2023</p>
+                </div>
+              </div>
+              <p className="text-sm font-medium text-muted-foreground mb-2">Ayudante Diagnóstico</p>
+              <p className="text-sm text-muted-foreground text-justify hyphens-auto">
+                Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión.
+              </p>
+            </div>
 
-             {/* Card 2 */}
-             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-4">
-                   <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                      <GraduationCapIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                   </div>
-                   <div>
-                        <h3 className="font-bold text-lg leading-tight">Instructor de Esquí</h3>
-                        <p className="text-xs text-muted-foreground">QUERKUS | Invierno 24/25</p>
-                    </div>
+            {/* Card 2 */}
+            <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                  <GraduationCapIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Gestión de Grupos</p>
-                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
-                   Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles.
-                </p>
-             </div>
+                <div>
+                  <h3 className="font-bold text-lg leading-tight">Instructor de Esquí</h3>
+                  <p className="text-xs text-muted-foreground">QUERKUS | Invierno 24/25</p>
+                </div>
+              </div>
+              <p className="text-sm font-medium text-muted-foreground mb-2">Gestión de Grupos</p>
+              <p className="text-sm text-muted-foreground text-justify hyphens-auto">
+                Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles.
+              </p>
+            </div>
 
-             {/* Card 3 */}
-             <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-4">
-                   <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
-                      <CodeIcon className="h-6 w-6 text-orange-600 dark:text-orange-400" />
-                   </div>
-                   <div>
-                        <h3 className="font-bold text-lg leading-tight">Coordinador</h3>
-                        <p className="text-xs text-muted-foreground">QUERKUS | 2024 & 2025</p>
-                    </div>
+            {/* Card 3 */}
+            <div className="bg-background border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                  <CodeIcon className="h-6 w-6 text-orange-600 dark:text-orange-400" />
                 </div>
-                <p className="text-sm font-medium text-muted-foreground mb-2">Ocio y Tiempo Libre</p>
-                <p className="text-sm text-muted-foreground text-justify hyphens-auto">
-                   Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes.
-                </p>
-             </div>
+                <div>
+                  <h3 className="font-bold text-lg leading-tight">Coordinador</h3>
+                  <p className="text-xs text-muted-foreground">QUERKUS | 2024 & 2025</p>
+                </div>
+              </div>
+              <p className="text-sm font-medium text-muted-foreground mb-2">Ocio y Tiempo Libre</p>
+              <p className="text-sm text-muted-foreground text-justify hyphens-auto">
+                Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes.
+              </p>
+            </div>
           </div>
         </BlurFade>
       </section>
