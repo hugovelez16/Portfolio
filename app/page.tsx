@@ -21,11 +21,6 @@ export default function Home() {
             <p className="mt-4 text-xl font-medium tracking-normal text-vesotel-gray md:text-2xl">
               Junior Network Engineer | Network Automation & IA | SysAdmin & NetDevOps
             </p>
-            <p className="mt-4 text-lg tracking-normal text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad.
-              <br className="hidden md:block" />
-              Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux.
-            </p>
           </BlurFade>
           <BlurFade delay={0.7} inView>
             <div className="mt-8 flex flex-wrap justify-center gap-4 w-full">
