@@ -3,7 +3,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import WordFadeIn from "@/components/magicui/word-fade-in";
 import DotPattern from "@/components/magicui/dot-pattern";
 import { Button } from "@/components/ui/button";
-import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon, ServerIcon, DatabaseIcon } from "lucide-react";
+import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon, ServerIcon, DatabaseIcon, ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -121,10 +121,31 @@ export default function Home() {
       <section className="container mx-auto py-24 px-4 md:px-6 bg-muted/50">
         <BlurFade inView>
           <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
-            Formación Académica
+            Formación y Certificaciones
           </h2>
           <div className="mx-auto max-w-3xl space-y-8">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-vesotel pl-6 py-2">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-vesotel-dark dark:text-vesotel-light">Networking Basics</h3>
+                  <span className="px-2 py-0.5 text-[10px] uppercase font-bold bg-vesotel/10 text-vesotel border border-vesotel/20 rounded-full">Certificación</span>
+                </div>
+                <p className="text-muted-foreground">Cisco Networking Academy</p>
+                <p className="max-w-md text-sm text-muted-foreground mt-2">
+                  Certificación en fundamentos de red, direccionamiento IPv4/IPv6, routing y troubleshooting. 
+                  <span className="block mt-1 italic font-medium text-vesotel/80">Preparación activa para la certificación oficial Cisco CCNA.</span>
+                </p>
+                <div className="mt-4">
+                  <Button asChild variant="outline" size="sm" className="h-8 border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all text-xs">
+                    <Link href="https://www.credly.com/badges/e12ea693-4264-4ea6-8750-ec24028331a1/public_url" target="_blank">
+                      <ExternalLinkIcon className="mr-2 h-3.5 w-3.5" /> Ver Credencial
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en 2026</span>
+            </div>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-muted pl-6 py-4 opacity-80 hover:opacity-100 transition-opacity">
               <div>
                 <h3 className="text-xl font-bold text-vesotel-dark dark:text-vesotel-light">Grado en Ingeniería Informática</h3>
                 <p className="text-muted-foreground">Universidad de Granada (UGR)</p>
