@@ -124,7 +124,29 @@ export default function Home() {
             Formación y Certificaciones
           </h2>
           <div className="mx-auto max-w-3xl space-y-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-vesotel pl-6 py-2">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-vesotel pl-6 py-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-vesotel-dark dark:text-vesotel-light">Networking Devices and Basic Configuration</h3>
+                  <span className="px-2 py-0.5 text-[10px] uppercase font-bold bg-vesotel/10 text-vesotel border border-vesotel/20 rounded-full">Certificación</span>
+                </div>
+                <p className="text-muted-foreground">Cisco Networking Academy</p>
+                <p className="max-w-md text-sm text-muted-foreground mt-2">
+                  Configuración de dispositivos Cisco IOS, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico.
+                  <span className="block mt-1 italic font-medium text-vesotel/80">Hands-on experience con hardware real y Packet Tracer.</span>
+                </p>
+                <div className="mt-4">
+                  <Button asChild variant="outline" size="sm" className="h-8 border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all text-xs">
+                    <Link href="https://www.credly.com/badges/444ca017-07e5-466f-a782-75dcf1c33930/public_url" target="_blank">
+                      <ExternalLinkIcon className="mr-2 h-3.5 w-3.5" /> Ver Credencial
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en Abr 2026</span>
+            </div>
+
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-muted pl-6 py-4 opacity-80 hover:opacity-100 transition-opacity">
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-xl font-bold text-vesotel-dark dark:text-vesotel-light">Networking Basics</h3>
