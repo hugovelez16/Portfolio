@@ -132,8 +132,8 @@ export default function Home() {
                 </div>
                 <p className="text-muted-foreground">Cisco Networking Academy</p>
                 <p className="max-w-md text-sm text-muted-foreground mt-2">
-                  Configuración de dispositivos Cisco IOS, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico.
-                  <span className="block mt-1 italic font-medium text-vesotel/80">Hands-on experience con hardware real y Packet Tracer.</span>
+                  Configuración de dispositivos Cisco, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico.
+                  <span className="block mt-1 italic font-medium text-vesotel/80">Hands-on experience con Packet Tracer.</span>
                 </p>
                 <div className="mt-4">
                   <Button asChild variant="outline" size="sm" className="h-8 border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all text-xs">
@@ -143,10 +143,10 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en Abr 2026</span>
+              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en Abril del 2026</span>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-muted pl-6 py-4 opacity-80 hover:opacity-100 transition-opacity">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-vesotel pl-6 py-4 opacity-80 hover:opacity-100 transition-opacity">
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-xl font-bold text-vesotel-dark dark:text-vesotel-light">Networking Basics</h3>
@@ -165,7 +165,7 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en 2026</span>
+              <span className="text-sm font-mono text-muted-foreground mt-4 md:mt-0 bg-muted px-2 py-1 rounded">Emitida en Abril del 2026</span>
             </div>
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-l-2 border-muted pl-6 py-4 opacity-80 hover:opacity-100 transition-opacity">
               <div>
