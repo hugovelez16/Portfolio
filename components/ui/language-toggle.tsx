@@ -1,47 +1,51 @@
 'use client';
 
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 export function LanguageToggle() {
   const { lang, setLang } = useLanguage();
 
-  const toggleLanguage = () => {
-    setLang(lang === 'en' ? 'es' : 'en');
-  };
-
   return (
     <div className="fixed bottom-6 right-6 z-50">
-      <Button
-        onClick={toggleLanguage}
-        variant="outline"
-        size="lg"
-        className="rounded-full shadow-lg border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all duration-300 px-6 h-12 flex items-center gap-2 group bg-background/80 backdrop-blur-md"
+      <div
+        className="relative flex items-center h-11 rounded-full p-1 cursor-pointer shadow-lg backdrop-blur-md select-none"
+        style={{
+          background: "hsl(var(--background) / 0.9)",
+          border: "1.5px solid color-mix(in srgb, var(--vesotel, #6366f1) 40%, transparent)",
+          width: "112px",
+        }}
+        onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
+        role="switch"
+        aria-checked={lang === 'en'}
+        aria-label="Toggle language"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={lang}
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -10, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="flex items-center gap-2 font-bold tracking-widest"
-          >
-            {lang === 'en' ? (
-              <>
-                <span className="text-xl">🇪🇸</span>
-                <span>ES</span>
-              </>
-            ) : (
-              <>
-                <span className="text-xl">🇬🇧</span>
-                <span>EN</span>
-              </>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </Button>
+        {/* Sliding pill */}
+        <motion.div
+          className="absolute top-1 h-9 w-[50px] rounded-full shadow-md"
+          style={{ background: "var(--vesotel, #6366f1)" }}
+          animate={{ left: lang === 'en' ? "4px" : "calc(100% - 54px)" }}
+          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+        />
+
+        {/* EN label */}
+        <span
+          className="relative z-10 flex items-center justify-center gap-1 w-[50px] text-xs font-bold tracking-widest transition-colors duration-200"
+          style={{ color: lang === 'en' ? '#fff' : 'var(--vesotel, #6366f1)' }}
+        >
+          <span className="text-sm">🇬🇧</span>
+          <span>EN</span>
+        </span>
+
+        {/* ES label */}
+        <span
+          className="relative z-10 flex items-center justify-center gap-1 w-[50px] text-xs font-bold tracking-widest transition-colors duration-200"
+          style={{ color: lang === 'es' ? '#fff' : 'var(--vesotel, #6366f1)' }}
+        >
+          <span className="text-sm">🇪🇸</span>
+          <span>ES</span>
+        </span>
+      </div>
     </div>
   );
 }
