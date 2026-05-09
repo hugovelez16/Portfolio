@@ -12,7 +12,7 @@ export function LanguageToggle() {
         className="relative flex items-center h-11 rounded-full p-1 cursor-pointer shadow-lg backdrop-blur-md select-none"
         style={{
           background: "hsl(var(--background) / 0.9)",
-          border: "1.5px solid color-mix(in srgb, var(--vesotel, #6366f1) 40%, transparent)",
+          border: "1.5px solid color-mix(in srgb, var(--vesotel, #E63946) 40%, transparent)",
           width: "112px",
         }}
         onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
@@ -23,7 +23,7 @@ export function LanguageToggle() {
         {/* Sliding pill */}
         <motion.div
           className="absolute top-1 h-9 w-[50px] rounded-full shadow-md"
-          style={{ background: "var(--vesotel, #6366f1)" }}
+          style={{ background: "var(--vesotel, #E63946)" }}
           animate={{ left: lang === 'en' ? "4px" : "calc(100% - 54px)" }}
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
         />
@@ -31,7 +31,7 @@ export function LanguageToggle() {
         {/* EN label */}
         <span
           className="relative z-10 flex items-center justify-center gap-1 w-[50px] text-xs font-bold tracking-widest transition-colors duration-200"
-          style={{ color: lang === 'en' ? '#fff' : 'var(--vesotel, #6366f1)' }}
+          style={{ color: lang === 'en' ? '#fff' : 'var(--vesotel, #E63946)' }}
         >
           <span className="text-sm">🇬🇧</span>
           <span>EN</span>
@@ -40,7 +40,7 @@ export function LanguageToggle() {
         {/* ES label */}
         <span
           className="relative z-10 flex items-center justify-center gap-1 w-[50px] text-xs font-bold tracking-widest transition-colors duration-200"
-          style={{ color: lang === 'es' ? '#fff' : 'var(--vesotel, #6366f1)' }}
+          style={{ color: lang === 'es' ? '#fff' : 'var(--vesotel, #E63946)' }}
         >
           <span className="text-sm">🇪🇸</span>
           <span>ES</span>
