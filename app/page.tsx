@@ -135,8 +135,8 @@ export default function Home() {
                 </div>
                 <p className="text-muted-foreground">Cisco Networking Academy</p>
                 <p className="max-w-md text-sm text-muted-foreground mt-2">
-                  Configuración de dispositivos Cisco, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico.
-                  <span className="block mt-1 italic font-medium text-vesotel/80">Hands-on experience con Packet Tracer.</span>
+                  {t.home.education.cert1Desc}
+                  <span className="block mt-1 italic font-medium text-vesotel/80">{t.home.education.cert1Note}</span>
                 </p>
                 <div className="mt-4">
                   <Button asChild variant="outline" size="sm" className="h-8 border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all text-xs">
@@ -157,8 +157,8 @@ export default function Home() {
                 </div>
                 <p className="text-muted-foreground">Cisco Networking Academy</p>
                 <p className="max-w-md text-sm text-muted-foreground mt-2">
-                  Certificación en fundamentos de red, direccionamiento IPv4/IPv6, routing y troubleshooting. 
-                  <span className="block mt-1 italic font-medium text-vesotel/80">Preparación activa para la certificación oficial Cisco CCNA.</span>
+                  {t.home.education.cert2Desc}
+                  <span className="block mt-1 italic font-medium text-vesotel/80">{t.home.education.cert2Note}</span>
                 </p>
                 <div className="mt-4">
                   <Button asChild variant="outline" size="sm" className="h-8 border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-all text-xs">

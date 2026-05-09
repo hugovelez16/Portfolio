@@ -20,6 +20,10 @@ export type Dictionary = {
       certification: string;
       issued: string;
       viewCredential: string;
+      cert1Desc: string;
+      cert1Note: string;
+      cert2Desc: string;
+      cert2Note: string;
       degree: string;
       university: string;
       degreeFocus: string;
