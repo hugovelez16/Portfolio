@@ -17,6 +17,31 @@ import architectureImg from "../../assets/architecture.png";
 type ModalId = 'scoping' | 'impersonation' | 'twofa' | 'sessions' | null;
 type TableId = 'users' | 'companies' | 'companyMembers' | 'workLogs' | 'userSessions' | 'auditLogs';
 
+function parseColumns(columnsStr: string) {
+  return columnsStr.split(' • ').map(col => {
+    const match = col.match(/^([a-z0-9_]+)\s*\(([^)]+)\)$/i);
+    if (match) {
+      const details = match[2];
+      return {
+        name: match[1],
+        details: details,
+        isPK: details.includes('PK'),
+        isFK: details.includes('FK'),
+        isJSONB: details.includes('JSONB'),
+        isUnique: details.includes('unique'),
+      };
+    }
+    return {
+      name: col,
+      details: '',
+      isPK: false,
+      isFK: false,
+      isJSONB: false,
+      isUnique: false,
+    };
+  });
+}
+
 export default function SkiVesotelPage() {
   const { t, lang } = useLanguage();
   const [activeModal, setActiveModal] = useState<ModalId>(null);
@@ -245,40 +270,80 @@ export default function SkiVesotelPage() {
                     {t.vesotel.database.tables[selectedTable].desc}
                   </p>
 
-                  <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                  <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                     {lang === 'es' ? 'Columnas del Esquema' : 'Schema Columns'}
                   </h5>
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {t.vesotel.database.tables[selectedTable].columns.split(' • ').map((col, idx) => {
-                      const isPK = col.includes('(PK');
-                      const isFK = col.includes('(FK');
-                      const isJSONB = col.includes('(JSONB)');
-                      const isUnique = col.includes('(unique)');
-
-                      let badgeClass = 'bg-muted text-muted-foreground';
-                      if (isPK) badgeClass = 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800/30';
-                      else if (isFK) badgeClass = 'bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-400 border border-violet-200 dark:border-violet-800/30';
-                      else if (isJSONB) badgeClass = 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30';
-                      else if (isUnique) badgeClass = 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800/30';
-
-                      return (
-                        <span key={idx} className={`px-2 py-0.5 rounded text-xs font-mono ${badgeClass}`}>
-                          {col}
-                        </span>
-                      );
-                    })}
+                  <div className="border rounded-xl overflow-hidden bg-background/30 border-muted/50 mb-6 font-sans">
+                    <div className="overflow-x-auto">
+                      <table className="min-w-full divide-y divide-muted/30">
+                        <thead className="bg-muted/40">
+                          <tr>
+                            <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                              {lang === 'es' ? 'Columna' : 'Column'}
+                            </th>
+                            <th className="px-4 py-2 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                              {lang === 'es' ? 'Restricciones / Tipo' : 'Constraints / Type'}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-muted/20 bg-background/10">
+                          {parseColumns(t.vesotel.database.tables[selectedTable].columns).map((col, idx) => (
+                            <tr key={idx} className="hover:bg-muted/5 transition-colors">
+                              <td className="px-4 py-2 font-mono text-xs font-semibold text-foreground">
+                                {col.name}
+                              </td>
+                              <td className="px-4 py-2">
+                                {col.details ? (
+                                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono ${
+                                    col.isPK ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800/30' :
+                                    col.isFK ? 'bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-400 border border-violet-200 dark:border-violet-800/30' :
+                                    col.isJSONB ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30' :
+                                    col.isUnique ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800/30' :
+                                    'bg-muted text-muted-foreground border border-muted/50'
+                                  }`}>
+                                    {col.details}
+                                  </span>
+                                ) : (
+                                  <span className="text-xs text-muted-foreground/40 font-mono">—</span>
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
 
                   {/* JSONB Columns Details (if present) */}
                   {('jsonb' in t.vesotel.database.tables[selectedTable]) && (
                     <div className="mt-6 border-t pt-6 border-muted/50">
-                      <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
                         {lang === 'es' ? 'Uso de Columnas JSONB' : 'JSONB Columns Usage'}
                       </h5>
-                      <div className="space-y-4">
-                        {Object.entries((t.vesotel.database.tables[selectedTable] as any).jsonb).map(([key, desc]: any) => (
-                          <div key={key} className="p-3.5 bg-background/60 rounded-xl border text-xs leading-relaxed">
-                            <p>{desc}</p>
+                      <div className="space-y-6">
+                        {Object.entries((t.vesotel.database.tables[selectedTable] as any).jsonb).map(([key, item]: any) => (
+                          <div key={key} className="p-4 bg-background/50 rounded-xl border border-muted/50 space-y-3 font-sans">
+                            <div className="flex items-center justify-between border-b border-muted/30 pb-2">
+                              <span className="text-sm font-bold font-mono text-vesotel-dark dark:text-vesotel-light">
+                                {item.name}
+                              </span>
+                              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30">
+                                JSONB
+                              </span>
+                            </div>
+                            <p className="text-xs text-muted-foreground leading-relaxed">
+                              {item.desc}
+                            </p>
+                            {item.example && (
+                              <div className="relative rounded-lg overflow-hidden border border-muted/50 bg-slate-950 p-3 shadow-inner">
+                                <span className="absolute right-3 top-2 text-[9px] text-muted-foreground/60 uppercase font-sans tracking-widest select-none">
+                                  JSON Example
+                                </span>
+                                <pre className="text-emerald-400 dark:text-emerald-400/90 font-mono text-[11px] leading-normal overflow-x-auto whitespace-pre">
+                                  {item.example}
+                                </pre>
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>

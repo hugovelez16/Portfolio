@@ -215,9 +215,9 @@ export type Dictionary = {
           desc: string;
           columns: string;
           jsonb: {
-            taxConfig: string;
-            worklogDefinitions: string;
-            settings: string;
+            taxConfig: { name: string; desc: string; example: string };
+            worklogDefinitions: { name: string; desc: string; example: string };
+            settings: { name: string; desc: string; example: string };
           };
         };
         companyMembers: {
@@ -225,8 +225,8 @@ export type Dictionary = {
           desc: string;
           columns: string;
           jsonb: {
-            ratesConfig: string;
-            settings: string;
+            ratesConfig: { name: string; desc: string; example: string };
+            settings: { name: string; desc: string; example: string };
           };
         };
         workLogs: {
@@ -234,8 +234,8 @@ export type Dictionary = {
           desc: string;
           columns: string;
           jsonb: {
-            extraData: string;
-            calculationSnapshot: string;
+            extraData: { name: string; desc: string; example: string };
+            calculationSnapshot: { name: string; desc: string; example: string };
           };
         };
         userSessions: {
@@ -248,7 +248,7 @@ export type Dictionary = {
           desc: string;
           columns: string;
           jsonb: {
-            extraData: string;
+            extraData: { name: string; desc: string; example: string };
           };
         };
       };

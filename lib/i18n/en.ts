@@ -217,9 +217,49 @@ export const en: Dictionary = {
           desc: "Business entities (ski schools). Each company has its own fiscal configuration, shift type definitions and feature settings, all stored in JSONB columns.",
           columns: "id (PK, uuid) • name • fiscal_id • tax_config (JSONB) • worklog_definitions (JSONB) • settings (JSONB) • created_at • updated_at",
           jsonb: {
-            taxConfig: "tax_config — Company fiscal configuration. Defines applicable withholdings: social security (e.g., 6.48%) and base income tax. Real example: { \"social_security\": 0.0648, \"irpf_base\": 0.15 }",
-            worklogDefinitions: "worklog_definitions — Defines available shift types for the company's workers. Each type specifies its unit (hours, days, fixed), label, extra fields and options. Real example: { \"particular\": { \"unit\": \"hours\", \"label\": \"Default\", \"fields\": [\"Pickup point\"], \"options\": [] } }",
-            settings: "settings — Global company settings: billing mode (gross/net), cost markup, enabled features (tutorials, supplements, coordination, night shifts, pickup point), input mode and allowed rate types.",
+            taxConfig: {
+              name: "tax_config",
+              desc: "Company fiscal configuration. Defines applicable withholdings: social security (e.g., 6.48%) and base income tax.",
+              example: `{
+  "social_security": 0.0648,
+  "irpf_base": 0.15
+}`,
+            },
+            worklogDefinitions: {
+              name: "worklog_definitions",
+              desc: "Defines available shift types for the company's workers. Each type specifies its unit (hours, days, fixed), label, extra fields and options.",
+              example: `{
+  "particular": {
+    "unit": "hours",
+    "label": "Particular",
+    "fields": ["Pickup point"],
+    "options": []
+  },
+  "cursillo": {
+    "unit": "days",
+    "label": "Cursillo",
+    "fields": ["Level", "Ratio"],
+    "options": ["Coordination supplement"]
+  }
+}`,
+            },
+            settings: {
+              name: "settings",
+              desc: "Global company settings: billing mode (gross/net), cost markup, enabled features (tutorials, supplements, coordination, night shifts, pickup point), input mode and allowed rate types.",
+              example: `{
+  "billing_mode": "gross",
+  "cost_markup": 0.1,
+  "features": {
+    "cursillos": true,
+    "supplements": true,
+    "coordination": true,
+    "night_shifts": false,
+    "pickup_point": true
+  },
+  "input_mode": "manual",
+  "allowed_rates": ["base", "extra"]
+}`,
+            },
           },
         },
         companyMembers: {
@@ -227,8 +267,35 @@ export const en: Dictionary = {
           desc: "Many-to-Many pivot table linking users with companies. Defines user role within each company and stores contract rate configuration. Composite primary key (user_id + company_id).",
           columns: "user_id (PK, FK → users) • company_id (PK, FK → companies) • role (companyrole enum, default: worker) • is_active • rates_config (JSONB) • settings (JSONB) • joined_at • updated_at",
           jsonb: {
-            ratesConfig: "rates_config — Specific contract rates for this user in this company. Defines base rate per shift type, whether it's gross or net, and individual tax overrides (SS, income tax, extras). Real example: { \"particular\": { \"base_rate\": 24, \"is_gross\": true, \"tax_overrides\": { \"ss\": null, \"irpf\": 0.025, \"extra\": 0 } } }",
-            settings: "settings — User-specific settings for this company, such as UI preferences or individually enabled features.",
+            ratesConfig: {
+              name: "rates_config",
+              desc: "Specific contract rates for this user in this company. Defines base rate per shift type, whether it's gross or net, and individual tax overrides (SS, income tax, extras).",
+              example: `{
+  "particular": {
+    "base_rate": 24.0,
+    "is_gross": true,
+    "tax_overrides": {
+      "ss": null,
+      "irpf": 0.025,
+      "extra": 0.0
+    }
+  }
+}`,
+            },
+            settings: {
+              name: "settings",
+              desc: "User-specific settings for this company, such as UI preferences (dark mode, default view) or active notification preferences.",
+              example: `{
+  "ui_preferences": {
+    "theme": "dark",
+    "default_view": "calendar"
+  },
+  "notifications": {
+    "email": true,
+    "push": false
+  }
+}`,
+            },
           },
         },
         workLogs: {
@@ -236,8 +303,38 @@ export const en: Dictionary = {
           desc: "Work shift log. Each entry represents a work day or period with automatic gross and net amount calculation. Includes a historical snapshot of all configuration used in the calculation to guarantee integrity.",
           columns: "id (PK, uuid) • user_id (FK → users) • company_id (FK → companies) • type • start_date • end_date • start_time • end_time • duration (numeric) • net_amount (numeric) • gross_amount (numeric) • extra_data (JSONB) • description • calculation_snapshot (JSONB) • created_at • updated_at",
           jsonb: {
-            extraData: "extra_data — Dynamic additional record data: selected options (language, night shift, etc.) and custom fields defined in the company's worklog_definitions.",
-            calculationSnapshot: "calculation_snapshot — Immutable historical snapshot capturing the calculation engine version, shift type definition, applied rate, performed calculations (gross, net, extras) and itemized display lines (income, taxes, totals). Ensures historical data is not affected by future rate changes.",
+            extraData: {
+              name: "extra_data",
+              desc: "Dynamic additional record data. Stores replies to custom fields required in the shift definition (e.g. ski level, meeting point).",
+              example: `{
+  "pickup_point": "Hotel Val de Ruda",
+  "language": "en",
+  "level": "C",
+  "ratio": "5:1"
+}`,
+            },
+            calculationSnapshot: {
+              name: "calculation_snapshot",
+              desc: "Immutable historical snapshot capturing the calculation engine version, shift type definition, applied rate, performed calculations (gross, net, extras) and itemized display lines. Ensures historical data is unaffected by future rate changes.",
+              example: `{
+  "engine_version": "1.2.0",
+  "base_rate": 24.0,
+  "duration": 4.5,
+  "gross_amount": 108.0,
+  "net_amount": 84.8,
+  "taxes": {
+    "social_security": 7.0,
+    "income_tax": 16.2
+  },
+  "breakdown": [
+    {
+      "type": "base_salary",
+      "label": "Regular hours",
+      "amount": 108.0
+    }
+  ]
+}`,
+            },
           },
         },
         userSessions: {
@@ -250,7 +347,15 @@ export const en: Dictionary = {
           desc: "Audit log for complete traceability. Records all impersonation actions performed by administrators, including which admin executed the action and on which user.",
           columns: "id (PK, uuid) • action • impersonated_user_id (FK → users) • admin_user_id (FK → users) • extra_data (JSONB) • created_at",
           jsonb: {
-            extraData: "extra_data — Additional contextual data about the audit action, such as source IP, device used, or changes made during impersonation.",
+            extraData: {
+              name: "extra_data",
+              desc: "Additional contextual data about the audit action, such as source IP, web browser/device used, and session identifier for security audits.",
+              example: `{
+  "ip_address": "192.168.99.123",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36...",
+  "session_id": "8361d06b-7ca9-4309-973d-77f3a4923025"
+}`,
+            },
           },
         },
       },

@@ -217,9 +217,49 @@ export const es: Dictionary = {
           desc: "Entidades empresariales (escuelas de esquí). Cada empresa tiene su propia configuración fiscal, definiciones de tipos de jornada y ajustes de funcionalidades, todo almacenado en columnas JSONB.",
           columns: "id (PK, uuid) • name • fiscal_id • tax_config (JSONB) • worklog_definitions (JSONB) • settings (JSONB) • created_at • updated_at",
           jsonb: {
-            taxConfig: "tax_config — Configuración fiscal de la empresa. Define las retenciones aplicables: seguridad social (ej: 6.48%) e IRPF base. Ejemplo real: { \"social_security\": 0.0648, \"irpf_base\": 0.15 }",
-            worklogDefinitions: "worklog_definitions — Define los tipos de jornada disponibles para los trabajadores de esa empresa. Cada tipo especifica su unidad (horas, días, fijo), etiqueta, campos extra y opciones. Ejemplo real: { \"particular\": { \"unit\": \"hours\", \"label\": \"Default\", \"fields\": [\"Punto de recogida\"], \"options\": [] } }",
-            settings: "settings — Ajustes globales de la empresa: modo de facturación (bruto/neto), margen de coste, funcionalidades habilitadas (cursillos, suplementos, coordinación, turnos nocturnos, punto de recogida), modo de entrada y tipos de tarifa permitidos.",
+            taxConfig: {
+              name: "tax_config",
+              desc: "Configuración fiscal de la empresa. Define las retenciones aplicables: seguridad social (ej: 6.48%) e IRPF base.",
+              example: `{
+  "social_security": 0.0648,
+  "irpf_base": 0.15
+}`,
+            },
+            worklogDefinitions: {
+              name: "worklog_definitions",
+              desc: "Define los tipos de jornada disponibles para los trabajadores de esa empresa. Cada tipo especifica su unidad (horas, días, fijo), etiqueta, campos extra y opciones.",
+              example: `{
+  "particular": {
+    "unit": "hours",
+    "label": "Particular",
+    "fields": ["Punto de recogida"],
+    "options": []
+  },
+  "cursillo": {
+    "unit": "days",
+    "label": "Cursillo",
+    "fields": ["Nivel", "Ratio"],
+    "options": ["Suplemento coordinación"]
+  }
+}`,
+            },
+            settings: {
+              name: "settings",
+              desc: "Ajustes globales de la empresa: modo de facturación (bruto/neto), margen de coste, funcionalidades habilitadas (cursillos, suplementos, coordinación, turnos nocturnos, punto de recogida), modo de entrada y tipos de tarifa permitidos.",
+              example: `{
+  "billing_mode": "gross",
+  "cost_markup": 0.1,
+  "features": {
+    "cursillos": true,
+    "supplements": true,
+    "coordination": true,
+    "night_shifts": false,
+    "pickup_point": true
+  },
+  "input_mode": "manual",
+  "allowed_rates": ["base", "extra"]
+}`,
+            },
           },
         },
         companyMembers: {
@@ -227,8 +267,35 @@ export const es: Dictionary = {
           desc: "Tabla pivote Many-to-Many que vincula usuarios con empresas. Define el rol del usuario dentro de cada empresa y almacena la configuración de tarifas del contrato. Clave primaria compuesta (user_id + company_id).",
           columns: "user_id (PK, FK → users) • company_id (PK, FK → companies) • role (companyrole enum, default: worker) • is_active • rates_config (JSONB) • settings (JSONB) • joined_at • updated_at",
           jsonb: {
-            ratesConfig: "rates_config — Tarifas específicas del contrato de este usuario en esta empresa. Define la tarifa base por tipo de jornada, si es bruta o neta, y sobrecargas fiscales individuales (SS, IRPF, extras). Ejemplo real: { \"particular\": { \"base_rate\": 24, \"is_gross\": true, \"tax_overrides\": { \"ss\": null, \"irpf\": 0.025, \"extra\": 0 } } }",
-            settings: "settings — Ajustes específicos del usuario en esta empresa, como preferencias de UI o funcionalidades habilitadas a nivel individual.",
+            ratesConfig: {
+              name: "rates_config",
+              desc: "Tarifas específicas del contrato de este usuario en esta empresa. Define la tarifa base por tipo de jornada, si es bruta o neta, y sobrecargas fiscales individuales (SS, IRPF, extras).",
+              example: `{
+  "particular": {
+    "base_rate": 24.0,
+    "is_gross": true,
+    "tax_overrides": {
+      "ss": null,
+      "irpf": 0.025,
+      "extra": 0.0
+    }
+  }
+}`,
+            },
+            settings: {
+              name: "settings",
+              desc: "Ajustes específicos del usuario en esta empresa, como preferencias de UI (modo oscuro, vista por defecto) o configuración de notificaciones activas.",
+              example: `{
+  "ui_preferences": {
+    "theme": "dark",
+    "default_view": "calendar"
+  },
+  "notifications": {
+    "email": true,
+    "push": false
+  }
+}`,
+            },
           },
         },
         workLogs: {
@@ -236,8 +303,38 @@ export const es: Dictionary = {
           desc: "Registro de jornadas laborales. Cada entrada representa un día o período de trabajo con cálculo automático de importes brutos y netos. Incluye un snapshot histórico de toda la configuración usada en el cálculo para garantizar integridad.",
           columns: "id (PK, uuid) • user_id (FK → users) • company_id (FK → companies) • type • start_date • end_date • start_time • end_time • duration (numeric) • net_amount (numeric) • gross_amount (numeric) • extra_data (JSONB) • description • calculation_snapshot (JSONB) • created_at • updated_at",
           jsonb: {
-            extraData: "extra_data — Datos dinámicos adicionales del registro: opciones seleccionadas (idioma, turno nocturno, etc.) y campos personalizados definidos en worklog_definitions de la empresa.",
-            calculationSnapshot: "calculation_snapshot — Snapshot histórico inmutable que captura la versión del motor de cálculo, la definición del tipo de jornada, la tarifa aplicada, los cálculos realizados (bruto, neto, extras) y las líneas de visualización desglosadas (ingresos, impuestos, totales). Garantiza que los datos históricos no se vean afectados por cambios futuros en tarifas.",
+            extraData: {
+              name: "extra_data",
+              desc: "Datos dinámicos adicionales del registro de jornada. Guarda las respuestas a los campos personalizados requeridos en la definición de la jornada (ej: nivel de esquí, punto de encuentro).",
+              example: `{
+  "pickup_point": "Hotel Val de Ruda",
+  "language": "es",
+  "level": "C",
+  "ratio": "5:1"
+}`,
+            },
+            calculationSnapshot: {
+              name: "calculation_snapshot",
+              desc: "Snapshot histórico inmutable que captura la versión del motor de cálculo, la definición del tipo de jornada, la tarifa aplicada, los cálculos realizados (bruto, neto, extras) y el desglose de conceptos. Esto previene que cambios de tarifas alteren registros antiguos.",
+              example: `{
+  "engine_version": "1.2.0",
+  "base_rate": 24.0,
+  "duration": 4.5,
+  "gross_amount": 108.0,
+  "net_amount": 84.8,
+  "taxes": {
+    "social_security": 7.0,
+    "income_tax": 16.2
+  },
+  "breakdown": [
+    {
+      "type": "base_salary",
+      "label": "Horas ordinarias",
+      "amount": 108.0
+    }
+  ]
+}`,
+            },
           },
         },
         userSessions: {
@@ -250,7 +347,15 @@ export const es: Dictionary = {
           desc: "Registro de auditoría para trazabilidad completa. Registra todas las acciones de impersonación realizadas por administradores, incluyendo qué admin ejecutó la acción y sobre qué usuario.",
           columns: "id (PK, uuid) • action • impersonated_user_id (FK → users) • admin_user_id (FK → users) • extra_data (JSONB) • created_at",
           jsonb: {
-            extraData: "extra_data — Datos contextuales adicionales sobre la acción de auditoría, como la IP de origen, el dispositivo usado o los cambios realizados durante la impersonación.",
+            extraData: {
+              name: "extra_data",
+              desc: "Datos contextuales adicionales sobre la acción de auditoría, como la IP de origen, el navegador web/dispositivo utilizado y el identificador de sesión para auditorías de seguridad.",
+              example: `{
+  "ip_address": "192.168.99.123",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36...",
+  "session_id": "8361d06b-7ca9-4309-973d-77f3a4923025"
+}`,
+            },
           },
         },
       },
