@@ -80,7 +80,7 @@ export default function Home() {
                 <ServerIcon className="w-5 h-5 text-indigo-500" /> {t.home.skills.infrastructure}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {["Docker", "Docker Compose", "Nginx (Proxy)", "VLANs", "VPNs", "SSH", "DNS", "Linux Admin (Ubuntu/Debian)"].map((tag) => (
+                {["Docker", "Docker Compose", "Proxmox VE", "Nginx Proxy Manager", "MikroTik", "VLANs / Subnets", "SSH", "DNS", "Linux Admin"].map((tag) => (
                   <span key={tag} className="px-2.5 py-0.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-800">
                     {tag}
                   </span>
@@ -94,7 +94,7 @@ export default function Home() {
                 <CodeIcon className="w-5 h-5 text-blue-500" /> {t.home.skills.development}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {["Java", "Python", "Node.js", "Microservicios", "REST APIs", "Auth (OIDC/OAuth2)", "SQL"].map((tag) => (
+                {["Python", "FastAPI", "Node.js", "Next.js", "TypeScript", "REST APIs", "JWT / OAuth2", "SQL / PostgreSQL"].map((tag) => (
                   <span key={tag} className="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-md text-xs font-medium border border-blue-200 dark:border-blue-800">
                     {tag}
                   </span>
@@ -108,7 +108,7 @@ export default function Home() {
                 <DatabaseIcon className="w-5 h-5 text-emerald-500" /> {t.home.skills.tools}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {["Git / GitHub", "VS Code", "Prompt Engineering", "Scripting", "Refactoring con LLMs", "Inglés (B2)"].map((tag) => (
+                {["Git / GitHub", "GitHub Actions (CI/CD)", "VS Code", "Prompt Engineering", "Scripting", "AI-Assisted Dev", "Inglés (B2)"].map((tag) => (
                   <span key={tag} className="px-2.5 py-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-md text-xs font-medium border border-emerald-200 dark:border-emerald-800">
                     {tag}
                   </span>

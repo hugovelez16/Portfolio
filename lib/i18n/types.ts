@@ -75,41 +75,75 @@ export type Dictionary = {
     back: string;
     title: string;
     subtitle: string;
-    networks: {
+    overview: {
       title: string;
-      table: {
-        network: string;
-        type: string;
-        description: string;
-      };
-      proxyDesc: string;
-      vesotelDesc: string;
-      authentikDesc: string;
+      desc: string;
+      migration: string;
     };
-    services: {
+    proxmox: {
       title: string;
-      infra: {
-        title: string;
-        caddy: string;
-        pihole: string;
-        authentik: string;
-      };
-      media: {
-        title: string;
+      desc: string;
+      node1: string;
+      node2: string;
+      clusterNote: string;
+    };
+    networking: {
+      title: string;
+      desc: string;
+      mikrotik: string;
+      subnet: string;
+      isolation: string;
+    };
+    vms: {
+      title: string;
+      desc: string;
+      nginxProxy: {
+        name: string;
         desc: string;
       };
-      mgmt: {
-        title: string;
+      mediaServer: {
+        name: string;
+        desc: string;
+        status: string;
+        services: string[];
+      };
+      dockerServices: {
+        name: string;
+        desc: string;
+        firefly: {
+          name: string;
+          desc: string;
+        };
+        pgadmin: {
+          name: string;
+          desc: string;
+        };
+        odoo: {
+          name: string;
+          desc: string;
+        };
+      };
+      floci: {
+        name: string;
+        desc: string;
+        detail: string;
+      };
+    };
+    lxc: {
+      title: string;
+      desc: string;
+    };
+    legacy: {
+      title: string;
+      desc: string;
+      services: {
+        pihole: string;
+        authentik: string;
         homepage: string;
         portainer: string;
-        uptime: string;
+        uptimeKuma: string;
         vaultwarden: string;
-      };
-      dev: {
-        title: string;
         jupyter: string;
-        dai: string;
-        odoo: string;
       };
     };
     note: string;
@@ -135,7 +169,31 @@ export type Dictionary = {
         db: string;
         auth: string;
       };
+      redis: {
+        title: string;
+        desc: string;
+      };
       caption: string;
+    };
+    saas: {
+      title: string;
+      desc: string;
+      dynamicScoping: {
+        title: string;
+        desc: string;
+      };
+      impersonation: {
+        title: string;
+        desc: string;
+      };
+      twoFactor: {
+        title: string;
+        desc: string;
+      };
+      sessionMgmt: {
+        title: string;
+        desc: string;
+      };
     };
     database: {
       title: string;
@@ -146,9 +204,31 @@ export type Dictionary = {
         users: string;
         companies: string;
         pivot: string;
-        rates: string;
         worklog: string;
+        sessions: string;
+        audit: string;
       };
+    };
+    cicd: {
+      title: string;
+      desc: string;
+      step1: {
+        title: string;
+        desc: string;
+      };
+      step2: {
+        title: string;
+        desc: string;
+      };
+      step3: {
+        title: string;
+        desc: string;
+      };
+      step4: {
+        title: string;
+        desc: string;
+      };
+      ghcrNote: string;
     };
     security: {
       title: string;
@@ -167,5 +247,8 @@ export type Dictionary = {
       };
     };
     note: string;
+  };
+  modal: {
+    close: string;
   };
 };

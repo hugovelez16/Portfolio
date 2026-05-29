@@ -37,12 +37,12 @@ export const es: Dictionary = {
       title: "Proyectos Destacados (Hands-on Experience)",
       cta: "Ver Detalles",
       server: {
-        name: "Vesotel Home Lab | Infraestructura de Red & Self-Hosting",
-        description: "Rol: Network Architect & SysAdmin. Diseño de infraestructura segmentada, seguridad perimetral con Nginx Proxy Manager y orquestación Docker para alta disponibilidad.",
+        name: "Home Lab | Clúster Proxmox & Infraestructura de Red",
+        description: "Rol: Network Architect & SysAdmin. Clúster Proxmox de 2 nodos con VMs y LXC, red segmentada con MikroTik y orquestación Docker para servicios self-hosted.",
       },
       vesotel: {
         name: "Ski Vesotel | Plataforma SaaS",
-        description: "Rol: Full Stack Developer. Sistema de microservicios, Auth OIDC y automatización de procesos de facturación.",
+        description: "Rol: Full Stack Developer. Sistema multi-empresa con CI/CD automatizado (GitHub Actions + Self-hosted Runner), Auth JWT RS256 con 2FA y despliegue en contenedores.",
       },
     },
     experience: {
@@ -75,99 +75,182 @@ export const es: Dictionary = {
   },
   server: {
     back: "Volver al Portfolio",
-    title: "Servidor Vesotel - Home Lab",
-    subtitle: "Ecosistema de contenedores Docker orquestados, divididos en Stacks y gestionados a través de un único punto de entrada (Reverse Proxy).",
-    networks: {
-      title: "Redes y Conectividad",
-      table: {
-        network: "Red",
-        type: "Tipo",
-        description: "Descripción",
-      },
-      proxyDesc: "Pública. Conecta el Proxy con cualquier servicio web.",
-      vesotelDesc: "Privada para Ski Vesotel (Front <-> Back <-> DB).",
-      authentikDesc: "Infraestructura de identidad y autenticación.",
+    title: "Home Lab — Clúster Proxmox & Infraestructura",
+    subtitle: "Infraestructura de servidores doméstica en proceso de migración a un clúster Proxmox de alta disponibilidad, gestionada mediante redes segmentadas y virtualización avanzada.",
+    overview: {
+      title: "Visión General",
+      desc: "Mi Home Lab ha evolucionado desde un único servidor monolítico con Docker a un clúster Proxmox de 2 nodos físicos ubicados en mi domicilio. El objetivo es replicar un entorno empresarial real para aprendizaje continuo.",
+      migration: "Actualmente estoy migrando servicios del servidor principal (stacks Docker) a máquinas virtuales dedicadas dentro del clúster Proxmox, ganando aislamiento, flexibilidad y resiliencia.",
     },
-    services: {
-      title: "Catálogo de Servicios",
-      infra: {
-        title: "Infraestructura Base",
-        caddy: "Gestiona SSL automático y enruta todo el tráfico entrante.",
-        pihole: "DNS Sinkhole para bloqueo de publicidad en toda la red.",
-        authentik: "Proveer identidad unificada (OIDC/SAML) para todos los servicios.",
+    proxmox: {
+      title: "Clúster Proxmox VE",
+      desc: "Plataforma de virtualización open-source que permite gestionar VMs (KVM) y contenedores LXC desde una interfaz web unificada.",
+      node1: "Nodo 1 — Servidor principal del clúster. Aloja la mayoría de VMs de producción.",
+      node2: "Nodo 2 — Segundo nodo físico. Permite distribución de carga y redundancia.",
+      clusterNote: "La arquitectura de clúster permite migración en vivo de VMs entre nodos y gestión centralizada de recursos.",
+    },
+    networking: {
+      title: "Arquitectura de Red",
+      desc: "La segmentación de red es clave para aislar el tráfico del laboratorio de la red doméstica.",
+      mikrotik: "Utilizo un router MikroTik como núcleo de la red, que me permite crear subredes dedicadas, configurar reglas de firewall avanzadas y gestionar el routing entre VLANs.",
+      subnet: "Todos los servidores y VMs del Home Lab operan en una subred independiente, aislada de la red local doméstica (WiFi, dispositivos personales, etc.).",
+      isolation: "Gracias a mis conocimientos de routing y switching, puedo levantar tantas VMs como necesite sin comprometer la seguridad ni el rendimiento de mi red local.",
+    },
+    vms: {
+      title: "Máquinas Virtuales (KVM)",
+      desc: "Cada VM cumple una función específica, aislando servicios y facilitando la gestión independiente.",
+      nginxProxy: {
+        name: "Nginx Proxy Manager",
+        desc: "Proxy inverso con interfaz gráfica para gestionar certificados SSL (Let's Encrypt) y enrutar el tráfico entrante hacia los distintos servicios internos del laboratorio. Actúa como punto de entrada único.",
       },
-      media: {
-        title: "Media Automation (*Arr)",
-        desc: "Suite completa de entretenimiento automatizado.",
+      mediaServer: {
+        name: "Media Server",
+        desc: "VM dedicada para el stack de entretenimiento automatizado. Actualmente en proceso de migración desde el servidor principal a esta VM independiente para mejorar el aislamiento.",
+        status: "En migración",
+        services: ["Jellyfin", "Plex", "Radarr", "Sonarr", "Prowlarr", "Qbittorrent"],
       },
-      mgmt: {
-        title: "Gestión y Monitorización",
-        homepage: "Dashboard centralizado.",
-        portainer: "GUI para gestión de Docker.",
-        uptime: "Monitorización de estado de servicios.",
-        vaultwarden: "Gestor de contraseñas self-hosted.",
+      dockerServices: {
+        name: "Servicios Docker",
+        desc: "VM polivalente para ejecutar múltiples contenedores Docker de herramientas de gestión y desarrollo.",
+        firefly: {
+          name: "Firefly III",
+          desc: "Gestor de finanzas personales open-source. Consiste en una base de datos PostgreSQL y una interfaz web para registrar, categorizar y analizar ingresos, gastos y presupuestos.",
+        },
+        pgadmin: {
+          name: "pgAdmin",
+          desc: "Herramienta gráfica de administración de bases de datos PostgreSQL. Permite conectarme a todas mis bases de datos, visualizar esquemas, ejecutar consultas SQL y gestionar usuarios y permisos.",
+        },
+        odoo: {
+          name: "Odoo ERP",
+          desc: "Suite empresarial (ERP) open-source que integra módulos de CRM, contabilidad, inventario, RRHH y más. Lo utilizo como entorno de investigación para aprender cómo funcionan los sistemas ERP empresariales.",
+        },
       },
-      dev: {
-        title: "Entornos de Desarrollo",
-        jupyter: "Notebooks para análisis de datos.",
-        dai: "Mongo + Express + Node para docencia.",
-        odoo: "Gestión empresarial (v18).",
+      floci: {
+        name: "Floci (AWS Local)",
+        desc: "Servicio que replica los servicios de Amazon Web Services (AWS) de forma local. Permite simular servicios como S3, Lambda, DynamoDB, SQS y más sin coste alguno.",
+        detail: "Lo utilizo para aprender y experimentar con la infraestructura cloud de AWS sin generar costes y sin exponer datos sensibles al exterior. Es ideal para pruebas de concepto y formación continua en cloud computing.",
       },
     },
-    note: "Servidor Vesotel demuestra la capacidad de orquestar y mantener una infraestructura compleja con múltiples dependencias, redes aisladas y servicios críticos funcionando 24/7.",
+    lxc: {
+      title: "Contenedores LXC",
+      desc: "Proxmox permite ejecutar contenedores Linux ligeros (LXC) que comparten el kernel del host, ofreciendo un rendimiento casi nativo con menor consumo de recursos que una VM completa. Los utilizo para servicios ligeros como Nginx Proxy Manager.",
+    },
+    legacy: {
+      title: "Servidor Principal (Legacy)",
+      desc: "El servidor original donde comenzó el Home Lab. Aún ejecuta algunos servicios Docker que se irán migrando progresivamente al clúster Proxmox.",
+      services: {
+        pihole: "Pi-hole — DNS Sinkhole que bloquea publicidad y rastreadores a nivel de red para todos los dispositivos conectados.",
+        authentik: "Authentik — Proveedor de identidad (IdP) que ofrece Single Sign-On (SSO) mediante protocolos OIDC y SAML para todos los servicios del laboratorio.",
+        homepage: "Homepage — Dashboard centralizado que muestra el estado de todos los servicios del Home Lab en una única interfaz.",
+        portainer: "Portainer — Interfaz gráfica para gestión de contenedores Docker. Permite crear, monitorizar y administrar stacks sin usar la terminal.",
+        uptimeKuma: "Uptime Kuma — Sistema de monitorización que verifica la disponibilidad de todos los servicios y envía alertas en caso de caída.",
+        vaultwarden: "Vaultwarden — Gestor de contraseñas self-hosted compatible con Bitwarden. Almacena credenciales de forma cifrada y permite acceso desde múltiples dispositivos.",
+        jupyter: "JupyterLab — Entorno interactivo de notebooks para análisis de datos, prototipado en Python y experimentación con Machine Learning.",
+      },
+    },
+    note: "Este Home Lab demuestra la capacidad de diseñar, desplegar y mantener una infraestructura compleja con virtualización, redes segmentadas, servicios containerizados y flujos de trabajo profesionales — todo gestionado desde casa.",
   },
   vesotel: {
     back: "Volver al Portfolio",
     title: "Ski Vesotel",
-    subtitle: "Plataforma de gestión integral para escuela de esquí. Permite a los profesores registrar sus horas (clases particulares, cursillos) y a la administración gestionar nóminas, tarifas y usuarios.",
+    subtitle: "Plataforma SaaS multi-empresa de gestión integral para escuelas de esquí. Permite a los profesores registrar sus jornadas laborales (clases particulares, cursillos) y a la administración gestionar nóminas, tarifas dinámicas y usuarios con control de roles granular.",
     architecture: {
       title: "Arquitectura del Sistema",
-      desc: "El sistema sigue una arquitectura de microservicios contenerizada:",
+      desc: "El sistema sigue una arquitectura de microservicios contenerizada con 4 servicios principales orquestados mediante Docker Compose:",
       frontend: {
-        title: "1. Frontend",
+        title: "Frontend",
         container: "Contenedor",
         framework: "Framework",
         port: "Puerto",
         build: "Build",
       },
       backend: {
-        title: "2. Backend",
+        title: "Backend API",
         container: "Contenedor",
         framework: "Framework",
         db: "Base de Datos",
         auth: "Auth",
       },
+      redis: {
+        title: "Redis Cache",
+        desc: "Caché en memoria y gestión de sesiones. Configurado con política LRU (Least Recently Used) y límite de 256MB para rate limiting y estados temporales.",
+      },
       caption: "Diagrama de Arquitectura y Flujo de Datos",
+    },
+    saas: {
+      title: "Funcionalidades Avanzadas SaaS",
+      desc: "El sistema implementa patrones SaaS multi-tenant avanzados que permiten a múltiples empresas operar de forma independiente en la misma instancia.",
+      dynamicScoping: {
+        title: "Dynamic Scoping (Contexto Ágil)",
+        desc: "Los usuarios pueden alternar entre diferentes empresas y roles sin cerrar sesión. El contexto activo (company_id y role) se almacena directamente en el JWT, y el endpoint /auth/switch-scope permite cambiar de contexto de forma dinámica. Todos los permisos se validan contra el scope activo del token.",
+      },
+      impersonation: {
+        title: "Impersonación de Usuarios",
+        desc: "Los administradores globales pueden auditar cuentas de usuario directamente. Al impersonar se guardan \"backup cookies\" de la sesión admin, y al terminar se restauran las credenciales originales sin re-autenticación. Todas las acciones bajo impersonación quedan registradas en la tabla AuditLog.",
+      },
+      twoFactor: {
+        title: "Autenticación 2FA (TOTP)",
+        desc: "Doble factor de autenticación mediante aplicaciones como Google Authenticator. Los secretos OTP se almacenan cifrados con AES (Fernet) en la base de datos, garantizando la seguridad incluso en caso de acceso no autorizado a la DB.",
+      },
+      sessionMgmt: {
+        title: "Gestión de Sesiones (RS256)",
+        desc: "JWT firmado con algoritmo asimétrico RS256 (clave privada para firmar, pública para verificar). Sistema de refresh tokens con revocación remota y seguimiento de dispositivos conectados (IP, nombre de dispositivo, última actividad).",
+      },
     },
     database: {
       title: "Estructura de Datos",
-      desc: "El núcleo del sistema es una base de datos relacional PostgreSQL que gestiona usuarios, empresas y registros de trabajo.",
+      desc: "El núcleo del sistema es una base de datos PostgreSQL 16 gestionada mediante SQLAlchemy ORM y Alembic para control de versiones del esquema. El modelo utiliza JSONB para configuraciones dinámicas (tarifas, definiciones de turnos).",
       caption: "Diagrama Entidad-Relación",
       tables: {
         title: "Tablas Principales",
-        users: "Users: Tabla central con roles y perfiles.",
-        companies: "Companies: Escuelas de esquí o entidades legales.",
-        pivot: "CompanyMember: Tabla pivote (Many-to-Many) que define roles por empresa.",
-        rates: "UserCompanyRate: Tarifas y retenciones específicas por usuario y empresa.",
-        worklog: "WorkLog: Registro diario (horas o días), con cálculo automático de importes brutos y netos.",
+        users: "Users — Tabla central de usuarios con roles (admin/user), soporte 2FA y empresa por defecto.",
+        companies: "Companies — Entidades empresariales con configuración fiscal dinámica (JSONB) y definiciones de tipos de jornada.",
+        pivot: "CompanyMember — Tabla pivote Many-to-Many que define el rol de cada usuario por empresa (admin/manager/worker) e incluye la configuración de tarifas del contrato (rates_config en JSONB).",
+        worklog: "WorkLog — Registro diario de jornadas (horas, cursillos) con cálculo automático de importes brutos/netos y snapshot histórico de la configuración usada en el cálculo.",
+        sessions: "UserSession — Gestión avanzada de sesiones con refresh tokens, seguimiento de dispositivos e IP, y revocación remota.",
+        audit: "AuditLog — Registro de auditoría de todas las acciones de impersonación, incluyendo usuario administrador, usuario impersonado y datos extra en JSONB.",
       },
+    },
+    cicd: {
+      title: "Pipeline CI/CD",
+      desc: "El despliegue está completamente automatizado mediante GitHub Actions. Cada push a la rama main activa un pipeline de 2 etapas:",
+      step1: {
+        title: "1. Build & Push (GitHub-hosted runner)",
+        desc: "Se compilan las imágenes Docker del frontend y backend y se suben a GitHub Container Registry (GHCR) como imágenes privadas.",
+      },
+      step2: {
+        title: "2. Deploy (Self-hosted runner)",
+        desc: "Un runner auto-alojado en mi servidor doméstico (192.168.x.x) descarga las nuevas imágenes desde GHCR, ejecuta las migraciones de base de datos con Alembic y levanta los contenedores actualizados.",
+      },
+      step3: {
+        title: "3. Migraciones Automáticas",
+        desc: "Antes de levantar los servicios, se ejecuta 'alembic upgrade head' en un contenedor temporal para aplicar cambios en el esquema de la base de datos de forma segura.",
+      },
+      step4: {
+        title: "4. Limpieza",
+        desc: "Tras el despliegue, se ejecuta 'docker image prune' para eliminar imágenes obsoletas y liberar espacio en disco del servidor de producción.",
+      },
+      ghcrNote: "Las imágenes se alojan en GitHub Container Registry (GHCR), que permite almacenar imágenes Docker privadas vinculadas al repositorio, eliminando la necesidad de un registry propio.",
     },
     security: {
       title: "Seguridad y Despliegue",
       desc: "El acceso público sigue un esquema de Defensa en Profundidad con 3 capas, diseñado para exponer el servicio de forma segura.",
       layer1: {
         title: "Capa 1: Reverse Proxy",
-        desc: "Plesk + Let's Encrypt SSL. Termina la conexión segura y redirige al túnel.",
+        desc: "Nginx Proxy Manager con certificados SSL Let's Encrypt. Termina la conexión segura y redirige al servicio interno.",
       },
       layer2: {
-        title: "Capa 2: Túnel SSH",
-        desc: "Conexión cifrada persistente (SystemD) entre el VPS público y el servidor local.",
+        title: "Capa 2: Red Aislada",
+        desc: "Los servicios operan en una subred dedicada del MikroTik, aislados de la red doméstica. El tráfico entre VMs se gestiona mediante reglas de firewall.",
       },
       layer3: {
-        title: "Capa 3: Docker",
-        desc: "Red privada aislada. Contenedores con usuarios no privilegiados (UID 1000).",
+        title: "Capa 3: Docker Networks",
+        desc: "Redes Docker bridge aisladas (app y db). Los contenedores se comunican entre sí sin exponer puertos innecesarios. Variables sensibles inyectadas vía GitHub Secrets.",
       },
     },
-    note: "Nota: Este es un proyecto en producción real. La documentación completa incluye configuraciones de despliegue sensibles que se han omitido por seguridad.",
+    note: "Nota: Este es un proyecto en producción real utilizado por una escuela de esquí. La documentación completa incluye configuraciones sensibles que se han omitido por seguridad.",
+  },
+  modal: {
+    close: "Cerrar",
   },
 };
