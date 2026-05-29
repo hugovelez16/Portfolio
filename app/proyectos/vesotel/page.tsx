@@ -359,51 +359,53 @@ export default function SkiVesotelPage() {
             </h2>
             <p className="mb-6 text-muted-foreground">{t.vesotel.cicd.desc}</p>
 
-            <div className="relative">
-              {/* Pipeline Timeline */}
-              <div className="absolute left-[19px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-blue-500 via-emerald-500 to-amber-500 hidden md:block" />
+            <div>
+              <div className="relative">
+                {/* Pipeline Timeline */}
+                <div className="absolute left-[15px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-blue-500 via-emerald-500 to-amber-500 hidden md:block" />
 
-              <div className="space-y-4">
-                {[
-                  {
-                    step: t.vesotel.cicd.step1,
-                    icon: <PackageIcon className="h-4 w-4" />,
-                    color: 'blue',
-                    bgColor: 'bg-blue-100 dark:bg-blue-900/30',
-                    textColor: 'text-blue-600 dark:text-blue-400',
-                  },
-                  {
-                    step: t.vesotel.cicd.step2,
-                    icon: <RocketIcon className="h-4 w-4" />,
-                    color: 'emerald',
-                    bgColor: 'bg-emerald-100 dark:bg-emerald-900/30',
-                    textColor: 'text-emerald-600 dark:text-emerald-400',
-                  },
-                  {
-                    step: t.vesotel.cicd.step3,
-                    icon: <RefreshCwIcon className="h-4 w-4" />,
-                    color: 'violet',
-                    bgColor: 'bg-violet-100 dark:bg-violet-900/30',
-                    textColor: 'text-violet-600 dark:text-violet-400',
-                  },
-                  {
-                    step: t.vesotel.cicd.step4,
-                    icon: <TrashIcon className="h-4 w-4" />,
-                    color: 'amber',
-                    bgColor: 'bg-amber-100 dark:bg-amber-900/30',
-                    textColor: 'text-amber-600 dark:text-amber-400',
-                  },
-                ].map((item, i) => (
-                  <div key={i} className="flex gap-4 items-start md:ml-0">
-                    <div className={`p-2 rounded-lg ${item.bgColor} flex-shrink-0 z-10`}>
-                      <div className={item.textColor}>{item.icon}</div>
+                <div className="space-y-4">
+                  {[
+                    {
+                      step: t.vesotel.cicd.step1,
+                      icon: <PackageIcon className="h-4 w-4" />,
+                      color: 'blue',
+                      bgColor: 'bg-blue-100 dark:bg-blue-900/30',
+                      textColor: 'text-blue-600 dark:text-blue-400',
+                    },
+                    {
+                      step: t.vesotel.cicd.step2,
+                      icon: <RocketIcon className="h-4 w-4" />,
+                      color: 'emerald',
+                      bgColor: 'bg-emerald-100 dark:bg-emerald-900/30',
+                      textColor: 'text-emerald-600 dark:text-emerald-400',
+                    },
+                    {
+                      step: t.vesotel.cicd.step3,
+                      icon: <RefreshCwIcon className="h-4 w-4" />,
+                      color: 'violet',
+                      bgColor: 'bg-violet-100 dark:bg-violet-900/30',
+                      textColor: 'text-violet-600 dark:text-violet-400',
+                    },
+                    {
+                      step: t.vesotel.cicd.step4,
+                      icon: <TrashIcon className="h-4 w-4" />,
+                      color: 'amber',
+                      bgColor: 'bg-amber-100 dark:bg-amber-900/30',
+                      textColor: 'text-amber-600 dark:text-amber-400',
+                    },
+                  ].map((item, i) => (
+                    <div key={i} className="flex gap-4 items-start md:ml-0">
+                      <div className={`p-2 rounded-lg ${item.bgColor} flex-shrink-0 z-10`}>
+                        <div className={item.textColor}>{item.icon}</div>
+                      </div>
+                      <div className="p-4 border rounded-xl bg-card flex-1 hover:shadow-md transition-shadow">
+                        <h4 className="font-bold mb-1">{item.step.title}</h4>
+                        <p className="text-sm text-muted-foreground">{item.step.desc}</p>
+                      </div>
                     </div>
-                    <div className="p-4 border rounded-xl bg-card flex-1 hover:shadow-md transition-shadow">
-                      <h4 className="font-bold mb-1">{item.step.title}</h4>
-                      <p className="text-sm text-muted-foreground">{item.step.desc}</p>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
               <div className="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-lg">
