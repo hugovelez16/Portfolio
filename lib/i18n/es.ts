@@ -198,17 +198,61 @@ export const es: Dictionary = {
       },
     },
     database: {
-      title: "Estructura de Datos",
-      desc: "El núcleo del sistema es una base de datos PostgreSQL 16 gestionada mediante SQLAlchemy ORM y Alembic para control de versiones del esquema. El modelo utiliza JSONB para configuraciones dinámicas (tarifas, definiciones de turnos).",
-      caption: "Diagrama Entidad-Relación",
+      title: "Estructura de Datos (PostgreSQL 16)",
+      desc: "Base de datos relacional gestionada mediante SQLAlchemy ORM y Alembic para control de versiones del esquema. Hace uso extensivo de columnas JSONB para configuraciones dinámicas, lo que permite a cada empresa personalizar tarifas, tipos de jornada y funcionalidades sin modificar el esquema.",
+      enums: {
+        title: "Tipos Enumerados",
+        userrole: "userrole — Rol global del usuario en el sistema: admin (super administrador) o user (usuario estándar).",
+        companyrole: "companyrole — Rol del usuario dentro de una empresa específica: admin (administrador), manager (supervisor/jefe) o worker (empleado).",
+      },
       tables: {
-        title: "Tablas Principales",
-        users: "Users — Tabla central de usuarios con roles (admin/user), soporte 2FA y empresa por defecto.",
-        companies: "Companies — Entidades empresariales con configuración fiscal dinámica (JSONB) y definiciones de tipos de jornada.",
-        pivot: "CompanyMember — Tabla pivote Many-to-Many que define el rol de cada usuario por empresa (admin/manager/worker) e incluye la configuración de tarifas del contrato (rates_config en JSONB).",
-        worklog: "WorkLog — Registro diario de jornadas (horas, cursillos) con cálculo automático de importes brutos/netos y snapshot histórico de la configuración usada en el cálculo.",
-        sessions: "UserSession — Gestión avanzada de sesiones con refresh tokens, seguimiento de dispositivos e IP, y revocación remota.",
-        audit: "AuditLog — Registro de auditoría de todas las acciones de impersonación, incluyendo usuario administrador, usuario impersonado y datos extra en JSONB.",
+        title: "Tablas del Esquema",
+        users: {
+          name: "users",
+          desc: "Tabla central de usuarios registrados. Almacena credenciales, rol global, estado de 2FA y empresa por defecto. Cada usuario tiene un UUID como clave primaria.",
+          columns: "id (PK, uuid) • email (unique) • hashed_password • first_name • last_name • role (userrole enum) • is_active • default_company_id (FK → companies) • must_change_password • is_2fa_enabled • otp_secret • created_at • updated_at",
+        },
+        companies: {
+          name: "companies",
+          desc: "Entidades empresariales (escuelas de esquí). Cada empresa tiene su propia configuración fiscal, definiciones de tipos de jornada y ajustes de funcionalidades, todo almacenado en columnas JSONB.",
+          columns: "id (PK, uuid) • name • fiscal_id • tax_config (JSONB) • worklog_definitions (JSONB) • settings (JSONB) • created_at • updated_at",
+          jsonb: {
+            taxConfig: "tax_config — Configuración fiscal de la empresa. Define las retenciones aplicables: seguridad social (ej: 6.48%) e IRPF base. Ejemplo real: { \"social_security\": 0.0648, \"irpf_base\": 0.15 }",
+            worklogDefinitions: "worklog_definitions — Define los tipos de jornada disponibles para los trabajadores de esa empresa. Cada tipo especifica su unidad (horas, días, fijo), etiqueta, campos extra y opciones. Ejemplo real: { \"particular\": { \"unit\": \"hours\", \"label\": \"Default\", \"fields\": [\"Punto de recogida\"], \"options\": [] } }",
+            settings: "settings — Ajustes globales de la empresa: modo de facturación (bruto/neto), margen de coste, funcionalidades habilitadas (cursillos, suplementos, coordinación, turnos nocturnos, punto de recogida), modo de entrada y tipos de tarifa permitidos.",
+          },
+        },
+        companyMembers: {
+          name: "company_members",
+          desc: "Tabla pivote Many-to-Many que vincula usuarios con empresas. Define el rol del usuario dentro de cada empresa y almacena la configuración de tarifas del contrato. Clave primaria compuesta (user_id + company_id).",
+          columns: "user_id (PK, FK → users) • company_id (PK, FK → companies) • role (companyrole enum, default: worker) • is_active • rates_config (JSONB) • settings (JSONB) • joined_at • updated_at",
+          jsonb: {
+            ratesConfig: "rates_config — Tarifas específicas del contrato de este usuario en esta empresa. Define la tarifa base por tipo de jornada, si es bruta o neta, y sobrecargas fiscales individuales (SS, IRPF, extras). Ejemplo real: { \"particular\": { \"base_rate\": 24, \"is_gross\": true, \"tax_overrides\": { \"ss\": null, \"irpf\": 0.025, \"extra\": 0 } } }",
+            settings: "settings — Ajustes específicos del usuario en esta empresa, como preferencias de UI o funcionalidades habilitadas a nivel individual.",
+          },
+        },
+        workLogs: {
+          name: "work_logs",
+          desc: "Registro de jornadas laborales. Cada entrada representa un día o período de trabajo con cálculo automático de importes brutos y netos. Incluye un snapshot histórico de toda la configuración usada en el cálculo para garantizar integridad.",
+          columns: "id (PK, uuid) • user_id (FK → users) • company_id (FK → companies) • type • start_date • end_date • start_time • end_time • duration (numeric) • net_amount (numeric) • gross_amount (numeric) • extra_data (JSONB) • description • calculation_snapshot (JSONB) • created_at • updated_at",
+          jsonb: {
+            extraData: "extra_data — Datos dinámicos adicionales del registro: opciones seleccionadas (idioma, turno nocturno, etc.) y campos personalizados definidos en worklog_definitions de la empresa.",
+            calculationSnapshot: "calculation_snapshot — Snapshot histórico inmutable que captura la versión del motor de cálculo, la definición del tipo de jornada, la tarifa aplicada, los cálculos realizados (bruto, neto, extras) y las líneas de visualización desglosadas (ingresos, impuestos, totales). Garantiza que los datos históricos no se vean afectados por cambios futuros en tarifas.",
+          },
+        },
+        userSessions: {
+          name: "user_sessions",
+          desc: "Gestión avanzada de sesiones activas. Cada sesión almacena un refresh token único, información del dispositivo y permite revocación remota individual.",
+          columns: "id (PK, uuid) • user_id (FK → users) • refresh_token (unique) • device_name • ip_address • is_active • last_active • created_at",
+        },
+        auditLogs: {
+          name: "audit_logs",
+          desc: "Registro de auditoría para trazabilidad completa. Registra todas las acciones de impersonación realizadas por administradores, incluyendo qué admin ejecutó la acción y sobre qué usuario.",
+          columns: "id (PK, uuid) • action • impersonated_user_id (FK → users) • admin_user_id (FK → users) • extra_data (JSONB) • created_at",
+          jsonb: {
+            extraData: "extra_data — Datos contextuales adicionales sobre la acción de auditoría, como la IP de origen, el dispositivo usado o los cambios realizados durante la impersonación.",
+          },
+        },
       },
     },
     cicd: {

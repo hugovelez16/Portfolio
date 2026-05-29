@@ -198,15 +198,59 @@ export type Dictionary = {
     database: {
       title: string;
       desc: string;
-      caption: string;
+      enums: {
+        title: string;
+        userrole: string;
+        companyrole: string;
+      };
       tables: {
         title: string;
-        users: string;
-        companies: string;
-        pivot: string;
-        worklog: string;
-        sessions: string;
-        audit: string;
+        users: {
+          name: string;
+          desc: string;
+          columns: string;
+        };
+        companies: {
+          name: string;
+          desc: string;
+          columns: string;
+          jsonb: {
+            taxConfig: string;
+            worklogDefinitions: string;
+            settings: string;
+          };
+        };
+        companyMembers: {
+          name: string;
+          desc: string;
+          columns: string;
+          jsonb: {
+            ratesConfig: string;
+            settings: string;
+          };
+        };
+        workLogs: {
+          name: string;
+          desc: string;
+          columns: string;
+          jsonb: {
+            extraData: string;
+            calculationSnapshot: string;
+          };
+        };
+        userSessions: {
+          name: string;
+          desc: string;
+          columns: string;
+        };
+        auditLogs: {
+          name: string;
+          desc: string;
+          columns: string;
+          jsonb: {
+            extraData: string;
+          };
+        };
       };
     };
     cicd: {

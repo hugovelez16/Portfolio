@@ -12,15 +12,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-// Images
 import architectureImg from "../../assets/architecture.png";
-import dbSchemaImg from "../../assets/db_schema.svg";
 
 type ModalId = 'scoping' | 'impersonation' | 'twofa' | 'sessions' | null;
+type TableId = 'users' | 'companies' | 'companyMembers' | 'workLogs' | 'userSessions' | 'auditLogs';
 
 export default function SkiVesotelPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeModal, setActiveModal] = useState<ModalId>(null);
+  const [selectedTable, setSelectedTable] = useState<TableId>('users');
 
   return (
     <main className="min-h-screen bg-vesotel-light dark:bg-vesotel-dark font-sans antialiased py-12 px-4 md:px-6">
@@ -179,36 +179,111 @@ export default function SkiVesotelPage() {
             <h2 className="text-2xl font-bold mt-12 mb-6 text-vesotel-dark dark:text-vesotel-light flex items-center gap-2">
               <DatabaseIcon className="h-6 w-6" /> {t.vesotel.database.title}
             </h2>
-            <p className="mb-4">
+            <p className="mb-6 text-muted-foreground">
               {t.vesotel.database.desc}
             </p>
 
-            <figure className="my-8">
-              <img
-                src={dbSchemaImg.src}
-                alt={t.vesotel.database.caption}
-                className="rounded-xl border shadow-lg w-full h-auto bg-white p-2"
-              />
-              <figcaption className="text-center text-sm text-muted-foreground mt-2">{t.vesotel.database.caption}</figcaption>
-            </figure>
+            {/* Enums Row */}
+            <div className="mb-8 p-4 bg-muted/30 rounded-xl border border-muted/50">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                {t.vesotel.database.enums.title}
+              </h3>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="p-3 bg-background/50 rounded-lg border text-xs">
+                  <span className="font-semibold text-vesotel-dark dark:text-vesotel-light">userrole</span>: {t.vesotel.database.enums.userrole}
+                </div>
+                <div className="p-3 bg-background/50 rounded-lg border text-xs">
+                  <span className="font-semibold text-vesotel-dark dark:text-vesotel-light">companyrole</span>: {t.vesotel.database.enums.companyrole}
+                </div>
+              </div>
+            </div>
 
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold mb-3">{t.vesotel.database.tables.title}</h3>
-                <div className="grid gap-2">
-                  {[
-                    { icon: <UsersIcon className="h-4 w-4" />, text: t.vesotel.database.tables.users, color: 'blue' },
-                    { icon: <ServerIcon className="h-4 w-4" />, text: t.vesotel.database.tables.companies, color: 'emerald' },
-                    { icon: <ShuffleIcon className="h-4 w-4" />, text: t.vesotel.database.tables.pivot, color: 'violet' },
-                    { icon: <DatabaseIcon className="h-4 w-4" />, text: t.vesotel.database.tables.worklog, color: 'amber' },
-                    { icon: <KeyIcon className="h-4 w-4" />, text: t.vesotel.database.tables.sessions, color: 'rose' },
-                    { icon: <ShieldCheckIcon className="h-4 w-4" />, text: t.vesotel.database.tables.audit, color: 'indigo' },
-                  ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 bg-muted/50 rounded-lg hover:bg-muted/80 transition-colors">
-                      <div className="mt-0.5 text-muted-foreground flex-shrink-0">{item.icon}</div>
-                      <p className="text-sm text-muted-foreground">{item.text}</p>
+            {/* Interactive Schema Tables */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+              {/* Tables Navigation List */}
+              <div className="md:col-span-4 flex flex-col gap-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-2 mb-1">
+                  {t.vesotel.database.tables.title}
+                </h3>
+                {(['users', 'companies', 'companyMembers', 'workLogs', 'userSessions', 'auditLogs'] as TableId[]).map((tab) => {
+                  const tableData = t.vesotel.database.tables[tab];
+                  const isActive = selectedTable === tab;
+                  let Icon = UsersIcon;
+                  if (tab === 'companies') Icon = ServerIcon;
+                  if (tab === 'companyMembers') Icon = ShuffleIcon;
+                  if (tab === 'workLogs') Icon = DatabaseIcon;
+                  if (tab === 'userSessions') Icon = KeyIcon;
+                  if (tab === 'auditLogs') Icon = ShieldCheckIcon;
+
+                  return (
+                    <button
+                      key={tab}
+                      onClick={() => setSelectedTable(tab)}
+                      className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all ${
+                        isActive
+                          ? 'bg-vesotel-dark text-white border-vesotel-dark shadow-md dark:bg-vesotel-light dark:text-vesotel-dark dark:border-vesotel-light'
+                          : 'bg-muted/40 hover:bg-muted/70 text-muted-foreground hover:text-foreground border-transparent'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 flex-shrink-0" />
+                      <span className="text-sm font-medium">{tableData.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Selected Table Detail Card */}
+              <div className="md:col-span-8 p-6 rounded-2xl border bg-muted/20 backdrop-blur-sm min-h-[350px] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <DatabaseIcon className="h-5 w-5 text-vesotel-dark dark:text-vesotel-light" />
+                    <h4 className="text-lg font-bold text-foreground">
+                      {t.vesotel.database.tables[selectedTable].name}
+                    </h4>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                    {t.vesotel.database.tables[selectedTable].desc}
+                  </p>
+
+                  <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                    {lang === 'es' ? 'Columnas del Esquema' : 'Schema Columns'}
+                  </h5>
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {t.vesotel.database.tables[selectedTable].columns.split(' • ').map((col, idx) => {
+                      const isPK = col.includes('(PK');
+                      const isFK = col.includes('(FK');
+                      const isJSONB = col.includes('(JSONB)');
+                      const isUnique = col.includes('(unique)');
+
+                      let badgeClass = 'bg-muted text-muted-foreground';
+                      if (isPK) badgeClass = 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400 border border-blue-200 dark:border-blue-800/30';
+                      else if (isFK) badgeClass = 'bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-400 border border-violet-200 dark:border-violet-800/30';
+                      else if (isJSONB) badgeClass = 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800/30';
+                      else if (isUnique) badgeClass = 'bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800/30';
+
+                      return (
+                        <span key={idx} className={`px-2 py-0.5 rounded text-xs font-mono ${badgeClass}`}>
+                          {col}
+                        </span>
+                      );
+                    })}
+                  </div>
+
+                  {/* JSONB Columns Details (if present) */}
+                  {('jsonb' in t.vesotel.database.tables[selectedTable]) && (
+                    <div className="mt-6 border-t pt-6 border-muted/50">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                        {lang === 'es' ? 'Uso de Columnas JSONB' : 'JSONB Columns Usage'}
+                      </h5>
+                      <div className="space-y-4">
+                        {Object.entries((t.vesotel.database.tables[selectedTable] as any).jsonb).map(([key, desc]: any) => (
+                          <div key={key} className="p-3.5 bg-background/60 rounded-xl border text-xs leading-relaxed">
+                            <p>{desc}</p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
             </div>
