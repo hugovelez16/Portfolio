@@ -33,8 +33,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = lang === 'en' ? en : es;
   const cvPath = lang === 'en' 
-    ? '/assets/CV_Hugo_Velez_Network_Engineer_EN.pdf' 
-    : '/assets/CV_Hugo_Velez_Network_Engineer.pdf';
+    ? '/assets/CV_Hugo_Velez_EN.pdf' 
+    : '/assets/CV_Hugo_Velez.pdf';
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t, cvPath }}>
