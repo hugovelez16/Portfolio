@@ -3,7 +3,7 @@ import { Dictionary } from "./types";
 export const en: Dictionary = {
   home: {
     hero: {
-      subtitle: "Junior Network Engineer | Network Automation & AI | SysAdmin & NetDevOps",
+      subtitle: "Junior Network Engineer | SysAdmin & NetDevOps",
       cvButton: "Curriculum PDF",
       contactButton: "Contact Me",
     },
