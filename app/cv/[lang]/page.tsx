@@ -65,25 +65,6 @@ export default function CvPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       <section>
-        <h2>{labels.projects}</h2>
-        {visible(cv.projects, "cv").map((p) => (
-          <div className="cv-entry" key={p.id}>
-            <h3>{l(p.name)}</h3>
-            <ul>
-              {p.role && (
-                <li>
-                  <strong>{labels.role}:</strong> {l(p.role)}
-                </li>
-              )}
-              {p.bullets.map((b, i) => (
-                <li key={i}>{l(b)}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      <section>
         <h2>{labels.experience}</h2>
         {experience.main.map((job) => (
           <div className="cv-entry" key={job.id}>
@@ -110,6 +91,25 @@ export default function CvPage({ params }: { params: { lang: Lang } }) {
             </ul>
           </div>
         )}
+      </section>
+
+      <section>
+        <h2>{labels.projects}</h2>
+        {visible(cv.projects, "cv").map((p) => (
+          <div className="cv-entry" key={p.id}>
+            <h3>{l(p.name)}</h3>
+            <ul>
+              {p.role && (
+                <li>
+                  <strong>{labels.role}:</strong> {l(p.role)}
+                </li>
+              )}
+              {p.bullets.map((b, i) => (
+                <li key={i}>{l(b)}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section>
