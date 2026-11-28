@@ -22,3 +22,8 @@ export function toWebCv(cv: Cv): WebCv {
   const { phone: _phone, ...meta } = cv.meta;
   return { ...cv, meta };
 }
+
+// Separa las entradas compactas (una línea en el CV) conservando el orden.
+export function splitExperience<T extends { compact?: boolean }>(items: T[]): { main: T[]; compact: T[] } {
+  return { main: items.filter((i) => !i.compact), compact: items.filter((i) => i.compact) };
+}

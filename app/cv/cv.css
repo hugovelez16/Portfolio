@@ -108,3 +108,8 @@ body {
 .cv li {
   break-inside: avoid;
 }
+
+.cv-compact {
+  list-style: none;
+  padding-left: 0;
+}

@@ -62,3 +62,19 @@ test("schema rejects a web item with neither web text nor bullets", () => {
   assert.equal(job({ web: { es: "w", en: "w" } }).success, true);
   assert.equal(job({ web: { es: "w", en: "w" }, show: ["cv"] }).success, false);
 });
+
+test("splitExperience separates compact entries keeping order", async () => {
+  const { splitExperience } = await import("../localize");
+  const { main, compact } = splitExperience([{ id: "a" }, { id: "b", compact: true }, { id: "c" }]);
+  assert.deepEqual(main.map((x) => x.id), ["a", "c"]);
+  assert.deepEqual(compact.map((x) => x.id), ["b"]);
+});
+
+test("schema accepts compact experience", () => {
+  const r = CvSchema.shape.experience.element.safeParse({
+    id: "x", title: { es: "a", en: "a" }, company: "c", dates: { es: "d", en: "d" },
+    bullets: [{ es: "b", en: "b" }], compact: true, show: ["cv"],
+  });
+  assert.equal(r.success, true);
+  assert.equal((r.data as { compact?: boolean }).compact, true);
+});
