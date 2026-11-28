@@ -13,78 +13,40 @@ export type Dictionary = {
     back: string;
     title: string;
     subtitle: string;
-    overview: {
+    layers: {
       title: string;
       desc: string;
-      migration: string;
+      items: { name: string; desc: string }[];
     };
-    proxmox: {
+    gitops: {
       title: string;
       desc: string;
-      node1: string;
-      node2: string;
-      clusterNote: string;
+      flowTitle: string;
+      flow: string[];
+      noWebhook: string;
+      secrets: string;
+      fallback: string;
     };
-    networking: {
+    services: {
       title: string;
       desc: string;
-      mikrotik: string;
-      subnet: string;
-      isolation: string;
+      items: { name: string; tag: string; desc: string }[];
     };
-    vms: {
+    k8s: {
       title: string;
       desc: string;
-      nginxProxy: {
-        name: string;
-        desc: string;
-      };
-      mediaServer: {
-        name: string;
-        desc: string;
-        status: string;
-        services: string[];
-      };
-      dockerServices: {
-        name: string;
-        desc: string;
-        firefly: {
-          name: string;
-          desc: string;
-        };
-        pgadmin: {
-          name: string;
-          desc: string;
-        };
-        odoo: {
-          name: string;
-          desc: string;
-        };
-      };
-      floci: {
-        name: string;
-        desc: string;
-        detail: string;
-      };
+      stack: { name: string; desc: string }[];
+      nodesTitle: string;
+      nodes: string[];
+      ansibleTitle: string;
+      ansible: string;
+      nextTitle: string;
+      next: string[];
     };
-    lxc: {
+    backups: {
       title: string;
-      desc: string;
+      items: string[];
     };
-    legacy: {
-      title: string;
-      desc: string;
-      services: {
-        pihole: string;
-        authentik: string;
-        homepage: string;
-        portainer: string;
-        uptimeKuma: string;
-        vaultwarden: string;
-        jupyter: string;
-      };
-    };
-    note: string;
   };
   vesotel: {
     back: string;
