@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -31,6 +32,7 @@ const BentoCard = ({
     description,
     href,
     cta,
+    external = false,
 }: {
     name: string;
     className: string;
@@ -39,6 +41,7 @@ const BentoCard = ({
     description: string;
     href: string;
     cta: string;
+    external?: boolean;
 }) => (
     <div
         key={name}
@@ -51,9 +54,23 @@ const BentoCard = ({
             className,
         )}
     >
-        <a href={href} className="absolute inset-0 z-20" aria-label={`Ver detalles de ${name}`}>
-             <span className="sr-only">Ver detalles de {name}</span>
-        </a>
+        {external ? (
+            <a
+                href={href}
+                className="absolute inset-0 z-20"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver detalles de ${name}`}>
+                <span className="sr-only">Ver detalles de {name}</span>
+            </a>
+        ) : (
+            <Link
+                href={href}
+                className="absolute inset-0 z-20"
+                aria-label={`Ver detalles de ${name}`}>
+                <span className="sr-only">Ver detalles de {name}</span>
+            </Link>
+        )}
         
         <div>{background}</div>
         <div className="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 group-hover:-translate-y-10">

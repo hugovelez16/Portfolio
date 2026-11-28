@@ -51,6 +51,7 @@ export const CvSchema = z.object({
       dates: L,
       bullets: z.array(L),
       web: L.optional(),
+      compact: z.boolean().optional(),
       show,
     }).superRefine(requireText),
   ),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { loadCv } from "@/lib/cv/load";
 import { cvLabels } from "@/lib/cv/labels";
-import { t, visible } from "@/lib/cv/localize";
+import { splitExperience, t, visible } from "@/lib/cv/localize";
 import { LANGS, type L, type Lang } from "@/lib/cv/schema";
 
 export const dynamicParams = false;
@@ -23,6 +23,7 @@ export default function CvPage({ params }: { params: { lang: Lang } }) {
   const l = (value: L) => t(value, lang);
   const labels = cvLabels[lang];
   const { meta } = cv;
+  const experience = splitExperience(visible(cv.experience, "cv"));
 
   return (
     <div className="cv" data-cv-ready lang={lang}>
@@ -64,6 +65,35 @@ export default function CvPage({ params }: { params: { lang: Lang } }) {
       </section>
 
       <section>
+        <h2>{labels.experience}</h2>
+        {experience.main.map((job) => (
+          <div className="cv-entry" key={job.id}>
+            <h3>
+              {l(job.title)}
+              {job.role && ` (${l(job.role)})`} <span className="cv-meta">| {job.company} | {l(job.dates)}</span>
+            </h3>
+            <ul>
+              {job.bullets.map((b, i) => (
+                <li key={i}>{l(b)}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {experience.compact.length > 0 && (
+          <div className="cv-entry">
+            <h3>{labels.otherExperience}</h3>
+            <ul className="cv-compact">
+              {experience.compact.map((job) => (
+                <li key={job.id}>
+                  {l(job.title)} <span className="cv-meta">| {job.company} | {l(job.dates)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <section>
         <h2>{labels.projects}</h2>
         {visible(cv.projects, "cv").map((p) => (
           <div className="cv-entry" key={p.id}>
@@ -75,23 +105,6 @@ export default function CvPage({ params }: { params: { lang: Lang } }) {
                 </li>
               )}
               {p.bullets.map((b, i) => (
-                <li key={i}>{l(b)}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
-
-      <section>
-        <h2>{labels.experience}</h2>
-        {visible(cv.experience, "cv").map((job) => (
-          <div className="cv-entry" key={job.id}>
-            <h3>
-              {l(job.title)}
-              {job.role && ` (${l(job.role)})`} <span className="cv-meta">| {job.company} | {l(job.dates)}</span>
-            </h3>
-            <ul>
-              {job.bullets.map((b, i) => (
                 <li key={i}>{l(b)}</li>
               ))}
             </ul>

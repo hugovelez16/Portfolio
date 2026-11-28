@@ -2,62 +2,53 @@
 #
 # - Cada texto visible es { es, en }. Los nombres propios (empresas, tecnologías) son texto plano.
 # - show: dónde aparece cada elemento -> web, cv, linkedin.
+# - compact: true -> en el PDF sale como una línea en "Otra experiencia".
 # - bullets: frases cortas para CV y LinkedIn. web: texto opcional para la tarjeta de la web
 #   (si falta, la web une los bullets).
-# - Entrecomilla cualquier valor que contenga ": ".
+# - Entrecomilla cualquier valor que contenga ": " o " #".
 # - Validado con lib/cv/schema.ts en cada build: si falta un campo o una traducción, el build falla.
 
 meta:
   name: Hugo Vélez Gutiérrez
   location: { es: "Granada, España", en: "Granada, Spain" }
   email: velezgutierrezhugo@gmail.com
-  phone: "+34 685 71 01 17" # solo CV (PDF); la web nunca lo muestra
+  phone: "+34 685 71 01 17" # CV (PDF) y diálogo de contacto en la web
   website: https://hugovelez.vesotel.com
   linkedin: https://www.linkedin.com/in/hugovelezgutierrez
   github: https://github.com/hugovelez16
   photo: /images/cv/photo.jpg
 
 headline:
-  es: "Junior Network Engineer | SysAdmin & NetDevOps"
-  en: "Junior Network Engineer | SysAdmin & NetDevOps"
+  es: "Junior DevOps Engineer | Redes, Infraestructura & Desarrollo con IA"
+  en: "Junior DevOps Engineer | Networking, Infrastructure & AI-assisted Development"
 
 summary:
   paragraphs:
-    - es: "Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad."
-      en: "Junior Network Engineer (NetDevOps) focused on infrastructure automation and security."
-    - es: "Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux. Integro Inteligencia Artificial en mi flujo de trabajo para acelerar el scripting y optimizar la resolución de incidencias."
-      en: "I combine solid network protocols (TCP/IP, Routing) with modern tools like Docker and Linux. I integrate Artificial Intelligence into my workflow to speed up scripting and optimize incident resolution."
-    - es: "Mi objetivo es aportar eficiencia en equipos de Ingeniería de Redes, NOC o Ciberseguridad."
-      en: "My goal is to bring efficiency to Network Engineering, NOC, or Cybersecurity teams."
-  highlight: { es: "Inteligencia Artificial", en: "Artificial Intelligence" }
+    - es: "Junior DevOps Engineer en prácticas en Cívica, con base sólida en redes (TCP/IP, routing, VLANs) y administración de sistemas Linux."
+      en: "Junior DevOps Engineer, currently interning at Cívica, with a solid networking foundation (TCP/IP, routing, VLANs) and Linux systems administration."
+    - es: "Trabajo con infraestructura como código (Terraform, Ansible), CI/CD, contenedores, Kubernetes y GitOps, tanto en la empresa como en mi homelab sobre Proxmox."
+      en: "I work with infrastructure as code (Terraform, Ansible), CI/CD, containers, Kubernetes and GitOps, both at work and in my Proxmox homelab."
+    - es: "Desarrollo con agentes de IA siguiendo un flujo disciplinado: especificación, plan, TDD y revisión de código. Así he llevado a producción dos productos SaaS propios."
+      en: "I build software with AI agents following a disciplined workflow: specification, plan, TDD and code review. That is how I have shipped two SaaS products of my own to production."
+  highlight: { es: "agentes de IA", en: "AI agents" }
 
 skills:
-  # Web: etiquetas de las tres tarjetas de la home.
-  - id: infrastructure-web
-    label: { es: "Redes & Infraestructura", en: "Networking & Infrastructure" }
-    items: [Docker, Docker Compose, Proxmox VE, Nginx Proxy Manager, MikroTik, VLANs / Subnets, SSH, DNS, Linux Admin]
-    show: [web]
-  - id: development-web
-    label: { es: "Desarrollo & Backend", en: "Development & Backend" }
-    items: [Python, FastAPI, Node.js, Next.js, TypeScript, REST APIs, JWT / OAuth2, SQL / PostgreSQL]
-    show: [web]
-  - id: tools-web
-    label: { es: "Herramientas & IA", en: "Tools & AI" }
-    items: [Git / GitHub, GitHub Actions (CI/CD), VS Code, Prompt Engineering, Scripting, AI-Assisted Dev]
-    show: [web]
-  # CV y LinkedIn: una línea por categoría.
-  - id: infrastructure-cv
-    label: { es: "Redes & Infraestructura", en: "Networks & Infrastructure" }
-    items: [Docker, Docker Compose, Nginx (Reverse Proxy), VLANs, VPNs, SSH, DNS, Linux Server Administration (Ubuntu/Debian)]
-    show: [cv, linkedin]
-  - id: development-cv
-    label: { es: "Desarrollo & Backend", en: "Development & Backend" }
-    items: [Java, Python, Node.js, Microservices, REST APIs, OIDC/OAuth2]
-    show: [cv, linkedin]
-  - id: tools-cv
-    label: { es: "Herramientas & IA", en: "Tools & AI" }
-    items: [Git/GitHub, VS Code, Prompt Engineering, Scripting]
-    show: [cv, linkedin]
+  - id: networking
+    label: { es: "Redes", en: "Networking" }
+    items: [TCP/IP, Routing, VLANs / Subnets, MikroTik, DNS, VPN, SSH]
+    show: [web, cv, linkedin]
+  - id: devops
+    label: { es: "DevOps & Infraestructura", en: "DevOps & Infrastructure" }
+    items: [Terraform, Ansible, Kubernetes, Docker, Komodo (GitOps), GitHub / Forgejo Actions, Proxmox VE, Linux]
+    show: [web, cv, linkedin]
+  - id: development
+    label: { es: "Desarrollo", en: "Development" }
+    items: [Python, FastAPI, TypeScript, Next.js, PostgreSQL, REST APIs]
+    show: [web, cv, linkedin]
+  - id: ai
+    label: { es: "IA aplicada", en: "Applied AI" }
+    items: [AI agents (Claude Code), Spec-driven development, TDD, Prompt Engineering]
+    show: [web, cv, linkedin]
 
 languages:
   - name: { es: "Español", en: "Spanish" }
@@ -69,6 +60,16 @@ languages:
     show: [web, cv, linkedin]
 
 experience:
+  - id: civica
+    title: { es: "Prácticas DevOps", en: "DevOps Intern" }
+    company: Cívica
+    dates: { es: "Junio 2026 – Actualidad", en: "June 2026 – Present" }
+    bullets:
+      - es: "Desarrollo de una plataforma interna que gestiona con Terraform la infraestructura de Snowflake y de la plataforma dbt."
+        en: "Development of an internal platform that manages Snowflake and dbt platform infrastructure with Terraform."
+      - es: "Participación en despliegues de aplicaciones mediante flujos de CI/CD."
+        en: "Participation in application deployments through CI/CD pipelines."
+    show: [web, cv, linkedin]
   - id: ramilux
     title: { es: "Técnico de Soporte y Diagnóstico", en: "Support and Diagnosis Technician" }
     company: Ramilux
@@ -82,6 +83,7 @@ experience:
     web:
       es: "Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión."
       en: "Diagnosis and repair of hardware failures. Direct customer service, developing technical communication skills under pressure."
+    compact: true
     show: [web, cv, linkedin]
   - id: querkus-ski
     title: { es: "Instructor de Esquí & Gestión de Grupos", en: "Ski Instructor & Group Management" }
@@ -95,6 +97,7 @@ experience:
     web:
       es: "Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles."
       en: "Leadership in high mountains, prioritizing safety. Clear communication of complex instructions to users of different levels."
+    compact: true
     show: [web, cv, linkedin]
   - id: querkus-coordinator
     title: { es: "Coordinador de Ocio y Tiempo Libre", en: "Summer Camp Coordinator" }
@@ -106,36 +109,52 @@ experience:
     web:
       es: "Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes."
       en: "Logistics coordination and promotion of collaborative work in multidisciplinary teams to meet common goals."
+    compact: true
     show: [web, cv, linkedin]
 
 projects:
-  - id: server
-    name: { es: "Home Lab | Clúster Proxmox & Infraestructura de Red", en: "Home Lab | Proxmox Cluster & Network Infrastructure" }
-    role: { es: "Network Architect & SysAdmin", en: "Network Architect & SysAdmin" }
-    href: /proyectos/server
+  - id: pisos
+    name: { es: "Portal Pisos | SaaS para propietarios", en: "Portal Pisos | SaaS for landlords" }
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" }
+    href: /proyectos/pisos
     bullets:
-      - es: "Diseño y despliegue de una infraestructura de red doméstica segmentada para aislar servicios críticos y garantizar la seguridad interna."
-        en: "Design and deployment of a segmented home network infrastructure to isolate critical services and ensure internal security."
-      - es: "Implementación de seguridad perimetral mediante Nginx Proxy Manager con gestión automatizada de certificados SSL/TLS."
-        en: "Implementation of perimeter security using Nginx Proxy Manager with automated SSL/TLS certificate management."
-      - es: "Orquestación de contenedores Docker para servicios de monitoreo, almacenamiento y media, asegurando alta disponibilidad."
-        en: "Docker container orchestration for monitoring, storage, and media services, ensuring high availability."
+      - es: "Aplicación web en producción para propietarios con pisos alquilados: inmuebles, inquilinos y contratos, suministros, cobros y gastos en un solo sitio."
+        en: "Web application in production for landlords with rented flats: properties, tenants and leases, utilities, income and expenses in one place."
+      - es: "Next.js, Better Auth (email y Google), Drizzle ORM y PostgreSQL; primera versión publicada tres días después del primer commit."
+        en: "Next.js, Better Auth (email and Google), Drizzle ORM and PostgreSQL; first release shipped three days after the first commit."
     web:
-      es: "Rol: Network Architect & SysAdmin. Clúster Proxmox de 2 nodos con VMs y LXC, red segmentada con MikroTik y orquestación Docker para servicios self-hosted."
-      en: "Role: Network Architect & SysAdmin. 2-node Proxmox cluster with VMs and LXC, segmented network with MikroTik, and Docker orchestration for self-hosted services."
+      es: "Rol: Full Stack Developer. SaaS en producción (pisos.vesotel.com) para gestionar inmuebles alquilados: inquilinos, contratos, suministros, cobros y gastos. Next.js, Drizzle y PostgreSQL."
+      en: "Role: Full Stack Developer. SaaS in production (pisos.vesotel.com) to manage rented properties: tenants, leases, utilities, income and expenses. Next.js, Drizzle and PostgreSQL."
     show: [web, cv, linkedin]
   - id: vesotel
-    name: { es: "Ski Vesotel | Plataforma SaaS", en: "Ski Vesotel | SaaS Platform" }
+    name: { es: "Ski Vesotel | SaaS de gestión de jornadas", en: "Ski Vesotel | Work-log management SaaS" }
     role: { es: "Full Stack Developer", en: "Full Stack Developer" }
     href: /proyectos/vesotel
     bullets:
-      - es: "Desarrollo de un sistema de gestión integral basado en arquitectura de microservicios para escalabilidad modular."
-        en: "Development of a comprehensive management system based on a microservices architecture for modular scalability."
-      - es: "Automatización de procesos de facturación, reduciendo la carga administrativa manual y mejorando la experiencia de usuario."
-        en: "Automation of billing processes, reducing manual administrative workload and improving user experience."
+      - es: "SaaS multiempresa para registrar jornadas y calcular su facturación, con FastAPI, Next.js, PostgreSQL y Redis en contenedores."
+        en: "Multi-tenant SaaS to log work shifts and calculate billing, built with FastAPI, Next.js, PostgreSQL and Redis in containers."
+      - es: "Cambio de empresa y rol sin cerrar sesión, impersonación para auditoría y 2FA TOTP con secretos cifrados."
+        en: "Company and role switching without logging out, impersonation for auditing, and TOTP 2FA with encrypted secrets."
+      - es: "Versionado SemVer, imágenes en GHCR y despliegue controlado por versión en Komodo, con más de 600 commits."
+        en: "SemVer releases, images on GHCR and version-pinned deployment with Komodo, with over 600 commits."
     web:
-      es: "Rol: Full Stack Developer. Sistema multi-empresa con CI/CD automatizado (GitHub Actions + Self-hosted Runner), Auth JWT RS256 con 2FA y despliegue en contenedores."
-      en: "Role: Full Stack Developer. Multi-tenant system with automated CI/CD (GitHub Actions + Self-hosted Runner), JWT RS256 Auth with 2FA and containerized deployment."
+      es: "Rol: Full Stack Developer. SaaS multiempresa (FastAPI + Next.js) con 2FA, impersonación y cambio de contexto. Releases SemVer, imágenes en GHCR y despliegue en Komodo."
+      en: "Role: Full Stack Developer. Multi-tenant SaaS (FastAPI + Next.js) with 2FA, impersonation and context switching. SemVer releases, images on GHCR and deployment with Komodo."
+    show: [web, cv, linkedin]
+  - id: server
+    name: { es: "Homelab | Proxmox, GitOps & Kubernetes", en: "Homelab | Proxmox, GitOps & Kubernetes" }
+    role: { es: "Network Architect & SysAdmin", en: "Network Architect & SysAdmin" }
+    href: /proyectos/server
+    bullets:
+      - es: "Clúster Proxmox con red segmentada en MikroTik (VLANs y subredes aisladas) y proxy inverso con TLS automatizado."
+        en: "Proxmox cluster with a segmented MikroTik network (VLANs and isolated subnets) and a reverse proxy with automated TLS."
+      - es: "Servicios desplegados por GitOps con Komodo: el repositorio es la fuente de verdad (Forgejo, Vaultwarden, monitorización, Home Assistant, entre otros)."
+        en: "Services deployed through GitOps with Komodo, with the repository as the source of truth (Forgejo, Vaultwarden, monitoring, Home Assistant, among others)."
+      - es: "Clúster Kubernetes con kubeadm y Ansible (containerd, Calico, nodos dedicados por función)."
+        en: "Kubernetes cluster built with kubeadm and Ansible (containerd, Calico, nodes dedicated by role)."
+    web:
+      es: "Rol: Network Architect & SysAdmin. Clúster Proxmox con red segmentada en MikroTik, servicios por GitOps con Komodo y un clúster Kubernetes montado con kubeadm y Ansible."
+      en: "Role: Network Architect & SysAdmin. Proxmox cluster with a segmented MikroTik network, GitOps services with Komodo and a Kubernetes cluster built with kubeadm and Ansible."
     show: [web, cv, linkedin]
 
 education:
@@ -143,7 +162,7 @@ education:
     degree: { es: "Grado en Ingeniería Informática", en: "Bachelor's Degree in Computer Engineering" }
     institution: { es: "Universidad de Granada (UGR)", en: "University of Granada (UGR)" }
     focus: { es: "Enfoque: Ingeniería del Software y Tecnologías Web", en: "Focus: Software Engineering and Web Technologies" }
-    dates: { es: "Sept 2021 – Julio 2026 (Previsto)", en: "Sept 2021 – July 2026 (Expected)" }
+    dates: { es: "Sept 2021 – Actualidad (TFG en curso)", en: "Sept 2021 – Present (final project in progress)" }
     show: [web, cv, linkedin]
   - id: bachillerato
     degree: { es: "Bachillerato Científico", en: "Scientific Baccalaureate" }
