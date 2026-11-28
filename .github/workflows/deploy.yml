@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Tests
+        run: npm test
+
       - name: Build web y PDF del CV
         run: npm run build
 
