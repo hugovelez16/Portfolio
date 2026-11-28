@@ -6,7 +6,22 @@ export type Dictionary = {
     education: { title: string; certification: string; issued: string; viewCredential: string };
     projects: { title: string; cta: string };
     experience: { title: string };
-    contact: { title: string; subtitle: string; button: string };
+    contact: {
+      title: string;
+      subtitle: string;
+      button: string;
+      dialog: {
+        title: string;
+        subtitle: string;
+        emailLabel: string;
+        sendEmail: string;
+        copy: string;
+        copied: string;
+        whatsappLabel: string;
+        openWhatsapp: string;
+        close: string;
+      };
+    };
     footer: string;
   };
   server: {
