@@ -54,6 +54,7 @@ export type Dictionary = {
     title: string;
     subtitle: string;
     users: string;
+    openApp: string;
     stats: { label: string; value: string }[];
     stack: { title: string; items: { name: string; desc: string }[] };
     architecture: {

@@ -88,6 +88,7 @@ export const es: Dictionary = {
     title: "Ski Vesotel | SaaS de gestión de jornadas",
     subtitle: "SaaS multiempresa para registrar jornadas y work logs, pensado para escuelas de esquí, clases particulares y jornadas laborales.",
     users: "Tres tipos de usuario: administradores de plataforma, managers de empresa y trabajadores.",
+    openApp: "Abrir la aplicación",
     stats: [
       { value: "Mar 2026", label: "Inicio del proyecto" },
       { value: "636", label: "Commits" },

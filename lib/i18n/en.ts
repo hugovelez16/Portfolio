@@ -88,6 +88,7 @@ export const en: Dictionary = {
     title: "Ski Vesotel | Workday management SaaS",
     subtitle: "Multi-company SaaS to record workdays and work logs, built for ski schools, private lessons and working days.",
     users: "Three kinds of user: platform administrators, company managers and workers.",
+    openApp: "Open the application",
     stats: [
       { value: "Mar 2026", label: "Project start" },
       { value: "636", label: "Commits" },

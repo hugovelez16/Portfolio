@@ -5,7 +5,7 @@ import BlurFade from "@/components/magicui/blur-fade";
 import { Button } from "@/components/ui/button";
 import {
   ActivityIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpCircleIcon,
-  CheckSquareIcon, DatabaseIcon, FileTextIcon, GitBranchIcon,
+  CheckSquareIcon, DatabaseIcon, ExternalLinkIcon, FileTextIcon, GitBranchIcon,
   GlobeIcon, HardDriveIcon, InfoIcon, KeyRoundIcon, LayersIcon,
   LayoutIcon, ListChecksIcon, LockIcon, MailIcon, NetworkIcon,
   PackageIcon, RotateCcwIcon, ScaleIcon, ServerIcon,
@@ -131,22 +131,32 @@ export default function SkiVesotelPage() {
 
           {/* Hero Card */}
           <header className="rounded-2xl border bg-card p-6 md:p-8 shadow-sm mb-14">
-            <div className="flex items-start gap-4 mb-6">
-              <div className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0">
-                <SnowflakeIcon className="h-7 w-7" />
-              </div>
-              <div>
-                <h1 className="text-3xl font-bold tracking-tight [text-wrap:balance] sm:text-4xl text-foreground">
-                  {v.title}
-                </h1>
-                <p className="mt-2.5 text-base md:text-lg text-muted-foreground [text-wrap:pretty] max-w-3xl">
-                  {v.subtitle}
-                </p>
-                <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/60 border text-xs md:text-sm text-muted-foreground">
-                  <UsersIcon className="h-4 w-4 text-blue-500 shrink-0" />
-                  <span>{v.users}</span>
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
+              <div className="flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 shrink-0">
+                  <SnowflakeIcon className="h-7 w-7" />
+                </div>
+                <div>
+                  <h1 className="text-3xl font-bold tracking-tight [text-wrap:balance] sm:text-4xl text-foreground">
+                    {v.title}
+                  </h1>
+                  <p className="mt-2.5 text-base md:text-lg text-muted-foreground [text-wrap:pretty] max-w-3xl">
+                    {v.subtitle}
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/60 border text-xs md:text-sm text-muted-foreground">
+                    <UsersIcon className="h-4 w-4 text-blue-500 shrink-0" />
+                    <span>{v.users}</span>
+                  </div>
                 </div>
               </div>
+              <Button
+                asChild
+                className="bg-blue-600 hover:bg-blue-700 text-white shrink-0 self-start transition-colors duration-150"
+              >
+                <a href="https://clases.vesotel.com" target="_blank" rel="noopener noreferrer">
+                  {v.openApp} <ExternalLinkIcon className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
             </div>
 
             {/* Integrated Stats Strip */}
