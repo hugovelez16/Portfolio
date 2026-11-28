@@ -5,21 +5,23 @@ import BlurFade from "@/components/magicui/blur-fade";
 import WordFadeIn from "@/components/magicui/word-fade-in";
 import DotPattern from "@/components/magicui/dot-pattern";
 import { Button } from "@/components/ui/button";
-import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon, ServerIcon, DatabaseIcon, ExternalLinkIcon } from "lucide-react";
+import { CodeIcon, GraduationCapIcon, LinkedinIcon, MailIcon, GithubIcon, TerminalIcon, ServerIcon, DatabaseIcon, ExternalLinkIcon, SparklesIcon, HomeIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
-import { t as tr, visible, webText, type L, type Lang, type WebCv } from "@/lib/cv/localize";
+import { isExternal, t as tr, visible, webText, type L, type Lang, type WebCv } from "@/lib/cv/localize";
 
 // Estilo visual de cada tarjeta de skills, por posición.
 const SKILL_STYLES = [
   { Icon: ServerIcon, icon: "text-indigo-500", tag: "bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800" },
   { Icon: CodeIcon, icon: "text-blue-500", tag: "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800" },
   { Icon: DatabaseIcon, icon: "text-emerald-500", tag: "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800" },
+  { Icon: SparklesIcon, icon: "text-violet-500", tag: "bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800" },
 ];
 
 // Estilo de cada tarjeta de experiencia, por posición.
 const EXPERIENCE_STYLES = [
+  { Icon: ServerIcon, box: "bg-violet-100 dark:bg-violet-900/30", icon: "text-violet-600 dark:text-violet-400" },
   { Icon: TerminalIcon, box: "bg-green-100 dark:bg-green-900/30", icon: "text-green-600 dark:text-green-400" },
   { Icon: GraduationCapIcon, box: "bg-blue-100 dark:bg-blue-900/30", icon: "text-blue-600 dark:text-blue-400" },
   { Icon: CodeIcon, box: "bg-orange-100 dark:bg-orange-900/30", icon: "text-orange-600 dark:text-orange-400" },
@@ -27,8 +29,9 @@ const EXPERIENCE_STYLES = [
 
 // Estilo de cada tarjeta de proyecto, por posición.
 const PROJECT_STYLES = [
-  { Icon: TerminalIcon, className: "col-span-3 lg:col-span-2", gradient: "from-indigo-100 to-white dark:from-indigo-950/20", label: "NET" },
+  { Icon: HomeIcon, className: "col-span-3 lg:col-span-2", gradient: "from-emerald-100 to-white dark:from-emerald-950/20", label: "SAAS" },
   { Icon: CodeIcon, className: "col-span-3 lg:col-span-1", gradient: "from-blue-100 to-white dark:from-blue-950/20", label: "DEV" },
+  { Icon: TerminalIcon, className: "col-span-3", gradient: "from-indigo-100 to-white dark:from-indigo-950/20", label: "NET" },
 ];
 
 function Highlighted({ text, highlight }: { text: string; highlight?: string }) {
@@ -110,18 +113,16 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
       {/* Technical Skills Section */}
       <section className="container mx-auto py-12 px-4 md:px-6">
         <BlurFade inView>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto border rounded-xl p-8 bg-background/50 backdrop-blur-sm shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto border rounded-xl p-8 bg-background/50 backdrop-blur-sm shadow-sm">
             {skills.map((skill, i) => {
               const style = SKILL_STYLES[i % SKILL_STYLES.length];
-              const isLast = i === skills.length - 1;
-              const tags = isLast ? [...skill.items, ...webLanguages.map((lg) => l(lg.web ?? lg.name))] : skill.items;
               return (
                 <div key={skill.id} className="space-y-3">
                   <h3 className="text-lg font-semibold flex items-center gap-2">
                     <style.Icon className={cn("w-5 h-5", style.icon)} /> {l(skill.label)}
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
+                    {skill.items.map((tag) => (
                       <span key={tag} className={cn("px-2.5 py-0.5 rounded-md text-xs font-medium border", style.tag)}>
                         {tag}
                       </span>
@@ -131,6 +132,16 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
               );
             })}
           </div>
+          {webLanguages.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground">
+              <span className="font-semibold">{t.home.skills.languages}:</span>
+              {webLanguages.map((lg) => (
+                <span key={l(lg.name)} className="px-2.5 py-0.5 rounded-md text-xs font-medium border bg-muted">
+                  {l(lg.web ?? lg.name)}
+                </span>
+              ))}
+            </div>
+          )}
         </BlurFade>
       </section>
 
@@ -207,6 +218,7 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
                   Icon={style.Icon}
                   description={webText(project, lang as Lang)}
                   href={project.href ?? "#"}
+                  external={project.href ? isExternal(project.href) : false}
                   cta={t.home.projects.cta}
                 />
               );
@@ -221,7 +233,7 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
           <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
             {t.home.experience.title}
           </h2>
-          <div className="mx-auto max-w-4xl grid gap-6 md:grid-cols-3">
+          <div className="mx-auto max-w-4xl grid gap-6 md:grid-cols-2">
             {visible(cv.experience, "web").map((job, i) => {
               const style = EXPERIENCE_STYLES[i % EXPERIENCE_STYLES.length];
               return (

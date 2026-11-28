@@ -6,6 +6,7 @@ export const en: Dictionary = {
     about: { title: "Professional Profile" },
     education: { title: "Education and Certifications", certification: "Certification", issued: "Issued in", viewCredential: "View Credential" },
     projects: { title: "Featured Projects (Hands-on Experience)", cta: "View Details" },
+    skills: { languages: "Languages" },
     experience: { title: "Professional Journey (Transferable Skills)" },
     contact: {
       title: "Let's Talk",

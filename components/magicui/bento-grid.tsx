@@ -31,6 +31,7 @@ const BentoCard = ({
     description,
     href,
     cta,
+    external = false,
 }: {
     name: string;
     className: string;
@@ -39,6 +40,7 @@ const BentoCard = ({
     description: string;
     href: string;
     cta: string;
+    external?: boolean;
 }) => (
     <div
         key={name}
@@ -51,7 +53,11 @@ const BentoCard = ({
             className,
         )}
     >
-        <a href={href} className="absolute inset-0 z-20" aria-label={`Ver detalles de ${name}`}>
+        <a
+            href={href}
+            className="absolute inset-0 z-20"
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            aria-label={`Ver detalles de ${name}`}>
              <span className="sr-only">Ver detalles de {name}</span>
         </a>
         

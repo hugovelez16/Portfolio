@@ -27,3 +27,7 @@ export function toWebCv(cv: Cv): WebCv {
 export function splitExperience<T extends { compact?: boolean }>(items: T[]): { main: T[]; compact: T[] } {
   return { main: items.filter((i) => !i.compact), compact: items.filter((i) => i.compact) };
 }
+
+export function isExternal(href: string): boolean {
+  return /^https?:\/\//.test(href);
+}

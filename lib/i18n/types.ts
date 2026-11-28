@@ -2,6 +2,7 @@ export type Dictionary = {
   home: {
     hero: { cvButton: string; contactButton: string };
     about: { title: string };
+    skills: { languages: string };
     education: { title: string; certification: string; issued: string; viewCredential: string };
     projects: { title: string; cta: string };
     experience: { title: string };
