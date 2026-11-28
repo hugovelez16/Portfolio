@@ -42,3 +42,7 @@ test("no unverified or beta-only data", () => {
 test("known typo is fixed", () => {
   assert.doesNotMatch(JSON.stringify(cv), /(^|[^C])onfiguración/);
 });
+
+test("pisos project links to its internal detail page", () => {
+  assert.equal(cv.projects.find((p) => p.id === "pisos")?.href, "/proyectos/pisos");
+});
