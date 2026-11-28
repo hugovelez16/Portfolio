@@ -1,0 +1,55 @@
+meta:
+  name: Hugo Vélez Gutiérrez
+  location: { es: "Granada, España", en: "Granada, Spain" }
+  email: test@example.com
+  phone: "+34 600 00 00 00"
+  website: https://example.com
+  linkedin: https://www.linkedin.com/in/example
+  github: https://github.com/example
+  photo: /images/cv/photo.jpg
+headline: { es: "Titular", en: "Headline" }
+summary:
+  paragraphs:
+    - { es: "Párrafo", en: "Paragraph" }
+  highlight: { es: "Párrafo", en: "Paragraph" }
+skills:
+  - id: infra
+    label: { es: "Infra", en: "Infra" }
+    items: [Docker]
+    show: [web, cv, linkedin]
+languages:
+  - name: { es: "Inglés", en: "English" }
+    level: { es: "B2", en: "B2" }
+    show: [cv]
+experience:
+  - id: job
+    title: { es: "Técnico", en: "Technician" }
+    company: ACME
+    role: { es: "Ayudante", en: "Assistant" }
+    dates: { es: "2022", en: "2022" }
+    bullets:
+      - { es: "Hice cosas" }
+    web: { es: "Web", en: "Web" }
+    show: [web, cv, linkedin]
+projects:
+  - id: lab
+    name: { es: "Lab", en: "Lab" }
+    href: /proyectos/server
+    bullets:
+      - { es: "Montado", en: "Built" }
+    show: [web, cv]
+education:
+  - id: ugr
+    degree: { es: "Grado", en: "Degree" }
+    institution: { es: "UGR", en: "UGR" }
+    dates: { es: "2021", en: "2021" }
+    show: [web, cv, linkedin]
+certifications:
+  - id: cert
+    name: Networking Basics
+    issuer: Cisco
+    date: { es: "Abril 2026", en: "April 2026" }
+    credentialUrl: https://www.credly.com/badges/x
+    bullets:
+      - { es: "Redes", en: "Networks" }
+    show: [web, cv, linkedin]
