@@ -31,7 +31,7 @@ export const CvSchema = z.object({
   skills: z.array(
     z.object({ id: text, label: L, items: z.array(text), show }),
   ),
-  languages: z.array(z.object({ name: L, level: L, show })),
+  languages: z.array(z.object({ name: L, level: L, web: L.optional(), show })),
   experience: z.array(
     z.object({
       id: text,

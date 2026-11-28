@@ -34,3 +34,14 @@ test("schema rejects empty or unknown show targets", () => {
   assert.equal(skill(["print"]).success, false);
   assert.equal(skill(["web"]).success, true);
 });
+
+test("languages accept an optional short web label", () => {
+  const lang = CvSchema.shape.languages.element.safeParse({
+    name: { es: "Inglés", en: "English" },
+    level: { es: "B2", en: "B2" },
+    web: { es: "Inglés (B2)", en: "English (B2)" },
+    show: ["web"],
+  });
+  assert.equal(lang.success, true);
+  assert.deepEqual((lang.data as { web?: unknown }).web, { es: "Inglés (B2)", en: "English (B2)" });
+});
