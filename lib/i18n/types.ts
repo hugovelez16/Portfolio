@@ -52,143 +52,39 @@ export type Dictionary = {
     back: string;
     title: string;
     subtitle: string;
+    users: string;
+    stats: { label: string; value: string }[];
+    stack: { title: string; items: { name: string; desc: string }[] };
     architecture: {
       title: string;
       desc: string;
-      frontend: {
-        title: string;
-        container: string;
-        framework: string;
-        port: string;
-        build: string;
-      };
-      backend: {
-        title: string;
-        container: string;
-        framework: string;
-        db: string;
-        auth: string;
-      };
-      redis: {
-        title: string;
-        desc: string;
-      };
-      caption: string;
+      containers: { name: string; desc: string }[];
+      networksTitle: string;
+      networks: { name: string; desc: string }[];
+      access: string;
     };
-    saas: {
-      title: string;
-      desc: string;
-      dynamicScoping: {
-        title: string;
-        desc: string;
-      };
-      impersonation: {
-        title: string;
-        desc: string;
-      };
-      twoFactor: {
-        title: string;
-        desc: string;
-      };
-      sessionMgmt: {
-        title: string;
-        desc: string;
-      };
-    };
+    features: { title: string; items: { name: string; desc: string }[] };
+    security: { title: string; items: { name: string; desc: string }[]; };
+    cicd: { title: string; items: { name: string; desc: string }[] };
+    adrs: { title: string; items: { id: string; desc: string }[] };
     database: {
       title: string;
       desc: string;
-      enums: {
-        title: string;
-        userrole: string;
-        companyrole: string;
-      };
+      enumsTitle: string;
+      enums: { name: string; desc: string }[];
+      tablesTitle: string;
+      columnsLabel: string;
+      columnHeader: string;
+      typeHeader: string;
+      jsonbLabel: string;
+      exampleLabel: string;
       tables: {
-        title: string;
-        users: {
-          name: string;
-          desc: string;
-          columns: string;
-        };
-        companies: {
-          name: string;
-          desc: string;
-          columns: string;
-          jsonb: {
-            taxConfig: { name: string; desc: string; example: string };
-            worklogDefinitions: { name: string; desc: string; example: string };
-            settings: { name: string; desc: string; example: string };
-          };
-        };
-        companyMembers: {
-          name: string;
-          desc: string;
-          columns: string;
-          jsonb: {
-            ratesConfig: { name: string; desc: string; example: string };
-            settings: { name: string; desc: string; example: string };
-          };
-        };
-        workLogs: {
-          name: string;
-          desc: string;
-          columns: string;
-          jsonb: {
-            extraData: { name: string; desc: string; example: string };
-            calculationSnapshot: { name: string; desc: string; example: string };
-          };
-        };
-        userSessions: {
-          name: string;
-          desc: string;
-          columns: string;
-        };
-        auditLogs: {
-          name: string;
-          desc: string;
-          columns: string;
-          jsonb: {
-            extraData: { name: string; desc: string; example: string };
-          };
-        };
-      };
-    };
-    cicd: {
-      title: string;
-      desc: string;
-      step1: {
-        title: string;
+        id: string;
+        name: string;
         desc: string;
-      };
-      step2: {
-        title: string;
-        desc: string;
-      };
-      step3: {
-        title: string;
-        desc: string;
-      };
-      step4: {
-        title: string;
-        desc: string;
-      };
-      ghcrNote: string;
-    };
-    security: {
-      title: string;
-      desc: string;
-      layer1: {
-        title: string;
-        desc: string;
-      };
-      layer2: {
-        title: string;
-        desc: string;
-      };
-      layer3: {
-        title: string;
-        desc: string;
-      };
+        columns: string;
+        jsonb?: { name: string; desc: string; example: string }[];
+      }[];
     };
     note: string;
   };

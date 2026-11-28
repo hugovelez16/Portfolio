@@ -84,252 +84,274 @@ export const en: Dictionary = {
   },
   vesotel: {
     back: "Back to Portfolio",
-    title: "Ski Vesotel",
-    subtitle: "Multi-tenant SaaS platform for comprehensive ski school management. It allows teachers to register their work shifts (private lessons, courses) and administration to manage payroll, dynamic rates, and users with granular role control.",
-    architecture: {
-      title: "System Architecture",
-      desc: "The system follows a containerized microservices architecture with 4 main services orchestrated via Docker Compose:",
-      frontend: {
-        title: "Frontend",
-        container: "Container",
-        framework: "Framework",
-        port: "Port",
-        build: "Build",
-      },
-      backend: {
-        title: "Backend API",
-        container: "Container",
-        framework: "Framework",
-        db: "Database",
-        auth: "Auth",
-      },
-      redis: {
-        title: "Redis Cache",
-        desc: "In-memory cache and session management. Configured with LRU (Least Recently Used) eviction policy and 256MB limit for rate limiting and temporary states.",
-      },
-      caption: "Architecture Diagram and Data Flow",
+    title: "Ski Vesotel | Workday management SaaS",
+    subtitle: "Multi-company SaaS to record workdays and work logs, built for ski schools, private lessons and working days.",
+    users: "Three kinds of user: platform administrators, company managers and workers.",
+    stats: [
+      { value: "Mar 2026", label: "Project start" },
+      { value: "636", label: "Commits" },
+      { value: "39", label: "Releases (v0.1.0 in Sep 2026 to v0.29.0 on 28 Nov 2026)" },
+      { value: "12", label: "ADRs" },
+    ],
+    stack: {
+      title: "Stack",
+      items: [
+        { name: "Backend", desc: "Python 3.12, FastAPI 0.135, SQLAlchemy 2.0, Pydantic 2 and Alembic." },
+        { name: "Frontend", desc: "Next.js 16, React 19, TypeScript, Tailwind 4 and TanStack Query." },
+        { name: "Data", desc: "PostgreSQL 16 and Redis 7." },
+        { name: "Gateway", desc: "nginx 1.25 as the single entry point." },
+      ],
     },
-    saas: {
-      title: "Advanced SaaS Features",
-      desc: "The system implements advanced multi-tenant SaaS patterns that allow multiple companies to operate independently on the same instance.",
-      dynamicScoping: {
-        title: "Dynamic Scoping (Agile Context)",
-        desc: "Users can switch between different companies and roles without logging out. The active context (company_id and role) is stored directly in the JWT, and the /auth/switch-scope endpoint allows dynamic context switching. All permissions are validated against the active scope of the token.",
-      },
-      impersonation: {
-        title: "User Impersonation",
-        desc: "Global admins can audit user accounts directly. When impersonating, \"backup cookies\" of the admin session are saved, and upon finishing, original credentials are restored without re-authentication. All actions under impersonation are logged in the AuditLog table.",
-      },
-      twoFactor: {
-        title: "2FA Authentication (TOTP)",
-        desc: "Two-factor authentication via apps like Google Authenticator. OTP secrets are stored encrypted with AES (Fernet) in the database, ensuring security even in case of unauthorized DB access.",
-      },
-      sessionMgmt: {
-        title: "Session Management (RS256)",
-        desc: "JWT signed with asymmetric RS256 algorithm (private key for signing, public key for verification). Refresh token system with remote revocation and tracking of connected devices (IP, device name, last activity).",
-      },
+    architecture: {
+      title: "Architecture",
+      desc: "Docker Compose deployment with seven containers and two networks.",
+      containers: [
+        { name: "postgres", desc: "Main database." },
+        { name: "redis", desc: "Temporary state and caches." },
+        { name: "migrate", desc: "Runs once with alembic upgrade head. The backend only starts if it finishes successfully." },
+        { name: "backend", desc: "FastAPI API with a /health healthcheck." },
+        { name: "frontend", desc: "Next.js application." },
+        { name: "gateway", desc: "Routes /api to the backend and everything else to the frontend." },
+        { name: "pgbackups", desc: "Scheduled PostgreSQL backups." },
+      ],
+      networksTitle: "Networks",
+      networks: [
+        { name: "Application network", desc: "Connects gateway, frontend and backend." },
+        { name: "Database network (internal)", desc: "Postgres, Redis and backups cannot reach the application network. The backend sits on both." },
+      ],
+      access: "Public access: public proxy, reverse SSH tunnel, local reverse proxy and gateway.",
+    },
+    features: {
+      title: "Features",
+      items: [
+        { name: "Switch company without logging out", desc: "The active company comes from the token's cid claim, validated against membership, never from the URL." },
+        { name: "Workdays and rates", desc: "Per-member and per-type rates, taxes and Decimal arithmetic with ROUND_HALF_UP rounding, with recalculation and preview." },
+        { name: "Email invitations", desc: "SHA-256 hashed token that expires after 7 days." },
+        { name: "Plans and modules", desc: "Subscription by slope (green, blue, red or custom) with limits." },
+        { name: "Reports", desc: "Dashboard, company PDF report and daily summary." },
+        { name: "Platform administration", desc: "Companies, memberships, users, modules and audit." },
+        { name: "Read-only impersonation", desc: "A 10-minute audited session for support." },
+      ],
+    },
+    security: {
+      title: "Security",
+      items: [
+        { name: "RS256 JWT in an HttpOnly cookie", desc: "Minimal token (sub, cid, scope, exp) and the role read from the database on every request. Fixed RSA keys are mandatory in production." },
+        { name: "TOTP 2FA", desc: "5-minute intermediate token and Fernet-encrypted secrets." },
+        { name: "Sessions", desc: "SHA-256 hash of the refresh token and revocation." },
+        { name: "Audit", desc: "Action log, including impersonation." },
+        { name: "Real IP and rate limiting", desc: "Real IP behind trusted proxies (rejects 0.0.0.0/0) and per-IP limits at the gateway: auth 10/min, refresh 60/min, API 600/min, answered with 429." },
+      ],
+    },
+    cicd: {
+      title: "CI/CD and releases",
+      items: [
+        { name: "CI on every PR", desc: "Backend: Ruff, migrations on Postgres 16 and parallel pytest. Frontend: lint, tsc, Vitest and next build. Path-based filtering." },
+        { name: "develop branch", desc: "Publishes X.Y.Z-dev.N images to GHCR, creates the tag and deploys to dev through an HMAC-SHA256 signed webhook to Komodo." },
+        { name: "main branch", desc: "Publishes vX.Y.Z and the git tag. Production is deployed by changing IMAGE_TAG in Komodo (mandatory, no latest)." },
+        { name: "Rollback", desc: "Go back to the previous IMAGE_TAG." },
+        { name: "Risky migrations", desc: "Prior backup, a repair script that defaults to --dry-run, and a rehearsal on an anonymised copy." },
+        { name: "Backups", desc: "Daily pg_dump kept as 7 daily, 4 weekly and 3 monthly copies on the NAS." },
+      ],
+    },
+    adrs: {
+      title: "Architecture decisions (ADRs)",
+      items: [
+        { id: "0001", desc: "SemVer versioning with -dev.N versions during development." },
+        { id: "0002", desc: "main (production) and develop (integration) branches with PRs." },
+        { id: "0003", desc: "RS256 JWT in an HttpOnly cookie, minimal token and roles from the database." },
+        { id: "0004", desc: "Multi-company isolation through the cid claim." },
+        { id: "0005", desc: "A single permission matrix in code." },
+        { id: "0006", desc: "Backend organised by context instead of by layer." },
+        { id: "0007", desc: "Limit of 300 lines per file and 120 per use case, checked in CI." },
+        { id: "0008", desc: "snake_case API v2 living alongside v1 during the migration." },
+        { id: "0009", desc: "Managed or self-managed company mode." },
+        { id: "0010", desc: "Migrations with a pre-step and an idempotent repair script." },
+        { id: "0011", desc: "Per-IP rate limiting at the gateway (per-account pending)." },
+        { id: "0012", desc: "Audited read-only impersonation for support." },
+      ],
     },
     database: {
-      title: "Data Structure (PostgreSQL 16)",
-      desc: "Relational database managed via SQLAlchemy ORM and Alembic for schema version control. Makes extensive use of JSONB columns for dynamic configurations, allowing each company to customize rates, shift types, and features without modifying the schema.",
-      enums: {
-        title: "Enumerated Types",
-        userrole: "userrole — Global user role in the system: admin (super administrator) or user (standard user).",
-        companyrole: "companyrole — User role within a specific company: admin (administrator), manager (supervisor/boss) or worker (employee).",
-      },
-      tables: {
-        title: "Schema Tables",
-        users: {
+      title: "Data structure (PostgreSQL 16)",
+      desc: "Schema managed with SQLAlchemy and Alembic. JSONB columns let each company configure taxes, workday types and settings without changing the schema. The examples are fictional.",
+      enumsTitle: "Enumerated types",
+      enums: [
+        { name: "userrole", desc: "Global user role: admin (platform administrator) or user." },
+        { name: "companyrole", desc: "Role inside a company: admin, manager or worker." },
+        { name: "subscriptionstatus", desc: "Module subscription status: active, trial, cancelled or expired." },
+      ],
+      tablesTitle: "Schema tables",
+      columnsLabel: "Schema columns",
+      columnHeader: "Column",
+      typeHeader: "Constraints / Type",
+      jsonbLabel: "JSONB columns usage",
+      exampleLabel: "JSON example",
+      tables: [
+        {
+          id: "users",
           name: "users",
-          desc: "Central registered users table. Stores credentials, global role, 2FA status and default company. Each user has a UUID as primary key.",
-          columns: "id (PK, uuid) • email (unique) • hashed_password • first_name • last_name • role (userrole enum) • is_active • default_company_id (FK → companies) • must_change_password • is_2fa_enabled • otp_secret • created_at • updated_at",
+          desc: "Registered users. Stores credentials, global role and 2FA state. The email is unique and case-insensitive. The active company is no longer stored here: it comes from the token.",
+          columns: "id (PK, uuid) • email (unique, lower) • hashed_password • first_name • last_name • role (userrole enum) • is_active • must_change_password • is_2fa_enabled • otp_secret (Fernet encrypted) • created_at • updated_at",
         },
-        companies: {
+        {
+          id: "companies",
           name: "companies",
-          desc: "Business entities (ski schools). Each company has its own fiscal configuration, shift type definitions and feature settings, all stored in JSONB columns.",
-          columns: "id (PK, uuid) • name • fiscal_id • tax_config (JSONB) • worklog_definitions (JSONB) • settings (JSONB) • created_at • updated_at",
-          jsonb: {
-            taxConfig: {
+          desc: "Companies (ski schools and other businesses). Tax configuration, workday types and settings live in JSONB columns. is_managed tells a managed company from a self-managed one.",
+          columns: "id (PK, uuid) • name (varchar 120) • tax_config (JSONB) • worklog_definitions (JSONB) • settings (JSONB) • is_active • is_managed • created_at • updated_at",
+          jsonb: [
+            {
               name: "tax_config",
-              desc: "Company fiscal configuration. Defines applicable withholdings: social security (e.g., 6.48%) and base income tax.",
+              desc: "Company taxes: a free name (1 to 50 characters) and a rate between 0 and 1, up to 20 entries. Empty or NULL means no taxes.",
               example: `{
-  "social_security": 0.0648,
-  "irpf_base": 0.15
+  "IRPF": 0.15,
+  "Seguridad Social": 0.0648
 }`,
             },
-            worklogDefinitions: {
+            {
               name: "worklog_definitions",
-              desc: "Defines available shift types for the company's workers. Each type specifies its unit (hours, days, fixed), label, extra fields and options.",
+              desc: "The company's workday types. Each one defines its unit (hours, days or fixed), label, options and whether it is active.",
               example: `{
   "particular": {
     "unit": "hours",
-    "label": "Particular",
-    "fields": ["Pickup point"],
-    "options": []
+    "label": "Private lesson",
+    "options": ["Coordination"],
+    "is_active": true
   },
   "cursillo": {
     "unit": "days",
-    "label": "Cursillo",
-    "fields": ["Level", "Ratio"],
-    "options": ["Coordination supplement"]
+    "label": "Group course",
+    "options": [],
+    "is_active": true
   }
 }`,
             },
-            settings: {
+            {
               name: "settings",
-              desc: "Global company settings: billing mode (gross/net), cost markup, enabled features (tutorials, supplements, coordination, night shifts, pickup point), input mode and allowed rate types.",
+              desc: "Company settings: the default gross or net value for new members. The _platform block, editable only by the platform administrator, holds the plan, limits and enabled modules.",
               example: `{
-  "billing_mode": "gross",
-  "cost_markup": 0.1,
-  "features": {
-    "cursillos": true,
-    "supplements": true,
-    "coordination": true,
-    "night_shifts": false,
-    "pickup_point": true
-  },
-  "input_mode": "manual",
-  "allowed_rates": ["base", "extra"]
+  "default_is_gross": true,
+  "_platform": {
+    "plan": "pista_azul",
+    "limits": { "max_monitors": 25, "max_managers": 2 },
+    "modules": { "reports": true, "worker_daily_report": true }
+  }
 }`,
             },
-          },
+          ],
         },
-        companyMembers: {
+        {
+          id: "companyMembers",
           name: "company_members",
-          desc: "Many-to-Many pivot table linking users with companies. Defines user role within each company and stores contract rate configuration. Composite primary key (user_id + company_id).",
-          columns: "user_id (PK, FK → users) • company_id (PK, FK → companies) • role (companyrole enum, default: worker) • is_active • rates_config (JSONB) • settings (JSONB) • joined_at • updated_at",
-          jsonb: {
-            ratesConfig: {
+          desc: "Many-to-many link between users and companies, with a composite primary key (user_id + company_id). Defines the role in the company, the listing order and the member's contract rates.",
+          columns: "user_id (PK, FK → users) • company_id (PK, FK → companies) • role (companyrole enum, default: worker) • is_active • sort_order (default: 1000) • rates_config (JSONB) • settings (JSONB) • joined_at • updated_at",
+          jsonb: [
+            {
               name: "rates_config",
-              desc: "Specific contract rates for this user in this company. Defines base rate per shift type, whether it's gross or net, and individual tax overrides (SS, income tax, extras).",
+              desc: "Member rates per workday type: base rate, whether it is gross, tax overrides by name (a null value does not override) and extras with an amount and per-unit mode.",
               example: `{
   "particular": {
     "base_rate": 24.0,
     "is_gross": true,
-    "tax_overrides": {
-      "ss": null,
-      "irpf": 0.025,
-      "extra": 0.0
+    "tax_overrides": { "IRPF": 0.02 },
+    "extras": {
+      "Coordination": { "value": 5.0, "per_unit": false }
     }
   }
 }`,
             },
-            settings: {
+            {
               name: "settings",
-              desc: "User-specific settings for this company, such as UI preferences (dark mode, default view) or active notification preferences.",
+              desc: "Member preferences inside the company. Only an allow-list of keys is accepted (notifications, ui_preferences, allow_tutorial and allow_coordination) with a maximum size.",
               example: `{
-  "ui_preferences": {
-    "theme": "dark",
-    "default_view": "calendar"
-  },
-  "notifications": {
-    "email": true,
-    "push": false
+  "ui_preferences": { "theme": "dark" },
+  "notifications": { "email": true }
+}`,
+            },
+          ],
+        },
+        {
+          id: "workLogs",
+          name: "work_logs",
+          desc: "Recorded workdays. Each row stores dates, times, duration and the computed gross and net amounts, plus a calculation snapshot so changing rates never alters old records. Indexed by company and date and by user and date.",
+          columns: "id (PK, uuid) • user_id (FK → users) • company_id (FK → companies) • type • start_date • end_date (>= start_date) • start_time • end_time • duration (numeric) • net_amount (numeric) • gross_amount (numeric) • extra_data (JSONB) • description • calculation_snapshot (JSONB) • created_at • updated_at",
+          jsonb: [
+            {
+              name: "extra_data",
+              desc: "Additional workday data. The selected options (rate extras) are stored under the opciones key.",
+              example: `{
+  "opciones": {
+    "Coordination": true
   }
 }`,
             },
-          },
-        },
-        workLogs: {
-          name: "work_logs",
-          desc: "Work shift log. Each entry represents a work day or period with automatic gross and net amount calculation. Includes a historical snapshot of all configuration used in the calculation to guarantee integrity.",
-          columns: "id (PK, uuid) • user_id (FK → users) • company_id (FK → companies) • type • start_date • end_date • start_time • end_time • duration (numeric) • net_amount (numeric) • gross_amount (numeric) • extra_data (JSONB) • description • calculation_snapshot (JSONB) • created_at • updated_at",
-          jsonb: {
-            extraData: {
-              name: "extra_data",
-              desc: "Dynamic additional record data. Stores replies to custom fields required in the shift definition (e.g. ski level, meeting point).",
-              example: `{
-  "pickup_point": "Hotel Val de Ruda",
-  "language": "en",
-  "level": "C",
-  "ratio": "5:1"
-}`,
-            },
-            calculationSnapshot: {
+            {
               name: "calculation_snapshot",
-              desc: "Immutable historical snapshot capturing the calculation engine version, shift type definition, applied rate, performed calculations (gross, net, extras) and itemized display lines. Ensures historical data is unaffected by future rate changes.",
+              desc: "Immutable copy of the calculation: breakdown lines, unit, gross or net mode and the effective taxes applied.",
               example: `{
-  "engine_version": "1.2.0",
-  "base_rate": 24.0,
-  "duration": 4.5,
-  "gross_amount": 108.0,
-  "net_amount": 84.8,
-  "taxes": {
-    "social_security": 7.0,
-    "income_tax": 16.2
-  },
-  "breakdown": [
-    {
-      "type": "base_salary",
-      "label": "Regular hours",
-      "amount": 108.0
-    }
-  ]
+  "version": "2.3-free-taxes",
+  "lines": [
+    { "type": "income", "label": "Private lesson", "value": 108.0 },
+    { "type": "subtotal", "label": "Total Gross", "value": 108.0 },
+    { "type": "tax", "code": "IRPF", "label": "IRPF (15.0%)", "value": -16.2 },
+    { "type": "tax", "code": "Seguridad Social", "label": "Seguridad Social (6.48%)", "value": -7.0 },
+    { "type": "total", "label": "Total Net", "value": 84.8 }
+  ],
+  "metadata": { "unit": "hours", "is_gross": true },
+  "tax_applied": { "IRPF": 0.15, "Seguridad Social": 0.0648 }
 }`,
             },
-          },
+          ],
         },
-        userSessions: {
+        {
+          id: "userSessions",
           name: "user_sessions",
-          desc: "Advanced active session management. Each session stores a unique refresh token, device information and allows individual remote revocation.",
-          columns: "id (PK, uuid) • user_id (FK → users) • refresh_token (unique) • device_name • ip_address • is_active • last_active • created_at",
+          desc: "Active sessions. Only the SHA-256 hash of the refresh token is stored, with expiry and individual revocation.",
+          columns: "id (PK, uuid) • user_id (FK → users) • refresh_token_hash (unique) • expires_at • revoked_at • device_name • ip_address • is_active • last_active • created_at",
         },
-        auditLogs: {
+        {
+          id: "auditLogs",
           name: "audit_logs",
-          desc: "Audit log for complete traceability. Records all impersonation actions performed by administrators, including which admin executed the action and on which user.",
-          columns: "id (PK, uuid) • action • impersonated_user_id (FK → users) • admin_user_id (FK → users) • extra_data (JSONB) • created_at",
-          jsonb: {
-            extraData: {
-              name: "extra_data",
-              desc: "Additional contextual data about the audit action, such as source IP, web browser/device used, and session identifier for security audits.",
+          desc: "Audit of platform and company actions (configuration changes, members, impersonation). Records who acted, on whom, and the previous and new values.",
+          columns: "id (PK, uuid) • action • actor_user_id (FK → users) • company_id • target_user_id • old_value (JSONB) • new_value (JSONB) • reason • extra_data (JSONB) • created_at",
+          jsonb: [
+            {
+              name: "old_value / new_value",
+              desc: "State before and after the modified data, for example in a company.tax_config_changed action.",
               example: `{
-  "ip_address": "192.168.99.123",
-  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36...",
-  "session_id": "8361d06b-7ca9-4309-973d-77f3a4923025"
+  "old_value": { "IRPF": 0.15 },
+  "new_value": { "IRPF": 0.16 }
 }`,
             },
-          },
+            {
+              name: "extra_data",
+              desc: "Additional context for the action, for example the target of an impersonation.",
+              example: `{
+  "target_email": "worker@example.test"
+}`,
+            },
+          ],
         },
-      },
+        {
+          id: "appModules",
+          name: "app_modules",
+          desc: "Catalogue of platform modules. Only the platform administrator creates or edits modules.",
+          columns: "id (PK, uuid) • code_name (unique) • name • description • is_active • created_at • updated_at",
+        },
+        {
+          id: "moduleSubscriptions",
+          name: "module_subscriptions",
+          desc: "A company's subscription to a catalogue module, with a status and optional expiry. A partial unique index prevents two active subscriptions to the same module in the same company.",
+          columns: "id (PK, uuid) • module_id (FK → app_modules) • company_id (FK → companies) • status (subscriptionstatus enum) • expires_at • notes • created_at • updated_at",
+        },
+        {
+          id: "companyInvitations",
+          name: "company_invitations",
+          desc: "Single-use email invitations to join a company. Only the token hash is stored. A partial unique index prevents two pending invitations for the same email in the same company.",
+          columns: "id (PK, uuid) • company_id (FK → companies) • email • token_hash (unique) • invited_by_user_id (FK → users) • expires_at • accepted_at • accepted_by_user_id (FK → users) • cancelled_at • created_at • updated_at",
+        },
+      ],
     },
-    cicd: {
-      title: "CI/CD Pipeline",
-      desc: "Deployment is fully automated via GitHub Actions. Each push to the main branch triggers a 2-stage pipeline:",
-      step1: {
-        title: "1. Build & Push (GitHub-hosted runner)",
-        desc: "Docker images for frontend and backend are built and pushed to GitHub Container Registry (GHCR) as private images.",
-      },
-      step2: {
-        title: "2. Deploy (Self-hosted runner)",
-        desc: "A self-hosted runner on my home server (192.168.x.x) pulls the new images from GHCR, runs database migrations with Alembic, and brings up the updated containers.",
-      },
-      step3: {
-        title: "3. Automatic Migrations",
-        desc: "Before starting services, 'alembic upgrade head' is run in a temporary container to safely apply database schema changes.",
-      },
-      step4: {
-        title: "4. Cleanup",
-        desc: "After deployment, 'docker image prune' is executed to remove obsolete images and free disk space on the production server.",
-      },
-      ghcrNote: "Images are hosted on GitHub Container Registry (GHCR), which allows storing private Docker images linked to the repository, eliminating the need for a self-hosted registry.",
-    },
-    security: {
-      title: "Security and Deployment",
-      desc: "Public access follows a Defense in Depth scheme with 3 layers, designed to expose the service securely.",
-      layer1: {
-        title: "Layer 1: Reverse Proxy",
-        desc: "Nginx Proxy Manager with Let's Encrypt SSL certificates. Terminates the secure connection and redirects to the internal service.",
-      },
-      layer2: {
-        title: "Layer 2: Isolated Network",
-        desc: "Services operate in a dedicated MikroTik subnet, isolated from the home network. Traffic between VMs is managed through firewall rules.",
-      },
-      layer3: {
-        title: "Layer 3: Docker Networks",
-        desc: "Isolated Docker bridge networks (app and db). Containers communicate with each other without exposing unnecessary ports. Sensitive variables injected via GitHub Secrets.",
-      },
-    },
-    note: "Note: This is a real production project used by a ski school. Complete documentation includes sensitive configurations that have been omitted for security.",
+    note: "Production project. The full documentation includes sensitive configuration that has been deliberately left out.",
   },
   pisos: {
     back: "Back to Portfolio",
