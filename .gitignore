@@ -31,3 +31,7 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# CV generado en el build (scripts/generate-cv-pdf.ts) y guía de LinkedIn
+public/assets/CV_*.pdf
+linkedin.md
