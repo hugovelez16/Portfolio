@@ -1,74 +1,11 @@
 export type Dictionary = {
   home: {
-    hero: {
-      subtitle: string;
-      cvButton: string;
-      contactButton: string;
-    };
-    about: {
-      title: string;
-      p1: string;
-      p2: string;
-    };
-    skills: {
-      infrastructure: string;
-      development: string;
-      tools: string;
-    };
-    education: {
-      title: string;
-      certification: string;
-      issued: string;
-      viewCredential: string;
-      cert1Desc: string;
-      cert1Note: string;
-      cert2Desc: string;
-      cert2Note: string;
-      degree: string;
-      university: string;
-      degreeFocus: string;
-      degreeDates: string;
-      highSchool: string;
-      highSchoolDates: string;
-    };
-    projects: {
-      title: string;
-      cta: string;
-      server: {
-        name: string;
-        description: string;
-      };
-      vesotel: {
-        name: string;
-        description: string;
-      };
-    };
-    experience: {
-      title: string;
-      card1: {
-        title: string;
-        company: string;
-        role: string;
-        description: string;
-      };
-      card2: {
-        title: string;
-        company: string;
-        role: string;
-        description: string;
-      };
-      card3: {
-        title: string;
-        company: string;
-        role: string;
-        description: string;
-      };
-    };
-    contact: {
-      title: string;
-      subtitle: string;
-      button: string;
-    };
+    hero: { cvButton: string; contactButton: string };
+    about: { title: string };
+    education: { title: string; certification: string; issued: string; viewCredential: string };
+    projects: { title: string; cta: string };
+    experience: { title: string };
+    contact: { title: string; subtitle: string; button: string };
     footer: string;
   };
   server: {

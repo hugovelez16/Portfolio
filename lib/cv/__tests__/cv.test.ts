@@ -45,3 +45,10 @@ test("languages accept an optional short web label", () => {
   assert.equal(lang.success, true);
   assert.deepEqual((lang.data as { web?: unknown }).web, { es: "Inglés (B2)", en: "English (B2)" });
 });
+
+test("toWebCv drops the phone number", async () => {
+  const { toWebCv } = await import("../localize");
+  const web = toWebCv(loadCv(fx("valid.yaml")));
+  assert.equal("phone" in web.meta, false);
+  assert.doesNotMatch(JSON.stringify(web), /600 00 00 00/);
+});

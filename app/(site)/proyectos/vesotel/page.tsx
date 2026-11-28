@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import architectureImg from "../../assets/architecture.png";
+import architectureImg from "../../../assets/architecture.png";
 
 type ModalId = 'scoping' | 'impersonation' | 'twofa' | 'sessions' | null;
 type TableId = 'users' | 'companies' | 'companyMembers' | 'workLogs' | 'userSessions' | 'auditLogs';
