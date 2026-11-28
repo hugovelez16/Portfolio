@@ -2,70 +2,11 @@ import { Dictionary } from "./types";
 
 export const es: Dictionary = {
   home: {
-    hero: {
-      subtitle: "Junior Network Engineer | SysAdmin & NetDevOps",
-      cvButton: "Curriculum PDF",
-      contactButton: "Contactar",
-    },
-    about: {
-      title: "Perfil Profesional",
-      p1: "Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad. Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux.",
-      p2: "Integro Inteligencia Artificial en mi flujo de trabajo para acelerar el scripting y optimizar la resolución de incidencias. Mi objetivo es aportar eficiencia en equipos de Ingeniería de Redes, NOC o Ciberseguridad.",
-    },
-    skills: {
-      infrastructure: "Redes & Infraestructura",
-      development: "Desarrollo & Backend",
-      tools: "Herramientas & IA",
-    },
-    education: {
-      title: "Formación y Certificaciones",
-      certification: "Certificación",
-      issued: "Emitida en Abril del 2026",
-      viewCredential: "Ver Credencial",
-      cert1Desc: "Configuración de dispositivos Cisco, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico.",
-      cert1Note: "Hands-on experience con Packet Tracer.",
-      cert2Desc: "Certificación en fundamentos de red, direccionamiento IPv4/IPv6, routing y troubleshooting.",
-      cert2Note: "Preparación activa para la certificación oficial Cisco CCNA.",
-      degree: "Grado en Ingeniería Informática",
-      university: "Universidad de Granada (UGR)",
-      degreeFocus: "Enfoque: Ingeniería del Software y Tecnologías Web",
-      degreeDates: "Sept 2021 – Julio 2026 (Previsto)",
-      highSchool: "Bachillerato Científico",
-      highSchoolDates: "Sept 2019 - Junio 2021",
-    },
-    projects: {
-      title: "Proyectos Destacados (Hands-on Experience)",
-      cta: "Ver Detalles",
-      server: {
-        name: "Home Lab | Clúster Proxmox & Infraestructura de Red",
-        description: "Rol: Network Architect & SysAdmin. Clúster Proxmox de 2 nodos con VMs y LXC, red segmentada con MikroTik y orquestación Docker para servicios self-hosted.",
-      },
-      vesotel: {
-        name: "Ski Vesotel | Plataforma SaaS",
-        description: "Rol: Full Stack Developer. Sistema multi-empresa con CI/CD automatizado (GitHub Actions + Self-hosted Runner), Auth JWT RS256 con 2FA y despliegue en contenedores.",
-      },
-    },
-    experience: {
-      title: "Trayectoria Profesional (Transferable Skills)",
-      card1: {
-        title: "Técnico de Soporte",
-        company: "Ramilux | 2022 & 2023",
-        role: "Ayudante Diagnóstico",
-        description: "Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión.",
-      },
-      card2: {
-        title: "Instructor de Esquí",
-        company: "QUERKUS | Invierno 24/25",
-        role: "Gestión de Grupos",
-        description: "Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles.",
-      },
-      card3: {
-        title: "Coordinador",
-        company: "QUERKUS | 2024 & 2025",
-        role: "Ocio y Tiempo Libre",
-        description: "Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes.",
-      },
-    },
+    hero: { cvButton: "Curriculum PDF", contactButton: "Contactar" },
+    about: { title: "Perfil Profesional" },
+    education: { title: "Formación y Certificaciones", certification: "Certificación", issued: "Emitida en", viewCredential: "Ver Credencial" },
+    projects: { title: "Proyectos Destacados (Hands-on Experience)", cta: "Ver Detalles" },
+    experience: { title: "Trayectoria Profesional (Transferable Skills)" },
     contact: {
       title: "¿Hablamos?",
       subtitle: "Estoy disponible para nuevas oportunidades y colaboraciones. No dudes en contactarme.",

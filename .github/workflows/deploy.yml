@@ -4,27 +4,60 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch: {}
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Imagen oficial de Playwright: Chromium y dependencias fijas para que el PDF sea reproducible.
+    # La versión debe coincidir con "playwright" en package.json y con el script cv:pdf:docker.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
 
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-      - name: Setup Node.js ⚙️
+      - name: Setup Node cache
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
 
-      - name: Install Dependencies 📦
-        run: npm install
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Build 🏗️
+      - name: Build web y PDF del CV
         run: npm run build
 
-      - name: Deploy to FTP 🚀
+      - name: Resumen de contenido
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          {
+            echo "## Cambios en content/cv.yaml"
+            if git rev-parse --verify --quiet HEAD~1 >/dev/null && ! git diff --quiet HEAD~1 -- content/cv.yaml; then
+              echo '```diff'
+              git diff HEAD~1 -- content/cv.yaml
+              echo '```'
+            else
+              echo "Sin cambios en el contenido del CV"
+            fi
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          npm run linkedin
+          cat linkedin.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-${{ github.sha }}
+          path: |
+            out/assets/CV_*.pdf
+            linkedin.md
+
+      - name: Deploy to FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -33,4 +66,4 @@ jobs:
           local-dir: ./out/
           server-dir: /
           protocol: ftps
-          security: loose # Adjust this if your Plesk root is different
+          security: loose

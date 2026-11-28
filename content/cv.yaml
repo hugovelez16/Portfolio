@@ -1,0 +1,176 @@
+# Fuente única del perfil profesional: web, PDF del CV y guía de LinkedIn.
+#
+# - Cada texto visible es { es, en }. Los nombres propios (empresas, tecnologías) son texto plano.
+# - show: dónde aparece cada elemento -> web, cv, linkedin.
+# - bullets: frases cortas para CV y LinkedIn. web: texto opcional para la tarjeta de la web
+#   (si falta, la web une los bullets).
+# - Entrecomilla cualquier valor que contenga ": ".
+# - Validado con lib/cv/schema.ts en cada build: si falta un campo o una traducción, el build falla.
+
+meta:
+  name: Hugo Vélez Gutiérrez
+  location: { es: "Granada, España", en: "Granada, Spain" }
+  email: velezgutierrezhugo@gmail.com
+  phone: "+34 685 71 01 17" # solo CV (PDF); la web nunca lo muestra
+  website: https://hugovelez.vesotel.com
+  linkedin: https://www.linkedin.com/in/hugovelezgutierrez
+  github: https://github.com/hugovelez16
+  photo: /images/cv/photo.jpg
+
+headline:
+  es: "Junior Network Engineer | SysAdmin & NetDevOps"
+  en: "Junior Network Engineer | SysAdmin & NetDevOps"
+
+summary:
+  paragraphs:
+    - es: "Ingeniero de Redes Junior (NetDevOps) enfocado en la automatización de infraestructuras y seguridad."
+      en: "Junior Network Engineer (NetDevOps) focused on infrastructure automation and security."
+    - es: "Combino protocolos de red sólidos (TCP/IP, Routing) con herramientas modernas como Docker y Linux. Integro Inteligencia Artificial en mi flujo de trabajo para acelerar el scripting y optimizar la resolución de incidencias."
+      en: "I combine solid network protocols (TCP/IP, Routing) with modern tools like Docker and Linux. I integrate Artificial Intelligence into my workflow to speed up scripting and optimize incident resolution."
+    - es: "Mi objetivo es aportar eficiencia en equipos de Ingeniería de Redes, NOC o Ciberseguridad."
+      en: "My goal is to bring efficiency to Network Engineering, NOC, or Cybersecurity teams."
+  highlight: { es: "Inteligencia Artificial", en: "Artificial Intelligence" }
+
+skills:
+  # Web: etiquetas de las tres tarjetas de la home.
+  - id: infrastructure-web
+    label: { es: "Redes & Infraestructura", en: "Networking & Infrastructure" }
+    items: [Docker, Docker Compose, Proxmox VE, Nginx Proxy Manager, MikroTik, VLANs / Subnets, SSH, DNS, Linux Admin]
+    show: [web]
+  - id: development-web
+    label: { es: "Desarrollo & Backend", en: "Development & Backend" }
+    items: [Python, FastAPI, Node.js, Next.js, TypeScript, REST APIs, JWT / OAuth2, SQL / PostgreSQL]
+    show: [web]
+  - id: tools-web
+    label: { es: "Herramientas & IA", en: "Tools & AI" }
+    items: [Git / GitHub, GitHub Actions (CI/CD), VS Code, Prompt Engineering, Scripting, AI-Assisted Dev]
+    show: [web]
+  # CV y LinkedIn: una línea por categoría.
+  - id: infrastructure-cv
+    label: { es: "Redes & Infraestructura", en: "Networks & Infrastructure" }
+    items: [Docker, Docker Compose, Nginx (Reverse Proxy), VLANs, VPNs, SSH, DNS, Linux Server Administration (Ubuntu/Debian)]
+    show: [cv, linkedin]
+  - id: development-cv
+    label: { es: "Desarrollo & Backend", en: "Development & Backend" }
+    items: [Java, Python, Node.js, Microservices, REST APIs, OIDC/OAuth2]
+    show: [cv, linkedin]
+  - id: tools-cv
+    label: { es: "Herramientas & IA", en: "Tools & AI" }
+    items: [Git/GitHub, VS Code, Prompt Engineering, Scripting]
+    show: [cv, linkedin]
+
+languages:
+  - name: { es: "Español", en: "Spanish" }
+    level: { es: "Nativo", en: "Native" }
+    show: [cv, linkedin]
+  - name: { es: "Inglés", en: "English" }
+    level: { es: "Nivel B2 - Certificado Cambridge English", en: "B2 Level - Cambridge English Certified" }
+    web: { es: "Inglés (B2)", en: "English (B2)" }
+    show: [web, cv, linkedin]
+
+experience:
+  - id: ramilux
+    title: { es: "Técnico de Soporte y Diagnóstico", en: "Support and Diagnosis Technician" }
+    company: Ramilux
+    role: { es: "Ayudante", en: "Assistant" }
+    dates: { es: "Julio – Agosto (2022 & 2023)", en: "July – August (2022 & 2023)" }
+    bullets:
+      - es: "Diagnóstico y reparación de averías en hardware y electrodomésticos, gestionando inventario de repuestos."
+        en: "Diagnosis and repair of hardware and appliance faults, managing spare parts inventory."
+      - es: "Atención directa al cliente final, desarrollando habilidades de comunicación técnica y resolución de conflictos bajo presión."
+        en: "Direct customer service, developing technical communication skills and conflict resolution under pressure."
+    web:
+      es: "Diagnóstico y reparación de averías hardware. Atención directa al cliente final, desarrollando habilidades de comunicación técnica bajo presión."
+      en: "Diagnosis and repair of hardware failures. Direct customer service, developing technical communication skills under pressure."
+    show: [web, cv, linkedin]
+  - id: querkus-ski
+    title: { es: "Instructor de Esquí & Gestión de Grupos", en: "Ski Instructor & Group Management" }
+    company: QUERKUS
+    dates: { es: "Temporada Invierno 2024/2025", en: "Winter Season 2024/2025" }
+    bullets:
+      - es: "Liderazgo de grupos en entornos de alta montaña, priorizando la seguridad y gestión de riesgos en tiempo real."
+        en: "Group leadership in high-mountain environments, prioritizing real-time safety and risk management."
+      - es: "Capacidad para comunicar instrucciones complejas de forma clara a usuarios de distintos niveles, adaptando el lenguaje técnico."
+        en: "Ability to communicate complex instructions clearly to users of different levels, adapting technical language."
+    web:
+      es: "Liderazgo en alta montaña, priorizando seguridad. Comunicación clara de instrucciones complejas a usuarios de distintos niveles."
+      en: "Leadership in high mountains, prioritizing safety. Clear communication of complex instructions to users of different levels."
+    show: [web, cv, linkedin]
+  - id: querkus-coordinator
+    title: { es: "Coordinador de Ocio y Tiempo Libre", en: "Summer Camp Coordinator" }
+    company: QUERKUS
+    dates: { es: "Junio – Julio (2024 & 2025)", en: "June – July (2024 & 2025)" }
+    bullets:
+      - es: "Coordinación logística de actividades y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes."
+        en: "Logistical coordination of activities and promotion of collaborative work in multidisciplinary teams to meet common objectives."
+    web:
+      es: "Coordinación logística y fomento del trabajo colaborativo en equipos multidisciplinares para cumplir objetivos comunes."
+      en: "Logistics coordination and promotion of collaborative work in multidisciplinary teams to meet common goals."
+    show: [web, cv, linkedin]
+
+projects:
+  - id: server
+    name: { es: "Home Lab | Clúster Proxmox & Infraestructura de Red", en: "Home Lab | Proxmox Cluster & Network Infrastructure" }
+    role: { es: "Network Architect & SysAdmin", en: "Network Architect & SysAdmin" }
+    href: /proyectos/server
+    bullets:
+      - es: "Diseño y despliegue de una infraestructura de red doméstica segmentada para aislar servicios críticos y garantizar la seguridad interna."
+        en: "Design and deployment of a segmented home network infrastructure to isolate critical services and ensure internal security."
+      - es: "Implementación de seguridad perimetral mediante Nginx Proxy Manager con gestión automatizada de certificados SSL/TLS."
+        en: "Implementation of perimeter security using Nginx Proxy Manager with automated SSL/TLS certificate management."
+      - es: "Orquestación de contenedores Docker para servicios de monitoreo, almacenamiento y media, asegurando alta disponibilidad."
+        en: "Docker container orchestration for monitoring, storage, and media services, ensuring high availability."
+    web:
+      es: "Rol: Network Architect & SysAdmin. Clúster Proxmox de 2 nodos con VMs y LXC, red segmentada con MikroTik y orquestación Docker para servicios self-hosted."
+      en: "Role: Network Architect & SysAdmin. 2-node Proxmox cluster with VMs and LXC, segmented network with MikroTik, and Docker orchestration for self-hosted services."
+    show: [web, cv, linkedin]
+  - id: vesotel
+    name: { es: "Ski Vesotel | Plataforma SaaS", en: "Ski Vesotel | SaaS Platform" }
+    role: { es: "Full Stack Developer", en: "Full Stack Developer" }
+    href: /proyectos/vesotel
+    bullets:
+      - es: "Desarrollo de un sistema de gestión integral basado en arquitectura de microservicios para escalabilidad modular."
+        en: "Development of a comprehensive management system based on a microservices architecture for modular scalability."
+      - es: "Automatización de procesos de facturación, reduciendo la carga administrativa manual y mejorando la experiencia de usuario."
+        en: "Automation of billing processes, reducing manual administrative workload and improving user experience."
+    web:
+      es: "Rol: Full Stack Developer. Sistema multi-empresa con CI/CD automatizado (GitHub Actions + Self-hosted Runner), Auth JWT RS256 con 2FA y despliegue en contenedores."
+      en: "Role: Full Stack Developer. Multi-tenant system with automated CI/CD (GitHub Actions + Self-hosted Runner), JWT RS256 Auth with 2FA and containerized deployment."
+    show: [web, cv, linkedin]
+
+education:
+  - id: ugr
+    degree: { es: "Grado en Ingeniería Informática", en: "Bachelor's Degree in Computer Engineering" }
+    institution: { es: "Universidad de Granada (UGR)", en: "University of Granada (UGR)" }
+    focus: { es: "Enfoque: Ingeniería del Software y Tecnologías Web", en: "Focus: Software Engineering and Web Technologies" }
+    dates: { es: "Sept 2021 – Julio 2026 (Previsto)", en: "Sept 2021 – July 2026 (Expected)" }
+    show: [web, cv, linkedin]
+  - id: bachillerato
+    degree: { es: "Bachillerato Científico", en: "Scientific Baccalaureate" }
+    institution: { es: "IES Generalife (Granada)", en: "IES Generalife (Granada)" }
+    dates: { es: "Sept 2019 - Junio 2021", en: "Sept 2019 - June 2021" }
+    show: [web]
+
+certifications:
+  - id: cisco-networking-devices
+    name: Networking Devices and Initial Configuration
+    issuer: Cisco Networking Academy
+    date: { es: "Abril 2026", en: "April 2026" }
+    credentialUrl: https://www.credly.com/badges/444ca017-07e5-466f-a782-75dcf1c33930/public_url
+    bullets:
+      - es: "Configuración de dispositivos Cisco, subredes IPv4, servicios de red (DHCP, DNS), Ethernet switching y diseño de red jerárquico."
+        en: "Configuration of Cisco devices, IPv4 subnetting, network services (DHCP, DNS), Ethernet switching, and hierarchical network design."
+      - es: "Hands-on experience con Packet Tracer."
+        en: "Hands-on experience with Packet Tracer."
+    show: [web, cv, linkedin]
+  - id: cisco-networking-basics
+    name: Networking Basics
+    issuer: Cisco Networking Academy
+    date: { es: "Abril 2026", en: "April 2026" }
+    credentialUrl: https://www.credly.com/badges/e12ea693-4264-4ea6-8750-ec24028331a1/public_url
+    bullets:
+      - es: "Certificación en fundamentos de red, direccionamiento IPv4/IPv6, routing y troubleshooting."
+        en: "Certification in network fundamentals, IPv4/IPv6 addressing, routing, and troubleshooting."
+      - es: "Preparación activa para la certificación oficial Cisco CCNA."
+        en: "Active preparation for the official Cisco CCNA certification."
+    show: [web, cv, linkedin]
