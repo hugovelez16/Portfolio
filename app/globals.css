@@ -6,6 +6,22 @@
   --foreground-rgb: 26, 26, 26; /* Gris oscuro */
   --background-start-rgb: 245, 245, 245; /* Blanco roto */
   --background-end-rgb: 255, 255, 255;
+
+  --background: 0 0% 96.5%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --muted: 0 0% 92%;
+  --muted-foreground: 0 0% 40%;
+  --accent: 0 0% 92%;
+  --accent-foreground: 0 0% 10%;
+  --border: 0 0% 88%;
+  --input: 0 0% 86%;
+  --primary: 355 78% 56%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 92%;
+  --secondary-foreground: 0 0% 12%;
+  --ring: 355 78% 56%;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -13,6 +29,32 @@
     --foreground-rgb: 245, 245, 245;
     --background-start-rgb: 26, 26, 26; /* Gris oscuro */
     --background-end-rgb: 20, 20, 20;
+
+    --background: 0 0% 9%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 95%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 19%;
+    --accent-foreground: 0 0% 96%;
+    --border: 0 0% 22%;
+    --input: 0 0% 24%;
+    --primary: 355 78% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --ring: 355 78% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 

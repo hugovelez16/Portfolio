@@ -360,7 +360,7 @@ export const en: Dictionary = {
     openApp: "Open the application",
     stats: [
       { label: "First commit", value: "9 Nov 2026" },
-      { label: "First release (v0.1.0)", value: "12 Nov, three days later" },
+      { label: "v0.1.0 (3 days later)", value: "12 Nov 2026" },
       { label: "In production", value: "v0.5.0" },
       { label: "Commits", value: "111" },
     ],
