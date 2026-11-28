@@ -100,7 +100,4 @@ export type Dictionary = {
     quality: { title: string; items: { name: string; desc: string }[] };
     decisions: { title: string; items: string[] };
   };
-  modal: {
-    close: string;
-  };
 };

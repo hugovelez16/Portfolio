@@ -428,7 +428,4 @@ export const en: Dictionary = {
       ],
     },
   },
-  modal: {
-    close: "Close",
-  },
 };
