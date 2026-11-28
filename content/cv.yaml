@@ -116,7 +116,7 @@ projects:
   - id: pisos
     name: { es: "Portal Pisos | SaaS para propietarios", en: "Portal Pisos | SaaS for landlords" }
     role: { es: "Full Stack Developer", en: "Full Stack Developer" }
-    href: https://pisos.vesotel.com
+    href: /proyectos/pisos
     bullets:
       - es: "Aplicación web en producción para propietarios con pisos alquilados: inmuebles, inquilinos y contratos, suministros, cobros y gastos en un solo sitio."
         en: "Web application in production for landlords with rented flats: properties, tenants and leases, utilities, income and expenses in one place."

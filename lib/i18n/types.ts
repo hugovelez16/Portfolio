@@ -230,6 +230,18 @@ export type Dictionary = {
     };
     note: string;
   };
+  pisos: {
+    back: string;
+    title: string;
+    subtitle: string;
+    openApp: string;
+    stats: { label: string; value: string }[];
+    features: { title: string; items: string[] };
+    stack: { title: string; items: { name: string; desc: string }[] };
+    architecture: { title: string; desc: string; items: { name: string; desc: string }[]; access: string };
+    quality: { title: string; items: { name: string; desc: string }[] };
+    decisions: { title: string; items: string[] };
+  };
   modal: {
     close: string;
   };
