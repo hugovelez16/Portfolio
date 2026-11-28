@@ -9,7 +9,8 @@
     "lint": "next lint",
     "test": "tsx --test \"**/__tests__/*.test.ts\"",
     "cv:pdf": "tsx scripts/generate-cv-pdf.ts",
-    "cv:pdf:docker": "docker run --rm -v \"$PWD\":/work:z -w /work mcr.microsoft.com/playwright:v1.65.1-noble bash -c \"npm ci && npm run build\""
+    "cv:pdf:docker": "docker run --rm -v \"$PWD\":/work:z -w /work mcr.microsoft.com/playwright:v1.65.1-noble bash -c \"npm ci && npm run build\"",
+    "linkedin": "tsx scripts/linkedin-guide.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.0.2",
