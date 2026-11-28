@@ -52,3 +52,13 @@ test("toWebCv drops the phone number", async () => {
   assert.equal("phone" in web.meta, false);
   assert.doesNotMatch(JSON.stringify(web), /600 00 00 00/);
 });
+
+test("schema rejects a web item with neither web text nor bullets", () => {
+  const job = (extra: object) =>
+    CvSchema.shape.experience.element.safeParse({
+      id: "x", title: { es: "a", en: "a" }, company: "c", dates: { es: "d", en: "d" }, bullets: [], show: ["web"], ...extra,
+    });
+  assert.equal(job({}).success, false);
+  assert.equal(job({ web: { es: "w", en: "w" } }).success, true);
+  assert.equal(job({ web: { es: "w", en: "w" }, show: ["cv"] }).success, false);
+});

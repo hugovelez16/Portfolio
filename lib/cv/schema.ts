@@ -12,6 +12,16 @@ export type L = z.infer<typeof L>;
 
 const show = z.array(z.enum(TARGETS)).min(1);
 
+// Un elemento visible en la web necesita texto web o bullets; en CV y LinkedIn, bullets.
+function requireText(item: { show: Target[]; bullets: L[]; web?: L }, ctx: z.RefinementCtx) {
+  const needsBullets = item.show.includes("cv") || item.show.includes("linkedin");
+  if (needsBullets && item.bullets.length === 0) {
+    ctx.addIssue({ code: "custom", path: ["bullets"], message: "necesita al menos un bullet para cv/linkedin" });
+  } else if (item.show.includes("web") && !item.web && item.bullets.length === 0) {
+    ctx.addIssue({ code: "custom", path: ["web"], message: "necesita 'web' o al menos un bullet para la web" });
+  }
+}
+
 export const CvSchema = z.object({
   meta: z.object({
     name: text,
@@ -42,7 +52,7 @@ export const CvSchema = z.object({
       bullets: z.array(L),
       web: L.optional(),
       show,
-    }),
+    }).superRefine(requireText),
   ),
   projects: z.array(
     z.object({
@@ -53,7 +63,7 @@ export const CvSchema = z.object({
       bullets: z.array(L),
       web: L.optional(),
       show,
-    }),
+    }).superRefine(requireText),
   ),
   education: z.array(
     z.object({
@@ -75,7 +85,7 @@ export const CvSchema = z.object({
       bullets: z.array(L),
       web: L.optional(),
       show,
-    }),
+    }).superRefine(requireText),
   ),
 });
 
