@@ -62,7 +62,7 @@ export default function PisosPage() {
       <div className="container mx-auto max-w-5xl">
         <BlurFade inView>
           <Button asChild variant="ghost" className="mb-6 pl-0 text-muted-foreground hover:bg-transparent hover:text-emerald-600 dark:hover:text-emerald-400">
-            <Link href="/">
+            <Link href="/#proyectos">
               <ArrowLeftIcon className="mr-2 h-4 w-4" /> {p.back}
             </Link>
           </Button>

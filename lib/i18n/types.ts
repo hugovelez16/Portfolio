@@ -34,6 +34,7 @@ export type Dictionary = {
     };
     k8s: {
       title: string;
+      statusBadge: string;
       desc: string;
       stack: { name: string; desc: string }[];
       nodesTitle: string;
@@ -73,6 +74,11 @@ export type Dictionary = {
       enumsTitle: string;
       enums: { name: string; desc: string }[];
       tablesTitle: string;
+      hint: string;
+      columnsCount: string;
+      relationsLabel: string;
+      coreLabel: string;
+      closeLabel: string;
       columnsLabel: string;
       columnHeader: string;
       typeHeader: string;

@@ -49,7 +49,7 @@ export default function ServerVesotelPage() {
       <div className="container mx-auto max-w-5xl">
         <BlurFade inView>
           <Button asChild variant="ghost" className="mb-6 pl-0 text-muted-foreground hover:bg-transparent hover:text-indigo-600 dark:hover:text-indigo-400">
-            <Link href="/">
+            <Link href="/#proyectos">
               <ArrowLeftIcon className="mr-2 h-4 w-4" /> {s.back}
             </Link>
           </Button>
@@ -180,8 +180,11 @@ export default function ServerVesotelPage() {
 
             {/* Kubernetes */}
             <section>
-              <h2 className={SECTION_TITLE}>
+              <h2 className={`${SECTION_TITLE} flex-wrap`}>
                 <BoxIcon className="h-6 w-6 text-indigo-500" /> {s.k8s.title}
+                <span className="text-xs font-medium tracking-normal px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                  {s.k8s.statusBadge}
+                </span>
               </h2>
               <p className="mb-5 text-sm text-muted-foreground [text-wrap:pretty]">{s.k8s.desc}</p>
 

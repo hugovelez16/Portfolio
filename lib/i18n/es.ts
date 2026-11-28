@@ -27,7 +27,7 @@ export const es: Dictionary = {
         { name: "Red segmentada", desc: "MikroTik con VLANs: las subredes del laboratorio quedan aisladas de la red doméstica." },
         { name: "Base gestionada a mano", desc: "Komodo Core en su propio LXC con FerretDB sobre Postgres 17, Nginx Proxy Manager con TLS y un túnel de acceso." },
         { name: "GitOps", desc: "Stacks Docker desplegados por Komodo a partir de un repositorio Git." },
-        { name: "Laboratorio Kubernetes", desc: "Un clúster aparte, que no gestiona Komodo, para aprender y probar." },
+        { name: "Laboratorio Kubernetes", desc: "Clúster aparte, no gestionado por Komodo; proyecto pausado para aprender, sin nada desplegado." },
       ],
     },
     gitops: {
@@ -54,7 +54,8 @@ export const es: Dictionary = {
     },
     k8s: {
       title: "Laboratorio Kubernetes",
-      desc: "Un clúster montado con kubeadm y automatizado con Ansible, separado del resto del homelab.",
+      statusBadge: "Pausado · aprendizaje",
+      desc: "Proyecto pausado pensado para aprender: clúster montado con kubeadm y automatizado con Ansible, separado del resto del homelab. Por ahora no hay nada desplegado en él.",
       stack: [
         { name: "Kubernetes 1.37", desc: "Instalado con kubeadm." },
         { name: "containerd 2.4", desc: "Runtime de contenedores." },
@@ -180,7 +181,12 @@ export const es: Dictionary = {
         { name: "companyrole", desc: "Rol dentro de una empresa: admin, manager (responsable) o worker (trabajador)." },
         { name: "subscriptionstatus", desc: "Estado de una suscripción a módulo: active, trial, cancelled o expired." },
       ],
-      tablesTitle: "Tablas del esquema",
+      tablesTitle: "Diagrama entidad-relación",
+      hint: "Pulsa en cualquier tabla para ver sus columnas, relaciones y ejemplos JSONB.",
+      columnsCount: "columnas",
+      relationsLabel: "Relaciones",
+      coreLabel: "Núcleo",
+      closeLabel: "Cerrar",
       columnsLabel: "Columnas del esquema",
       columnHeader: "Columna",
       typeHeader: "Restricciones / Tipo",

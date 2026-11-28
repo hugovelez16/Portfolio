@@ -27,7 +27,7 @@ export const en: Dictionary = {
         { name: "Segmented network", desc: "MikroTik with VLANs: the lab subnets are isolated from the home network." },
         { name: "Hand-managed base", desc: "Komodo Core in its own LXC with FerretDB on Postgres 17, Nginx Proxy Manager with TLS, and an access tunnel." },
         { name: "GitOps", desc: "Docker stacks deployed by Komodo from a Git repository." },
-        { name: "Kubernetes lab", desc: "A separate cluster, not managed by Komodo, for learning and testing." },
+        { name: "Kubernetes lab", desc: "A separate cluster, not managed by Komodo; a paused learning project with nothing deployed on it." },
       ],
     },
     gitops: {
@@ -54,7 +54,8 @@ export const en: Dictionary = {
     },
     k8s: {
       title: "Kubernetes lab",
-      desc: "A cluster built with kubeadm and automated with Ansible, separate from the rest of the homelab.",
+      statusBadge: "Paused · learning",
+      desc: "Paused learning project: a cluster built with kubeadm and automated with Ansible, separate from the rest of the homelab. Nothing is deployed on it yet.",
       stack: [
         { name: "Kubernetes 1.37", desc: "Installed with kubeadm." },
         { name: "containerd 2.4", desc: "Container runtime." },
@@ -180,7 +181,12 @@ export const en: Dictionary = {
         { name: "companyrole", desc: "Role inside a company: admin, manager or worker." },
         { name: "subscriptionstatus", desc: "Module subscription status: active, trial, cancelled or expired." },
       ],
-      tablesTitle: "Schema tables",
+      tablesTitle: "Entity-relationship diagram",
+      hint: "Click any table to inspect its columns, relations and JSONB examples.",
+      columnsCount: "columns",
+      relationsLabel: "Relations",
+      coreLabel: "Core",
+      closeLabel: "Close",
       columnsLabel: "Schema columns",
       columnHeader: "Column",
       typeHeader: "Constraints / Type",

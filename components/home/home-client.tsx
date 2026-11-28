@@ -197,7 +197,7 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
       </section>
 
       {/* Projects Section */}
-      <section className="container mx-auto py-24 px-4 md:px-6">
+      <section id="proyectos" className="container mx-auto py-24 px-4 md:px-6 scroll-mt-4">
         <BlurFade inView>
           <h2 className="mb-12 text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center text-vesotel-dark dark:text-vesotel-light">
             {t.home.projects.title}
