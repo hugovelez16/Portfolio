@@ -19,13 +19,13 @@ meta:
   photo: /images/cv/photo.jpg
 
 headline:
-  es: "Junior DevOps Engineer | Redes, Infraestructura & Desarrollo con IA"
-  en: "Junior DevOps Engineer | Networking, Infrastructure & AI-assisted Development"
+  es: "DevOps Engineer | Redes, Infraestructura & Desarrollo con IA"
+  en: "DevOps Engineer | Networking, Infrastructure & AI-assisted Development"
 
 summary:
   paragraphs:
-    - es: "Junior DevOps Engineer en prácticas en Cívica, con base sólida en redes (TCP/IP, routing, VLANs) y administración de sistemas Linux."
-      en: "Junior DevOps Engineer, currently interning at Cívica, with a solid networking foundation (TCP/IP, routing, VLANs) and Linux systems administration."
+    - es: "DevOps Engineer en Cívica, con base sólida en redes (TCP/IP, routing, VLANs) y administración de sistemas Linux."
+      en: "DevOps Engineer at Cívica, with a solid networking foundation (TCP/IP, routing, VLANs) and Linux systems administration."
     - es: "Trabajo con infraestructura como código (Terraform, Ansible), CI/CD, contenedores, Kubernetes y GitOps, tanto en la empresa como en mi homelab sobre Proxmox."
       en: "I work with infrastructure as code (Terraform, Ansible), CI/CD, containers, Kubernetes and GitOps, both at work and in my Proxmox homelab."
     - es: "Desarrollo con agentes de IA siguiendo un flujo disciplinado: especificación, plan, TDD y revisión de código. Así he llevado a producción dos productos SaaS propios."
@@ -61,7 +61,7 @@ languages:
 
 experience:
   - id: civica
-    title: { es: "Prácticas DevOps", en: "DevOps Intern" }
+    title: { es: "DevOps Engineer", en: "DevOps Engineer" }
     company: Cívica
     dates: { es: "Junio 2026 – Actualidad", en: "June 2026 – Present" }
     bullets:
