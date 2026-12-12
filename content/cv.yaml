@@ -135,8 +135,8 @@ projects:
         en: "Multi-tenant SaaS to log work shifts and calculate billing, built with FastAPI, Next.js, PostgreSQL and Redis in containers."
       - es: "Cambio de empresa y rol sin cerrar sesión, impersonación para auditoría y 2FA TOTP con secretos cifrados."
         en: "Company and role switching without logging out, impersonation for auditing, and TOTP 2FA with encrypted secrets."
-      - es: "Versionado SemVer, imágenes en GHCR y despliegue controlado por versión en Komodo, con más de 600 commits."
-        en: "SemVer releases, images on GHCR and version-pinned deployment with Komodo, with over 600 commits."
+      - es: "Versionado SemVer, imágenes en GHCR y despliegue controlado por versión en Komodo, con más de 1.000 commits."
+        en: "SemVer releases, images on GHCR and version-pinned deployment with Komodo, with over 1,000 commits."
     web:
       es: "Rol: Full Stack Developer. SaaS multiempresa (FastAPI + Next.js) con 2FA, impersonación y cambio de contexto. Releases SemVer, imágenes en GHCR y despliegue en Komodo."
       en: "Role: Full Stack Developer. Multi-tenant SaaS (FastAPI + Next.js) with 2FA, impersonation and context switching. SemVer releases, images on GHCR and deployment with Komodo."
