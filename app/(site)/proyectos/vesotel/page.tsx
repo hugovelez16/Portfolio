@@ -149,18 +149,25 @@ export default function SkiVesotelPage() {
                   </div>
                 </div>
               </div>
-              <Button
-                asChild
-                className="bg-blue-600 hover:bg-blue-700 text-white shrink-0 self-start transition-colors duration-150"
-              >
-                <a href="https://clases.vesotel.com" target="_blank" rel="noopener noreferrer">
-                  {v.openApp} <ExternalLinkIcon className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
+              <div className="flex flex-col gap-2 shrink-0 self-start">
+                <Button
+                  asChild
+                  className="bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-150"
+                >
+                  <a href="https://clases.vesotel.com" target="_blank" rel="noopener noreferrer">
+                    {v.openApp} <ExternalLinkIcon className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/proyectos/agentes">
+                    {v.agentsLink} <ArrowRightIcon className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
 
             {/* Integrated Stats Strip */}
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border rounded-xl bg-muted/40 border">
+            <div className={`grid grid-cols-2 ${v.stats.length >= 5 ? "md:grid-cols-5" : "md:grid-cols-4"} divide-y md:divide-y-0 md:divide-x divide-border rounded-xl bg-muted/40 border`}>
               {v.stats.map((s) => (
                 <div key={s.label} className="px-4 py-3.5 text-center">
                   <p className="text-lg md:text-xl font-bold tabular-nums text-foreground">{s.value}</p>

@@ -70,6 +70,7 @@ export type Dictionary = {
     subtitle: string;
     users: string;
     openApp: string;
+    agentsLink: string;
     stats: { label: string; value: string }[];
     stack: { title: string; items: { name: string; desc: string }[] };
     architecture: {
@@ -121,5 +122,31 @@ export type Dictionary = {
     architecture: { title: string; desc: string; items: { name: string; desc: string }[]; access: string };
     quality: { title: string; items: { name: string; desc: string }[] };
     decisions: { title: string; items: string[] };
+  };
+  agents: {
+    back: string;
+    title: string;
+    subtitle: string;
+    projectLink: string;
+    stats: { label: string; value: string }[];
+    rules: { title: string; desc: string; items: { name: string; desc: string }[] };
+    lifecycle: { title: string; desc: string; steps: { name: string; desc: string }[]; note: string };
+    delegation: {
+      title: string;
+      desc: string;
+      items: { name: string; model: string; desc: string }[];
+      rule: string;
+    };
+    autonomy: {
+      title: string;
+      desc: string;
+      allowedTitle: string;
+      allowed: string[];
+      reservedTitle: string;
+      reserved: string[];
+    };
+    safeguards: { title: string; items: { name: string; desc: string }[] };
+    worktrees: { title: string; desc: string; items: string[] };
+    limits: { title: string; items: string[] };
   };
 };
