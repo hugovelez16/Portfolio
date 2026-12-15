@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-export default function CvPage({ params }: { params: { lang: Lang } }) {
-  const lang = params.lang;
+export default async function CvPage({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
   const cv = loadCv();
   const l = (value: L) => t(value, lang);
   const labels = cvLabels[lang];

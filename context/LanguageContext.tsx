@@ -22,6 +22,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     const savedLang = localStorage.getItem('portfolio-lang') as Language;
     if (savedLang && (savedLang === 'en' || savedLang === 'es')) {
+      // Lectura tras montar: evita desajuste de hidratacion en el export estatico.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLangState(savedLang);
     }
   }, []);
