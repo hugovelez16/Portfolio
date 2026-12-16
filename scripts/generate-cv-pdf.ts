@@ -1,5 +1,6 @@
 // Imprime /cv/es/ y /cv/en/ de out/ a PDF con Chromium (Playwright).
 // Se ejecuta después de `next build` (ver script "build" de package.json).
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -14,6 +15,19 @@ const TARGETS = [
   { lang: "en", file: "CV_Hugo_Velez_EN.pdf" },
 ] as const;
 
+// En entornos sin navegador (p. ej. el build de Amplify) lo descarga y reintenta.
+// En CI y en Docker ya viene en la imagen de Playwright, así que no se ejecuta.
+async function launchBrowser() {
+  try {
+    return await chromium.launch();
+  } catch (err) {
+    if (!(err instanceof Error) || !err.message.includes("Executable doesn't exist")) throw err;
+    console.warn("[WARNING] Chromium no está instalado: ejecutando `playwright install chromium`");
+    execFileSync("npx", ["playwright", "install", "chromium"], { stdio: "inherit" });
+    return await chromium.launch();
+  }
+}
+
 async function main() {
   const cv = loadCv();
   if (!fs.existsSync(path.join(OUT, "cv"))) {
@@ -22,7 +36,7 @@ async function main() {
   fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 
   const server = await startStaticServer(OUT);
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   try {
     for (const { lang, file } of TARGETS) {
       const page = await browser.newPage();
