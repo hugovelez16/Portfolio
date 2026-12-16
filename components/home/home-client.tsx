@@ -52,7 +52,7 @@ function Highlighted({ text, highlight }: { text: string; highlight?: string }) 
 }
 
 export default function HomeClient({ cv }: { cv: WebCv }) {
-  const { t, lang, cvPath } = useLanguage();
+  const { t, lang } = useLanguage();
   const [contactOpen, setContactOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -101,11 +101,6 @@ export default function HomeClient({ cv }: { cv: WebCv }) {
           </BlurFade>
           <BlurFade delay={0.7} inView>
             <div className="mt-8 flex flex-wrap justify-center gap-4 w-full">
-              <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
-                <a href={cvPath} target="_blank" download>
-                  <GraduationCapIcon className="mr-2 h-4 w-4" /> {t.home.hero.cvButton}
-                </a>
-              </Button>
               <Button asChild variant="outline" className="border-vesotel text-vesotel hover:bg-vesotel hover:text-white transition-colors tracking-normal">
                 <Link href={cv.meta.github} target="_blank">
                   <GithubIcon className="mr-2 h-4 w-4" /> GitHub
