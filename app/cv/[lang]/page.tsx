@@ -35,7 +35,7 @@ export default async function CvPage({ params }: { params: Promise<{ lang: Lang 
             {l(meta.location)} | {meta.phone} | <a href={`mailto:${meta.email}`}>{meta.email}</a>
           </p>
           <p className="cv-contact">
-            <a href={meta.website}>{host(meta.website)}</a> | <a href={meta.linkedin}>LinkedIn</a> | <a href={meta.github}>GitHub</a>
+            <a href={meta.website}>{host(meta.website)}</a> | <a href={meta.linkedin}>{host(meta.linkedin).replace(/^www\./, "")}</a> | <a href={meta.github}>{host(meta.github)}</a>
           </p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
