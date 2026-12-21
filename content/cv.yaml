@@ -30,6 +30,8 @@ summary:
       en: "I work with infrastructure as code (Terraform, Ansible), CI/CD, containers, Kubernetes and GitOps, both at work and in my Proxmox homelab."
     - es: "Desarrollo con agentes de IA siguiendo un flujo disciplinado: especificación, plan, TDD y revisión de código. Así he llevado a producción dos productos SaaS propios."
       en: "I build software with AI agents following a disciplined workflow: specification, plan, TDD and code review. That is how I have shipped two SaaS products of my own to production."
+    - es: "Actualmente preparo las certificaciones AWS Certified Solutions Architect - Associate (SAA) y HashiCorp Terraform Associate."
+      en: "I am currently preparing for the AWS Certified Solutions Architect - Associate (SAA) and HashiCorp Terraform Associate certifications."
   highlight: { es: "agentes de IA", en: "AI agents" }
 
 skills:
