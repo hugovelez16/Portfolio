@@ -93,6 +93,12 @@ export const en: Dictionary = {
         "Stack data is not in git.",
       ],
     },
+    mikrotik: {
+      title: "MikroTik router management",
+      desc: "In-house web panel to manage the Ansible inventory of about 90 MikroTik routers: RouterOS and RouterBOOT version status, updates, running playbooks and commands on all of them at once, and inventory editing.",
+      imageAlt: "Ansible management panel showing the version status of the MikroTik routers",
+      caption: "Panel dashboard. Router and group names are replaced with generic ones.",
+    },
   },
   vesotel: {
     back: "Back to Portfolio",

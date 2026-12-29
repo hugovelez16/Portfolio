@@ -93,6 +93,12 @@ export const es: Dictionary = {
         "Los datos de los stacks no están en git.",
       ],
     },
+    mikrotik: {
+      title: "Gestión de routers MikroTik",
+      desc: "Panel web propio para gestionar el inventario Ansible de unos 90 routers MikroTik: estado de versiones de RouterOS y RouterBOOT, actualizaciones, ejecución de playbooks y comandos en todos a la vez, y edición del inventario.",
+      imageAlt: "Panel de gestión Ansible con el estado de versiones de los routers MikroTik",
+      caption: "Dashboard del panel. Los nombres de los routers y de los grupos están sustituidos por nombres genéricos.",
+    },
   },
   vesotel: {
     back: "Volver al Portfolio",

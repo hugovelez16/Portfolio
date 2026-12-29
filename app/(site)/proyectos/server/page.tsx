@@ -9,6 +9,7 @@ import {
   LayersIcon, LockIcon, NetworkIcon, ServerIcon,
   ShieldAlertIcon, TerminalIcon, WalletIcon, WrenchIcon
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -251,6 +252,24 @@ export default function ServerVesotelPage() {
                   );
                 })}
               </div>
+            </section>
+
+            {/* MikroTik */}
+            <section>
+              <h2 className={SECTION_TITLE}>
+                <NetworkIcon className="h-6 w-6 text-indigo-500" /> {s.mikrotik.title}
+              </h2>
+              <p className="text-muted-foreground mb-5 [text-wrap:pretty]">{s.mikrotik.desc}</p>
+              <figure>
+                <Image
+                  src="/images/server/ansible-panel.png"
+                  alt={s.mikrotik.imageAlt}
+                  width={1600}
+                  height={777}
+                  className="w-full h-auto rounded-xl border shadow-sm"
+                />
+                <figcaption className="mt-2 text-xs text-muted-foreground">{s.mikrotik.caption}</figcaption>
+              </figure>
             </section>
           </div>
         </BlurFade>

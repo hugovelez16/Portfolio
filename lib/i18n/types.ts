@@ -63,6 +63,12 @@ export type Dictionary = {
       title: string;
       items: string[];
     };
+    mikrotik: {
+      title: string;
+      desc: string;
+      imageAlt: string;
+      caption: string;
+    };
   };
   vesotel: {
     back: string;
