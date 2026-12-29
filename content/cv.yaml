@@ -154,9 +154,11 @@ projects:
         en: "Services deployed through GitOps with Komodo, with the repository as the source of truth (Forgejo, Vaultwarden, monitoring, Home Assistant, among others)."
       - es: "Clúster Kubernetes con kubeadm y Ansible (containerd, Calico, nodos dedicados por función)."
         en: "Kubernetes cluster built with kubeadm and Ansible (containerd, Calico, nodes dedicated by role)."
+      - es: "Panel web propio para gestionar el inventario Ansible de unos 90 routers MikroTik: estado de versiones, actualizaciones y ejecución de playbooks y comandos en todos a la vez."
+        en: "In-house web panel to manage the Ansible inventory of about 90 MikroTik routers: version status, updates, and running playbooks and commands on all of them at once."
     web:
-      es: "Rol: Network Architect & SysAdmin. Clúster Proxmox con red segmentada en MikroTik, servicios por GitOps con Komodo y un clúster Kubernetes montado con kubeadm y Ansible."
-      en: "Role: Network Architect & SysAdmin. Proxmox cluster with a segmented MikroTik network, GitOps services with Komodo and a Kubernetes cluster built with kubeadm and Ansible."
+      es: "Rol: Network Architect & SysAdmin. Clúster Proxmox con red segmentada en MikroTik, servicios por GitOps con Komodo y un clúster Kubernetes montado con kubeadm y Ansible. Panel propio para gestionar con Ansible el inventario de unos 90 routers MikroTik."
+      en: "Role: Network Architect & SysAdmin. Proxmox cluster with a segmented MikroTik network, GitOps services with Komodo and a Kubernetes cluster built with kubeadm and Ansible. In-house panel to manage the Ansible inventory of about 90 MikroTik routers."
     show: [web, cv, linkedin]
 
 education:
