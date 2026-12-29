@@ -159,6 +159,11 @@ export default function SkiVesotelPage() {
                   </a>
                 </Button>
                 <Button asChild variant="outline">
+                  <a href="https://github.com/hugovelez16/saas-ski-portal" target="_blank" rel="noopener noreferrer">
+                    {v.repoLink} <GitBranchIcon className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline">
                   <Link href="/proyectos/agentes">
                     {v.agentsLink} <ArrowRightIcon className="ml-2 h-4 w-4" />
                   </Link>
