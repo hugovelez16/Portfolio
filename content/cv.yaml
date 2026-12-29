@@ -24,8 +24,8 @@ headline:
 
 summary:
   paragraphs:
-    - es: "DevOps Engineer en Cívica, con base sólida en redes (TCP/IP, routing, VLANs) y administración de sistemas Linux."
-      en: "DevOps Engineer at Cívica, with a solid networking foundation (TCP/IP, routing, VLANs) and Linux systems administration."
+    - es: "DevOps Engineer con base sólida en redes (TCP/IP, routing, VLANs) y administración de sistemas Linux."
+      en: "DevOps Engineer with a solid networking foundation (TCP/IP, routing, VLANs) and Linux systems administration."
     - es: "Trabajo con infraestructura como código (Terraform, Ansible), CI/CD, contenedores, Kubernetes y GitOps, tanto en la empresa como en mi homelab sobre Proxmox."
       en: "I work with infrastructure as code (Terraform, Ansible), CI/CD, containers, Kubernetes and GitOps, both at work and in my Proxmox homelab."
     - es: "Desarrollo con agentes de IA siguiendo un flujo disciplinado: especificación, plan, TDD y revisión de código. Así he llevado a producción dos productos SaaS propios."
@@ -65,7 +65,7 @@ experience:
   - id: civica
     title: { es: "DevOps Engineer", en: "DevOps Engineer" }
     company: Cívica
-    dates: { es: "Junio 2026 – Actualidad", en: "June 2026 – Present" }
+    dates: { es: "Junio 2026 – Diciembre 2026", en: "June 2026 – December 2026" }
     bullets:
       - es: "Desarrollo de una plataforma interna que gestiona con Terraform la infraestructura de Snowflake y de la plataforma dbt."
         en: "Development of an internal platform that manages Snowflake and dbt platform infrastructure with Terraform."
