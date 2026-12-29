@@ -70,6 +70,7 @@ export type Dictionary = {
     subtitle: string;
     users: string;
     openApp: string;
+    repoLink: string;
     agentsLink: string;
     stats: { label: string; value: string }[];
     stack: { title: string; items: { name: string; desc: string }[] };

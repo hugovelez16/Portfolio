@@ -100,6 +100,7 @@ export const es: Dictionary = {
     subtitle: "SaaS multiempresa para registrar jornadas y work logs, pensado para escuelas de esquí, clases particulares y jornadas laborales.",
     users: "Tres tipos de usuario: administradores de plataforma, managers de empresa y trabajadores.",
     openApp: "Abrir la aplicación",
+    repoLink: "Ver el repositorio",
     agentsLink: "Flujo de agentes",
     stats: [
       { value: "Mar 2026", label: "Inicio del proyecto" },
